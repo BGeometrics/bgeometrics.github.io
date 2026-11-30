@@ -87,8 +87,8 @@
                 }
                 return idx >= 0 ? close_prices[idx] : null;
             };
-            // Los recuadros cambian de periodo según el rango visible (1d, 1w, 1m, 3m...):
-            // periodos fijos hacia atrás desde el borde derecho + el rango visible completo.
+            // Recuadros fijos, uno por botón de zoom (24 h ... 4 years). Retornos anclados al
+            // borde derecho del rango visible; se resalta el del zoom activo y al pulsarlo se aplica ese zoom.
             const UNITS = {h: ['h', 'h'], d: ['día', 'días'], w: ['semana', 'semanas'], m: ['mes', 'meses'], y: ['año', 'años']};
             const periodLabel = ([n, u]) => (u === 'h' ? n + ' h' : n + ' ' + UNITS[u][n === 1 ? 0 : 1]);
             const shiftDate = (ts, [n, u]) => {
@@ -100,40 +100,28 @@
                 else d.setFullYear(d.getFullYear() - n);
                 return d.getTime();
             };
-            const DAY = 86400000;
-            const periodSets = [
-                [2 * DAY,   [[1, 'h'], [4, 'h'], [12, 'h']]],
-                [8 * DAY,   [[4, 'h'], [24, 'h'], [3, 'd']]],
-                [35 * DAY,  [[24, 'h'], [1, 'w'], [2, 'w']]],
-                [95 * DAY,  [[24, 'h'], [1, 'w'], [1, 'm']]],
-                [190 * DAY, [[1, 'w'], [1, 'm'], [3, 'm']]],
-                [370 * DAY, [[1, 'w'], [1, 'm'], [3, 'm'], [6, 'm']]],
-                [740 * DAY, [[1, 'm'], [3, 'm'], [6, 'm'], [1, 'y']]],
-                [1500 * DAY, [[1, 'm'], [6, 'm'], [1, 'y'], [2, 'y']]],
-                [Infinity,  [[6, 'm'], [1, 'y'], [2, 'y'], [4, 'y']]]
-            ];
-            // Etiqueta del recuadro del rango visible según el botón seleccionado
-            const rangeLabels = { '1d': [24, 'h'], '1w': [1, 'w'], '1m': [1, 'm'], '3m': [3, 'm'], '6m': [6, 'm'], '1y': [1, 'y'], '2y': [2, 'y'], '4y': [4, 'y'] };
-            const periodsBox = document.getElementById('return-periods');
+            // [cantidad, unidad, texto del botón de zoom]
+            const PERIODS = [[24, 'h', '1d'], [1, 'w', '1w'], [1, 'm', '1m'], [3, 'm', '3m'], [6, 'm', '6m'], [1, 'y', '1y'], [2, 'y', '2y'], [4, 'y', '4y']];
             const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
-            const makeBox = (labelText, start, end) => {
+            const periodsBox = document.getElementById('return-periods');
+            const periodButtons = PERIODS.map(p => {
                 const btn = document.createElement('button');
                 btn.className = 'btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3';
                 const label = document.createElement('span');
                 label.className = 'small';
-                label.textContent = labelText;
+                label.textContent = periodLabel(p);
                 const value = document.createElement('span');
-                if (!start || !start[1] || start[0] >= end[0]) {
-                    value.textContent = '—';
-                    value.className = 'fw-bold text-secondary';
-                } else {
-                    const ret = (end[1] / start[1] - 1) * 100;
-                    value.textContent = ret.toFixed(2) + '%';
-                    value.className = `fw-bold ${getButtonClass(ret)}`;
-                }
+                value.className = 'fw-bold';
                 btn.append(label, value);
+                btn.addEventListener('click', () => {
+                    const sel = chart.rangeSelector;
+                    const idx = sel ? sel.buttonOptions.findIndex(b => b.text === p[2]) : -1;
+                    if (idx >= 0) sel.clickButton(idx, true);
+                    else chart.xAxis[0].setExtremes(Math.max(shiftDate(lastTs, p), close_prices[0][0]), lastTs);
+                });
+                periodsBox.appendChild(btn);
                 return btn;
-            };
+            });
             function updateReturns(minTs, maxTs, selectedText) {
                 if (!close_prices.length) return;
                 const end = priceAt(Math.min(maxTs ?? lastTs, lastTs));
@@ -146,22 +134,25 @@
                 value.className = 'fw-bold text-success';
 
                 const firstTs = close_prices[0][0];
-                const startTs = Math.max(minTs ?? firstTs, firstTs);
-                const span = end[0] - startTs;
-                const periods = periodSets.find(([maxSpan]) => span <= maxSpan)[1];
-                const boxes = periods.map(p => {
+                const span = end[0] - Math.max(minTs ?? firstTs, firstTs);
+                PERIODS.forEach((p, i) => {
                     const ts = shiftDate(end[0], p);
-                    return makeBox(periodLabel(p), ts >= firstTs ? priceAt(ts) : null, end);
+                    const start = ts >= firstTs ? priceAt(ts) : null;
+                    const span_el = periodButtons[i].querySelectorAll('span')[1];
+                    if (!start || !start[1] || start[0] >= end[0]) {
+                        span_el.textContent = '—';
+                        span_el.className = 'fw-bold text-secondary';
+                    } else {
+                        const ret = (end[1] / start[1] - 1) * 100;
+                        span_el.textContent = ret.toFixed(2) + '%';
+                        span_el.className = `fw-bold ${getButtonClass(ret)}`;
+                    }
+                    // Resaltar el recuadro del zoom activo (si el rango visible coincide con ese periodo)
+                    const nominal = end[0] - ts;
+                    const isActive = selectedText === p[2] && Math.abs(span - nominal) < 0.15 * nominal;
+                    periodButtons[i].classList.toggle('border-2', isActive);
+                    periodButtons[i].classList.toggle('border-light', isActive);
                 });
-                // Rango visible completo
-                const rangeStart = priceAt(startTs) || close_prices[0];
-                let rangeText;
-                const nominal = rangeLabels[selectedText] ? end[0] - shiftDate(end[0], rangeLabels[selectedText]) : 0;
-                if (nominal && Math.abs(span - nominal) < 0.15 * nominal) rangeText = periodLabel(rangeLabels[selectedText]);
-                else if (selectedText === 'All') rangeText = 'Todo';
-                else rangeText = 'Desde ' + fmtDate(rangeStart[0]);
-                boxes.push(makeBox(rangeText, rangeStart, end));
-                periodsBox.replaceChildren(...boxes);
             }
 
 

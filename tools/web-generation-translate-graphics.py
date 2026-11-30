@@ -44,8 +44,6 @@ replacements = {
     "const UNITS = {h: ['h', 'h'], d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years']};":
         "const UNITS = {h: ['h', 'h'], d: ['día', 'días'], w: ['semana', 'semanas'], m: ['mes', 'meses'], y: ['año', 'años']};",
     "const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB'": "const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES'",
-    "rangeText = 'All';": "rangeText = 'Todo';",
-    "rangeText = 'Since ' + fmtDate": "rangeText = 'Desde ' + fmtDate",
 }
 
 
