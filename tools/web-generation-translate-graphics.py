@@ -38,6 +38,14 @@ replacements = {
     "Bitcoin and Choppiness Index (14 day)": "Bitcoin y el índice Choppines (14 días)",
     "Choppiness Index (14 day)": "Índice Choppiness (14 días)",
     "Realized Profit Loss Ratio": "Ratio Ganancia Pérdida Realizada",
+    # btc_price: recuadros de retornos (cadenas literales del JS, no tocan otros gráficos)
+    "<span class=\"small\">Price now</span>": "<span class=\"small\">Precio actual</span>",
+    "isLast ? 'Price now' : 'Price ' + fmtDate": "isLast ? 'Precio actual' : 'Precio ' + fmtDate",
+    "const UNITS = {h: ['h', 'h'], d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years']};":
+        "const UNITS = {h: ['h', 'h'], d: ['día', 'días'], w: ['semana', 'semanas'], m: ['mes', 'meses'], y: ['año', 'años']};",
+    "const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB'": "const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES'",
+    "rangeText = 'All';": "rangeText = 'Todo';",
+    "rangeText = 'Since ' + fmtDate": "rangeText = 'Desde ' + fmtDate",
 }
 
 

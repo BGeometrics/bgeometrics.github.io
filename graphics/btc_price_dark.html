@@ -63,30 +63,7 @@
                 <span class="small">Price now</span>
                 <span class="fw-bold"></span>
             </button>
-            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">24 h</span>
-                <span class="fw-bold"></span>
-            </button>
-            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">1 week</span>
-                <span class="fw-bold"></span>
-            </button>
-            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">1 month</span>
-                <span class="fw-bold"></span>
-            </button>
-            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">6 months</span>
-                <span class="fw-bold"></span>
-            </button>
-            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">1 year</span>
-                <span class="fw-bold"></span>
-            </button>
-            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">4 years</span>
-                <span class="fw-bold"></span>
-            </button>
+            <div id="return-periods" class="d-flex flex-wrap gap-2"></div>
         </div>
         <div class="vr mx-2"></div>
     </div>
@@ -154,38 +131,80 @@
                 }
                 return idx >= 0 ? close_prices[idx] : null;
             };
-            const returnPeriods = [
-                d => d.setDate(d.getDate() - 1),
-                d => d.setDate(d.getDate() - 7),
-                d => d.setMonth(d.getMonth() - 1),
-                d => d.setMonth(d.getMonth() - 6),
-                d => d.setFullYear(d.getFullYear() - 1),
-                d => d.setFullYear(d.getFullYear() - 4)
+            // Los recuadros cambian de periodo según el rango visible (1d, 1w, 1m, 3m...):
+            // periodos fijos hacia atrás desde el borde derecho + el rango visible completo.
+            const UNITS = {h: ['h', 'h'], d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years']};
+            const periodLabel = ([n, u]) => (u === 'h' ? n + ' h' : n + ' ' + UNITS[u][n === 1 ? 0 : 1]);
+            const shiftDate = (ts, [n, u]) => {
+                const d = new Date(ts);
+                if (u === 'h') d.setHours(d.getHours() - n);
+                else if (u === 'd') d.setDate(d.getDate() - n);
+                else if (u === 'w') d.setDate(d.getDate() - 7 * n);
+                else if (u === 'm') d.setMonth(d.getMonth() - n);
+                else d.setFullYear(d.getFullYear() - n);
+                return d.getTime();
+            };
+            const DAY = 86400000;
+            const periodSets = [
+                [2 * DAY,   [[1, 'h'], [4, 'h'], [12, 'h']]],
+                [8 * DAY,   [[4, 'h'], [24, 'h'], [3, 'd']]],
+                [35 * DAY,  [[24, 'h'], [1, 'w'], [2, 'w']]],
+                [95 * DAY,  [[24, 'h'], [1, 'w'], [1, 'm']]],
+                [190 * DAY, [[1, 'w'], [1, 'm'], [3, 'm']]],
+                [370 * DAY, [[1, 'w'], [1, 'm'], [3, 'm'], [6, 'm']]],
+                [740 * DAY, [[1, 'm'], [3, 'm'], [6, 'm'], [1, 'y']]],
+                [Infinity,  [[1, 'm'], [6, 'm'], [1, 'y'], [4, 'y']]]
             ];
-            function updateReturns(maxTs) {
+            // Etiqueta del recuadro del rango visible según el botón seleccionado
+            const rangeLabels = { '1d': [24, 'h'], '1w': [1, 'w'], '1m': [1, 'm'], '3m': [3, 'm'], '6m': [6, 'm'], '1y': [1, 'y'] };
+            const periodsBox = document.getElementById('return-periods');
+            const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            const makeBox = (labelText, start, end) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3';
+                const label = document.createElement('span');
+                label.className = 'small';
+                label.textContent = labelText;
+                const value = document.createElement('span');
+                if (!start || !start[1] || start[0] >= end[0]) {
+                    value.textContent = '—';
+                    value.className = 'fw-bold text-secondary';
+                } else {
+                    const ret = (end[1] / start[1] - 1) * 100;
+                    value.textContent = ret.toFixed(2) + '%';
+                    value.className = `fw-bold ${getButtonClass(ret)}`;
+                }
+                btn.append(label, value);
+                return btn;
+            };
+            function updateReturns(minTs, maxTs, selectedText) {
                 if (!close_prices.length) return;
                 const end = priceAt(Math.min(maxTs ?? lastTs, lastTs));
                 if (!end) return;
                 const isLast = end[0] === lastTs;
                 const label = returnButtons[0].querySelectorAll('span')[0];
                 const value = returnButtons[0].querySelectorAll('span')[1];
-                label.textContent = isLast ? 'Price now' : 'Price ' + new Date(end[0]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                label.textContent = isLast ? 'Price now' : 'Price ' + fmtDate(end[0]);
                 value.textContent = '$' + end[1].toFixed(end[1] < 100 ? 2 : 0);
                 value.className = 'fw-bold text-success';
-                returnPeriods.forEach((shift, i) => {
-                    const d = new Date(end[0]);
-                    shift(d);
-                    const start = d.getTime() >= close_prices[0][0] ? priceAt(d.getTime()) : null;
-                    const span = returnButtons[i + 1].querySelectorAll('span')[1];
-                    if (!start || !start[1]) {
-                        span.textContent = '—';
-                        span.className = 'fw-bold text-secondary';
-                        return;
-                    }
-                    const ret = (end[1] / start[1] - 1) * 100;
-                    span.textContent = ret.toFixed(2) + '%';
-                    span.className = `fw-bold ${getButtonClass(ret)}`;
+
+                const firstTs = close_prices[0][0];
+                const startTs = Math.max(minTs ?? firstTs, firstTs);
+                const span = end[0] - startTs;
+                const periods = periodSets.find(([maxSpan]) => span <= maxSpan)[1];
+                const boxes = periods.map(p => {
+                    const ts = shiftDate(end[0], p);
+                    return makeBox(periodLabel(p), ts >= firstTs ? priceAt(ts) : null, end);
                 });
+                // Rango visible completo
+                const rangeStart = priceAt(startTs) || close_prices[0];
+                let rangeText;
+                const nominal = rangeLabels[selectedText] ? end[0] - shiftDate(end[0], rangeLabels[selectedText]) : 0;
+                if (nominal && Math.abs(span - nominal) < 0.15 * nominal) rangeText = periodLabel(rangeLabels[selectedText]);
+                else if (selectedText === 'All') rangeText = 'All';
+                else rangeText = 'Since ' + fmtDate(rangeStart[0]);
+                boxes.push(makeBox(rangeText, rangeStart, end));
+                periodsBox.replaceChildren(...boxes);
             }
 
             var chart = Highcharts.stockChart('container-iframe', {
@@ -275,7 +294,9 @@
                     backgroundColor: 'black',
                 events: {
                         afterSetExtremes: function (e) {
-                            updateReturns(e.max);
+                            const sel = this.chart.rangeSelector;
+                            const btn = sel && sel.selected !== undefined && sel.selected !== null ? sel.buttonOptions[sel.selected] : null;
+                            updateReturns(e.min, e.max, btn ? btn.text : null);
                         }
                     }
                 },
@@ -392,7 +413,8 @@
                 }
             });
 
-            updateReturns(chart.xAxis[0].getExtremes().max);
+            const ext0 = chart.xAxis[0].getExtremes();
+            updateReturns(ext0.min, ext0.max, '1w');
             
             // ETH en eje propio, misma resolucion que BTC: cierre diario hasta hace un año,
             // velas de 4h el último año y de 1h la última semana (eth_ohlc_*, Mercurio cada hora).
