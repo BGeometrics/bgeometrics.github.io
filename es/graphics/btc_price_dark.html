@@ -291,7 +291,8 @@
                 },
 
                 xAxis: {
-                    events: {
+                    backgroundColor: 'black',
+                events: {
                         afterSetExtremes: function (e) {
                             const sel = this.chart.rangeSelector;
                             const btn = sel && sel.selected !== undefined && sel.selected !== null ? sel.buttonOptions[sel.selected] : null;
