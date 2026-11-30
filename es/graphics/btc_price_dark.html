@@ -60,7 +60,7 @@
         <div class="vr mx-2"></div>
         <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">Precio actual</span>
+                <span class="small">Price now</span>
                 <span class="fw-bold"></span>
             </button>
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
@@ -68,23 +68,23 @@
                 <span class="fw-bold"></span>
             </button>
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">1 semana</span>
+                <span class="small">1 week</span>
                 <span class="fw-bold"></span>
             </button>
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">1 mes</span>
+                <span class="small">1 month</span>
                 <span class="fw-bold"></span>
             </button>
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">6 meses</span>
+                <span class="small">6 months</span>
                 <span class="fw-bold"></span>
             </button>
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">1 año</span>
+                <span class="small">1 year</span>
                 <span class="fw-bold"></span>
             </button>
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">4 años</span>
+                <span class="small">4 years</span>
                 <span class="fw-bold"></span>
             </button>
         </div>
@@ -169,7 +169,7 @@
                 const isLast = end[0] === lastTs;
                 const label = returnButtons[0].querySelectorAll('span')[0];
                 const value = returnButtons[0].querySelectorAll('span')[1];
-                label.textContent = isLast ? 'Precio actual' : 'Precio ' + new Date(end[0]).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+                label.textContent = isLast ? 'Price now' : 'Price ' + new Date(end[0]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
                 value.textContent = '$' + end[1].toFixed(end[1] < 100 ? 2 : 0);
                 value.className = 'fw-bold text-success';
                 returnPeriods.forEach((shift, i) => {
@@ -272,7 +272,8 @@
                 },
 
                 xAxis: {
-                    events: {
+                    backgroundColor: 'black',
+                events: {
                         afterSetExtremes: function (e) {
                             updateReturns(e.max);
                         }
