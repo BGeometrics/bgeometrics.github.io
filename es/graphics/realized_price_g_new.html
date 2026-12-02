@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Realized Price</title>
+    <style>
+        html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        #wrap { position: relative; width: 100%; height: 600px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; }
+        #topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px 4px 10px; }
+        #title { font-size: 18px; color: #333333; text-decoration: none; margin-right: auto; }
+        #title:hover { text-decoration: underline; }
+        .btn-group { display: flex; gap: 2px; }
+        .btn { border: 0; background: #f7f7f7; color: #333333; font-size: 12px; padding: 4px 8px; border-radius: 3px; cursor: pointer; }
+        .btn:hover { background: #e6ebf5; }
+        .btn.active { background: #e6e9ff; color: #000000; font-weight: bold; }
+        #chart { position: relative; flex: 1; min-height: 0; }
+        #legend { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 12px; color: #333333; background: rgba(255,255,255,0.75); padding: 3px 8px; border-radius: 3px; pointer-events: auto; }
+        .leg { cursor: pointer; white-space: nowrap; user-select: none; }
+        .leg .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+        .leg.off { color: #cccccc; }
+        .leg.off .sw { background: #cccccc !important; }
+        .leg .val { font-weight: bold; margin-left: 4px; }
+        #date { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 11px; color: #666666; pointer-events: none; }
+        #credits { position: absolute; right: 70px; bottom: 34px; z-index: 3; font: 11px sans-serif, Verdana, "Trebuchet MS"; color: #999999; text-decoration: none; }
+        #credits:hover { color: #333333; }
+        @media (max-width: 800px) {
+            #title { font-size: 15px; width: 100%; }
+            .btn { padding: 3px 6px; font-size: 11px; }
+            #legend { font-size: 11px; gap: 2px 10px; }
+            #credits { right: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="wrap">
+        <div id="topbar">
+            <a id="title" href="https://charts.bgeometrics.com" target="_top">Bitcoin: Realized Price</a>
+            <div class="btn-group" id="ranges">
+                <button class="btn" data-range="1m">1m</button>
+                <button class="btn" data-range="3m">3m</button>
+                <button class="btn" data-range="6m">6m</button>
+                <button class="btn" data-range="ytd">YTD</button>
+                <button class="btn" data-range="1y">1y</button>
+                <button class="btn" data-range="4y">4y</button>
+                <button class="btn active" data-range="all">All</button>
+            </div>
+            <div class="btn-group">
+                <button class="btn active" id="scaleBtn" title="Toggle logarithmic / linear scale">Log</button>
+            </div>
+        </div>
+        <div id="chart">
+            <div id="legend"></div>
+            <div id="date"></div>
+            <a id="credits" href="https://charts.bgeometrics.com" target="_blank">Powered by BGeometrics.com</a>
+        </div>
+    </div>
+
+    <script src="../assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
+    <script>
+    (async () => {
+        const LWC = LightweightCharts;
+        const BASE = 'https://charts.bgeometrics.com/files/';
+        const defs = [
+            { id: 'btc_price', name: 'Precio BTC',        file: 'realized_price_btc_price.json', color: '#000000' },
+            { id: 'rp',        name: 'Realized Price',   file: 'realized_price.json',           color: '#2caffe' },
+            { id: 'delta',     name: 'Delta price',      file: 'delta_cap.json',                color: '#544fc5' },
+            { id: 'tmm',       name: 'True Market Mean', file: 'true_market_mean.json',         color: '#00e272' }
+        ];
+
+        const toPoints = raw => raw
+            .filter(p => p && p[1] !== null && p[1] > 0)
+            .map(p => ({ time: Math.floor(p[0] / 1000), value: p[1] }));
+
+        const datasets = await Promise.all(
+            defs.map(d => fetch(BASE + d.file).then(r => r.json()).then(toPoints))
+        );
+
+        const fmt = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmtDate = t => new Date(t * 1000).toISOString().slice(0, 10);
+
+        const container = document.getElementById('chart');
+        const chart = LWC.createChart(container, {
+            autoSize: true,
+            layout: {
+                background: { type: 'solid', color: '#ffffff' },
+                textColor: '#666666',
+                fontSize: 11,
+                attributionLogo: true
+            },
+            grid: {
+                vertLines: { color: '#f2f2f2' },
+                horzLines: { color: '#e6e6e6' }
+            },
+            rightPriceScale: {
+                mode: LWC.PriceScaleMode.Logarithmic,
+                borderVisible: false,
+                scaleMargins: { top: 0.12, bottom: 0.05 }
+            },
+            timeScale: { borderColor: '#cccccc', rightOffset: 5, minBarSpacing: 0.01 },
+            crosshair: { mode: LWC.CrosshairMode.Normal },
+            localization: { priceFormatter: fmt }
+        });
+
+        try {
+            LWC.createImageWatermark(chart.panes()[0], '../assets/img/BGeometrics_logo.png', {
+                alpha: 0.1, padding: 0, maxWidth: 128, maxHeight: 128
+            });
+        } catch (e) { console.warn('Watermark not available', e); }
+
+        const series = defs.map((d, i) => {
+            const s = chart.addSeries(LWC.LineSeries, {
+                color: d.color,
+                lineWidth: 2,
+                title: '',
+                priceLineVisible: false,
+                lastValueVisible: true,
+                priceFormat: { type: 'price', precision: 2, minMove: 0.01 }
+            });
+            s.setData(datasets[i]);
+            return s;
+        });
+
+        // Legend
+        const legend = document.getElementById('legend');
+        const dateEl = document.getElementById('date');
+        const valEls = defs.map((d, i) => {
+            const el = document.createElement('span');
+            el.className = 'leg';
+            el.innerHTML = `<span class="sw" style="background:${d.color}"></span>${d.name}<span class="val"></span>`;
+            el.addEventListener('click', () => {
+                const visible = !series[i].options().visible;
+                series[i].applyOptions({ visible });
+                el.classList.toggle('off', !visible);
+            });
+            legend.appendChild(el);
+            return el.querySelector('.val');
+        });
+
+        const lastPoints = datasets.map(ds => ds[ds.length - 1]);
+        const lastTime = Math.max(...lastPoints.map(p => p ? p.time : 0));
+        const firstTime = Math.min(...datasets.map(ds => ds.length ? ds[0].time : Infinity));
+
+        function showLast() {
+            lastPoints.forEach((p, i) => { valEls[i].textContent = p ? fmt(p.value) : ''; });
+            dateEl.textContent = fmtDate(lastTime);
+        }
+        showLast();
+
+        chart.subscribeCrosshairMove(param => {
+            if (!param || param.time === undefined || !param.point) { showLast(); return; }
+            series.forEach((s, i) => {
+                const d = param.seriesData.get(s);
+                valEls[i].textContent = d && d.value !== undefined ? fmt(d.value) : '';
+            });
+            dateEl.textContent = fmtDate(param.time);
+        });
+
+        // Range buttons
+        const DAY = 86400;
+        function applyRange(r) {
+            const ts = chart.timeScale();
+            if (r === 'all') { ts.fitContent(); return; }
+            let from;
+            const end = new Date(lastTime * 1000);
+            if (r === 'ytd') {
+                from = Date.UTC(end.getUTCFullYear(), 0, 1) / 1000;
+            } else {
+                const months = { '1m': 1, '3m': 3, '6m': 6, '1y': 12, '4y': 48 }[r];
+                from = Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - months, end.getUTCDate()) / 1000;
+            }
+            ts.setVisibleRange({ from: Math.max(from, firstTime), to: lastTime + DAY });
+        }
+        document.querySelectorAll('#ranges .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#ranges .btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyRange(btn.dataset.range);
+            });
+        });
+        applyRange('all');
+
+        // Log / Linear switch
+        const scaleBtn = document.getElementById('scaleBtn');
+        let isLog = true;
+        scaleBtn.addEventListener('click', () => {
+            isLog = !isLog;
+            chart.priceScale('right').applyOptions({
+                mode: isLog ? LWC.PriceScaleMode.Logarithmic : LWC.PriceScaleMode.Normal
+            });
+            scaleBtn.textContent = isLog ? 'Log' : 'Lin';
+            scaleBtn.classList.toggle('active', isLog);
+        });
+    })();
+    </script>
+</body>
+</html>
