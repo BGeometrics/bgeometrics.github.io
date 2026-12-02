@@ -22,6 +22,15 @@
         .leg.off .sw { background: #cccccc !important; }
         .leg .val { font-weight: bold; margin-left: 4px; }
         #date { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 11px; color: #666666; pointer-events: none; }
+        #nav { position: relative; height: 64px; margin: 0 10px 6px 10px; flex: none; }
+        #nav-ov { position: absolute; left: 0; right: 0; top: 0; z-index: 3; cursor: pointer; touch-action: none; }
+        #nav-ov .mask { position: absolute; top: 0; bottom: 0; background: rgba(102,133,164,0.18); pointer-events: none; }
+        #nav-sel { position: absolute; top: 0; bottom: 0; border-left: 1px solid #999999; border-right: 1px solid #999999; background: rgba(102,133,164,0.08); cursor: grab; box-sizing: border-box; }
+        #nav-sel:active { cursor: grabbing; }
+        .handle { position: absolute; top: 50%; width: 8px; height: 16px; margin-top: -8px; background: #f2f2f2; border: 1px solid #999999; border-radius: 2px; cursor: ew-resize; box-sizing: border-box; }
+        .handle::after { content: ''; position: absolute; left: 2px; right: 2px; top: 4px; bottom: 4px; border-left: 1px solid #999999; border-right: 1px solid #999999; }
+        .handle.l { left: -5px; }
+        .handle.r { right: -5px; }
         #credits { position: absolute; right: 70px; bottom: 34px; z-index: 3; font: 11px sans-serif, Verdana, "Trebuchet MS"; color: #999999; text-decoration: none; }
         #credits:hover { color: #333333; }
         @media (max-width: 800px) {
@@ -53,6 +62,16 @@
             <div id="legend"></div>
             <div id="date"></div>
             <a id="credits" href="https://charts.bgeometrics.com" target="_blank">Powered by BGeometrics.com</a>
+        </div>
+        <div id="nav">
+            <div id="nav-ov">
+                <div class="mask" id="nav-ml"></div>
+                <div class="mask" id="nav-mr"></div>
+                <div id="nav-sel" data-role="sel">
+                    <div class="handle l" data-role="l"></div>
+                    <div class="handle r" data-role="r"></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -156,6 +175,106 @@
             dateEl.textContent = fmtDate(param.time);
         });
 
+        // Navigator (time slider)
+        const navEl = document.getElementById('nav');
+        const navOv = document.getElementById('nav-ov');
+        const navSel = document.getElementById('nav-sel');
+        const navML = document.getElementById('nav-ml');
+        const navMR = document.getElementById('nav-mr');
+        const nav = LWC.createChart(navEl, {
+            autoSize: true,
+            layout: { background: { type: 'solid', color: '#ffffff' }, textColor: '#666666', fontSize: 10, attributionLogo: false },
+            grid: { vertLines: { visible: false }, horzLines: { visible: false } },
+            rightPriceScale: { visible: false, scaleMargins: { top: 0.1, bottom: 0.02 } },
+            leftPriceScale: { visible: false },
+            timeScale: { borderColor: '#cccccc', rightOffset: 0, minBarSpacing: 0.001, fixLeftEdge: true, fixRightEdge: true },
+            crosshair: { vertLine: { visible: false, labelVisible: false }, horzLine: { visible: false, labelVisible: false } },
+            handleScroll: false,
+            handleScale: false
+        });
+        const navData = datasets[0];
+        nav.addSeries(LWC.AreaSeries, {
+            lineColor: '#6685a4', topColor: 'rgba(102,133,164,0.35)', bottomColor: 'rgba(102,133,164,0.05)',
+            lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+        }).setData(navData.map(p => ({ time: p.time, value: Math.log10(p.value) }))); // log shape, values not shown
+
+        const idxOf = t => { // first navData index with time >= t
+            let lo = 0, hi = navData.length - 1;
+            while (lo < hi) { const m = (lo + hi) >> 1; if (navData[m].time < t) lo = m + 1; else hi = m; }
+            return lo;
+        };
+        const xOf = t => nav.timeScale().logicalToCoordinate(idxOf(t));
+        const timeOf = x => {
+            const l = nav.timeScale().coordinateToLogical(x);
+            const i = Math.min(navData.length - 1, Math.max(0, Math.round(l ?? 0)));
+            return navData[i].time;
+        };
+        const navWidth = () => navOv.clientWidth;
+
+        function drawSel(x1, x2) {
+            const w = navWidth();
+            x1 = Math.max(0, Math.min(x1, w)); x2 = Math.max(0, Math.min(x2, w));
+            navML.style.left = '0px'; navML.style.width = x1 + 'px';
+            navMR.style.left = x2 + 'px'; navMR.style.width = Math.max(0, w - x2) + 'px';
+            navSel.style.left = x1 + 'px'; navSel.style.width = Math.max(2, x2 - x1) + 'px';
+        }
+        let dragging = null;
+        function syncNav() {
+            if (dragging) return;
+            const r = chart.timeScale().getVisibleRange();
+            if (!r) return;
+            const x1 = xOf(r.from), x2 = xOf(r.to);
+            if (x1 === null || x2 === null) return;
+            drawSel(x1, x2);
+        }
+        function layoutNav() {
+            nav.timeScale().fitContent();
+            navOv.style.height = Math.max(0, navEl.clientHeight - nav.timeScale().height()) + 'px';
+            syncNav();
+        }
+        chart.timeScale().subscribeVisibleTimeRangeChange(syncNav);
+        new ResizeObserver(() => requestAnimationFrame(layoutNav)).observe(navEl);
+
+        const clearRangeButtons = () => document.querySelectorAll('#ranges .btn').forEach(b => b.classList.remove('active'));
+        function applyCoords(x1, x2) {
+            drawSel(x1, x2);
+            chart.timeScale().setVisibleRange({ from: timeOf(x1), to: timeOf(x2) });
+        }
+        navOv.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            const rect = navOv.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            let x1 = parseFloat(navSel.style.left) || 0;
+            let x2 = x1 + (parseFloat(navSel.style.width) || 0);
+            let role = e.target.dataset.role;
+            if (!role) { // click outside the window: centre it there
+                const half = (x2 - x1) / 2, w = navWidth();
+                let c = Math.max(half, Math.min(w - half, x));
+                x1 = c - half; x2 = c + half;
+                applyCoords(x1, x2);
+                role = 'sel';
+            }
+            dragging = { role, startX: x, x1, x2, left: rect.left };
+            clearRangeButtons();
+            navOv.setPointerCapture(e.pointerId);
+        });
+        navOv.addEventListener('pointermove', e => {
+            if (!dragging) return;
+            const d = dragging, w = navWidth();
+            const dx = (e.clientX - d.left) - d.startX;
+            let x1 = d.x1, x2 = d.x2;
+            if (d.role === 'l') x1 = Math.max(0, Math.min(d.x1 + dx, d.x2 - 6));
+            else if (d.role === 'r') x2 = Math.min(w, Math.max(d.x2 + dx, d.x1 + 6));
+            else {
+                const shift = Math.max(-d.x1, Math.min(w - d.x2, dx));
+                x1 = d.x1 + shift; x2 = d.x2 + shift;
+            }
+            applyCoords(x1, x2);
+        });
+        const endDrag = () => { if (dragging) { dragging = null; syncNav(); } };
+        navOv.addEventListener('pointerup', endDrag);
+        navOv.addEventListener('pointercancel', endDrag);
+
         // Range buttons
         const DAY = 86400;
         function applyRange(r) {
@@ -179,6 +298,7 @@
             });
         });
         applyRange('all');
+        layoutNav();
 
         // Log / Linear switch
         const scaleBtn = document.getElementById('scaleBtn');
