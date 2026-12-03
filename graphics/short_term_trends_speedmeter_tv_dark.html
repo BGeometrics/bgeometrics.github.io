@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BTC Short Term Trends Speedmeter</title>
+    <script>
+        // Dark theme when served as *_dark.html (the site generator copies this file to *_dark.html)
+        var DARK = /_dark\.html$/.test(location.pathname);
+        if (DARK) document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+        #gauge { display: flex; flex-direction: column; align-items: center; padding-top: 14px; }
+        #gauge svg { display: block; overflow: visible; }
+        #label { margin-top: 2px; font-size: 16px; font-weight: bold; color: #333333; white-space: nowrap; }
+        #credits { margin-top: 2px; font: 10px sans-serif, Verdana, "Trebuchet MS"; color: #999999; text-decoration: none; }
+        #credits:hover { color: #333333; }
+        /* Dark theme (brand-dark gradient, like the Highcharts *_dark.html pages) */
+        html.dark, html.dark body { background: linear-gradient(180deg, #1f1836 0%, #45445d 100%) fixed; min-height: 100%; }
+        html.dark #label { color: #ffffff; }
+        html.dark #credits { color: #f0f0f0; }
+        html.dark #credits:hover { color: #ffffff; }
+    </style>
+</head>
+<body>
+    <div id="gauge">
+        <svg id="svg" width="150" height="86" viewBox="0 0 150 86" role="img" aria-label="BTC Short Term Trend"></svg>
+        <div id="label">BTC Short Term Trend</div>
+        <a id="credits" href="https://charts.bgeometrics.com" target="_blank">BGeometrics</a>
+    </div>
+
+    <script>
+    (async () => {
+        const NAME = 'BTC Short Term Trend';
+        let average = 0;
+        try {
+            const state = await fetch('https://charts.bgeometrics.com/files/short_term_trends_state.json').then(r => r.json());
+            average = parseFloat(Number(state.average).toFixed(1));
+        } catch (e) { console.warn('No data', e); }
+
+        // Semicircle 0..100, left to right, same bands as the Highcharts gauge
+        const cx = 75, cy = 66, rMid = 56, thick = 20, rDial = 0.8 * (rMid + thick / 2);
+        const pt = (v, r) => {
+            const a = Math.PI * (1 - Math.min(100, Math.max(0, v)) / 100);
+            return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+        };
+        const arc = (from, to, color, cap) => {
+            const [x1, y1] = pt(from, rMid), [x2, y2] = pt(to, rMid);
+            return `<path d="M ${x1} ${y1} A ${rMid} ${rMid} 0 0 1 ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="${thick}" stroke-linecap="${cap}"/>`;
+        };
+        // Needle: wedge from the pivot (base 12px wide) to 80% of the radius
+        const a = Math.PI * (1 - Math.min(100, Math.max(0, average)) / 100);
+        const [tx, ty] = pt(average, rDial);
+        const nx = Math.sin(a) * 6, ny = Math.cos(a) * 6;
+        const needle = `<path d="M ${cx - nx} ${cy - ny} L ${tx} ${ty} L ${cx + nx} ${cy + ny} Z" fill="gray"/>` +
+                       `<circle cx="${cx}" cy="${cy}" r="6" fill="gray"/>`;
+        document.getElementById('svg').innerHTML =
+            arc(0, 33, '#55BF3B', 'round') +      // green (rounded ends)
+            arc(66, 100, '#DF5353', 'round') +    // red (rounded ends)
+            arc(33, 66, '#DDDF0D', 'butt') +      // yellow on top, square ends
+            needle +
+            `<title>${NAME}: ${average}</title>`;
+        document.getElementById('label').textContent = `${NAME} ${average}%`;
+    })();
+    </script>
+</body>
+</html>
