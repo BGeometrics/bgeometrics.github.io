@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bitcoin Dashboard Demand Index</title>
+    <script>
+        // Dark theme when served as *_dark.html (the site generator copies this file to *_dark.html)
+        var DARK = /_dark\.html$/.test(location.pathname);
+        if (DARK) document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        #wrap { position: relative; width: 100%; height: 300px; margin: 0 auto; display: flex; flex-direction: column; }
+        #topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 6px 8px 2px 8px; font-size: 12px; color: #666666; }
+        #ranges { display: flex; align-items: center; gap: 2px; }
+        #ranges .lbl { margin-right: 4px; }
+        .rbtn { border: 0; background: #f7f7f7; color: #333333; font-size: 12px; line-height: 1.2; padding: 3px 7px; border-radius: 3px; cursor: pointer; }
+        .rbtn:hover { background: #e6ebf5; }
+        .rbtn.active { background: #e6e9ff; color: #000000; font-weight: bold; }
+        #legend { flex: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 14px; font-size: 11px; color: #333333; }
+        .leg { cursor: pointer; white-space: nowrap; user-select: none; }
+        .leg .sw { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 4px; }
+        .leg.off { color: #cccccc; }
+        .leg.off .sw { background: #cccccc !important; }
+        .leg .val { font-weight: bold; margin-left: 4px; }
+        #chart { position: relative; flex: 1; min-height: 0; }
+        @media (max-width: 500px) {
+            #ranges .lbl { display: none; }
+            .rbtn { padding: 3px 5px; font-size: 11px; }
+        }
+        /* Dark theme (brand-dark, like the Highcharts *_dark.html pages) */
+        html.dark, html.dark body { background: #000000; }
+        html.dark #topbar { color: #ffffff; }
+        html.dark .rbtn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; }
+        html.dark .rbtn:hover { background: #1f1836; border-color: #ffffff; }
+        html.dark .rbtn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; }
+        html.dark #legend { color: #ffffff; }
+        html.dark .leg.off { color: #555555; }
+        html.dark .leg.off .sw { background: #555555 !important; }
+    </style>
+</head>
+<body>
+    <div id="wrap">
+        <div id="topbar">
+            <div id="ranges">
+                <span class="lbl">Zoom</span>
+                <button class="rbtn" data-range="1m">1m</button>
+                <button class="rbtn" data-range="3m">3m</button>
+                <button class="rbtn" data-range="6m">6m</button>
+                <button class="rbtn" data-range="1y">1y</button>
+                <button class="rbtn" data-range="4y">4y</button>
+                <button class="rbtn" data-range="all">All</button>
+            </div>
+            <div id="legend"></div>
+        </div>
+        <div id="chart"></div>
+    </div>
+
+    <script src="../assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
+    <script>
+    (async () => {
+        const LWC = LightweightCharts;
+        const toPts = (raw, colorFn) => raw
+            .filter(p => p && p[1] != null)
+            .map(p => {
+                const pt = { time: Math.floor(p[0] / 1000), value: p[1] };
+                if (colorFn) pt.color = colorFn(p[1]);
+                return pt;
+            });
+        const num = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const compact = v => {
+            const a = Math.abs(v);
+            if (a >= 1e9) return (v / 1e9).toFixed(1) + 'B';
+            if (a >= 1e6) return (v / 1e6).toFixed(1) + 'M';
+            if (a >= 1e3) return (v / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'k';
+            return a >= 10 ? v.toFixed(0) : v.toFixed(2);
+        };
+        const compactFmt = { type: 'custom', minMove: 0.01, formatter: compact };
+
+        const container = document.getElementById('chart');
+        const chart = LWC.createChart(container, {
+            autoSize: true,
+            layout: { background: { type: 'solid', color: DARK ? '#000000' : '#ffffff' }, textColor: DARK ? '#ffffff' : '#666666', fontSize: 11, attributionLogo: true },
+            grid: { vertLines: { visible: false }, horzLines: { visible: false } },
+            leftPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.05 } },
+            rightPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.05 } },
+            timeScale: { borderColor: DARK ? '#707073' : '#cccccc', rightOffset: 2, minBarSpacing: 0.01 },
+            crosshair: { mode: LWC.CrosshairMode.Normal }
+        });
+        try {
+            LWC.createImageWatermark(chart.panes()[0], DARK ? '../assets/img/BGeometrics_logo_write.png' : '../assets/img/BGeometrics_logo.png', {
+                alpha: 0.05, padding: 0, maxWidth: 80, maxHeight: 80
+            });
+        } catch (e) { console.warn('Watermark not available', e); }
+
+        // ---- Page specific: data and series -> items [{ name, s, pts, sw, fmt }] ----
+        const BASE = 'https://charts.bgeometrics.com/files/';
+        const [data_price, data_demand] = await Promise.all(
+            ['demand_average_btc_price.json', 'demand_average.json'].map(f => fetch(BASE + f).then(r => r.json()))
+        );
+        const priceColor = DARK ? '#ffffff' : '#000000';
+        // Highcharts zones of the original: <25 green, <50 yellow, <75 orange, else red
+        const zone = v => v < 25 ? 'green' : v < 50 ? 'yellow' : v < 75 ? 'orange' : 'red';
+
+        const demandPts = toPts(data_demand, zone);
+        const demandSeries = chart.addSeries(LWC.LineSeries, {
+            color: 'orange', lineWidth: 2, priceScaleId: 'right', priceLineVisible: false, lastValueVisible: false, priceFormat: compactFmt
+        });
+        demandSeries.setData(demandPts);
+
+        const pricePts = toPts(data_price);
+        const priceSeries = chart.addSeries(LWC.LineSeries, {
+            color: priceColor, lineWidth: 2, priceScaleId: 'left', priceLineVisible: false, lastValueVisible: false, priceFormat: compactFmt
+        });
+        priceSeries.setData(pricePts);
+
+        const items = [
+            { name: 'BTC price', s: priceSeries, pts: pricePts, sw: priceColor, fmt: v => '$' + num(v, 2) },
+            { name: 'BGeometrics Demand Index', s: demandSeries, pts: demandPts, sw: 'linear-gradient(90deg, green, yellow, orange, red)', fmt: v => num(v, 2), colorOf: zone }
+        ];
+
+        // ---- Legend (values under the cursor) ----
+        const legend = document.getElementById('legend');
+        items.forEach(item => {
+            const el = document.createElement('span');
+            el.className = 'leg' + (item.s.options().visible ? '' : ' off');
+            el.innerHTML = `<span class="sw" style="background:${item.sw}"></span>${item.name}<span class="val"></span>`;
+            el.addEventListener('click', () => {
+                const visible = !item.s.options().visible;
+                item.s.applyOptions({ visible });
+                el.classList.toggle('off', !visible);
+            });
+            legend.appendChild(el);
+            item.valEl = el.querySelector('.val');
+        });
+        chart.subscribeCrosshairMove(param => {
+            items.forEach(item => {
+                const d = param && param.point && param.time !== undefined ? param.seriesData.get(item.s) : null;
+                const ok = d && d.value !== undefined && item.s.options().visible;
+                item.valEl.textContent = ok ? item.fmt(d.value) : '';
+                if (item.colorOf) item.valEl.style.color = ok ? item.colorOf(d.value) : '';
+            });
+        });
+
+        // ---- Zoom buttons ----
+        const lastTime = Math.max(...items.map(i => i.pts.length ? i.pts[i.pts.length - 1].time : 0));
+        const firstTime = Math.min(...items.map(i => i.pts.length ? i.pts[0].time : Infinity));
+        let selectedRange = '3m';
+        function selectRange(r) {
+            selectedRange = r;
+            document.querySelectorAll('#ranges .rbtn').forEach(b => b.classList.toggle('active', b.dataset.range === r));
+            if (r === 'all') { chart.timeScale().fitContent(); return; }
+            const months = { '1m': 1, '3m': 3, '6m': 6, '1y': 12, '4y': 48 }[r];
+            const end = new Date(lastTime * 1000);
+            const from = Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - months, end.getUTCDate()) / 1000;
+            chart.timeScale().setVisibleRange({ from: Math.max(from, firstTime), to: lastTime });
+        }
+        document.querySelectorAll('#ranges .rbtn').forEach(btn => btn.addEventListener('click', () => selectRange(btn.dataset.range)));
+        selectRange(selectedRange);
+    })();
+    </script>
+</body>
+</html>

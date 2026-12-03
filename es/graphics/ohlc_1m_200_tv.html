@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bitcoin OHLC, 1m UTC. Minute Update (Binance)</title>
+    <script>
+        // Dark theme when served as *_dark.html (the site generator copies this file to *_dark.html)
+        var DARK = /_dark\.html$/.test(location.pathname);
+        if (DARK) document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; background: #ffffff; overflow: hidden; }
+        #chart { width: 100%; height: 200px; }
+        html.dark, html.dark body { background: #000000; }
+    </style>
+</head>
+<body>
+    <div id="chart"></div>
+
+    <script src="../assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
+    <script>
+    (async () => {
+        const LWC = LightweightCharts;
+        const chart = LWC.createChart(document.getElementById('chart'), {
+            autoSize: true,
+            layout: { background: { type: 'solid', color: DARK ? '#000000' : '#ffffff' }, textColor: DARK ? '#ffffff' : '#666666', fontSize: 11, attributionLogo: true },
+            grid: { vertLines: { visible: false }, horzLines: { color: DARK ? '#222222' : '#e6e6e6' } },
+            rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.1, bottom: 0.08 } },
+            timeScale: { borderColor: DARK ? '#707073' : '#cccccc', timeVisible: true, secondsVisible: false, rightOffset: 3 },
+            crosshair: { mode: LWC.CrosshairMode.Normal }
+        });
+        // Same colours as the Highcharts original: up #690, down #e55700, wicks #333
+        const wick = DARK ? '#bbbbbb' : '#333333';
+        const candles = chart.addSeries(LWC.CandlestickSeries, {
+            upColor: '#669900', downColor: '#e55700',
+            borderUpColor: wick, borderDownColor: wick, wickUpColor: wick, wickDownColor: wick,
+            priceFormat: { type: 'price', precision: 2, minMove: 0.01 }
+        });
+
+        const toBar = k => ({ time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4] });
+        try {
+            const data = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=1000').then(r => r.json());
+            candles.setData(data.map(toBar));
+            // Show the last ~3 hours, like the default zoom of the original at this width
+            const n = data.length;
+            chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 180), to: n + 2 });
+        } catch (e) { console.warn('Binance klines not available', e); }
+
+        // Live updates: the current 1m candle is updated in place, a new minute adds a bar
+        let ws;
+        const connect = () => {
+            ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@kline_1m');
+            ws.onmessage = ev => {
+                const k = JSON.parse(ev.data).k;
+                try { candles.update({ time: Math.floor(k.t / 1000), open: +k.o, high: +k.h, low: +k.l, close: +k.c }); } catch (e) { /* out-of-order message */ }
+            };
+            ws.onclose = () => setTimeout(connect, 5000);
+        };
+        connect();
+    })();
+    </script>
+</body>
+</html>

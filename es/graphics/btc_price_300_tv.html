@@ -5,6 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bitcoin Price</title>
+    <script>
+        // Dark theme when served as *_dark.html (the site generator copies this file to *_dark.html)
+        var DARK = /_dark\.html$/.test(location.pathname);
+        if (DARK) document.documentElement.classList.add('dark');
+    </script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -25,6 +30,15 @@
             #topbar .lbl { display: none; }
             .rbtn { padding: 3px 5px; font-size: 11px; }
         }
+        /* Dark theme (brand-dark, like btc_price_300_dark.html) */
+        html.dark #wrap { background: linear-gradient(180deg, #1f1836 0%, #45445d 100%); }
+        html.dark #topbar { color: #ffffff; }
+        html.dark .rbtn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; }
+        html.dark .rbtn:hover { background: #1f1836; border-color: #ffffff; }
+        html.dark .rbtn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; }
+        html.dark #legend { color: #ffffff; }
+        html.dark .leg.off { color: #77768a; }
+        html.dark .leg.off .sw { background: #77768a !important; }
     </style>
 </head>
 
@@ -55,7 +69,7 @@
         <div class="vr mx-2"></div>
         <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">Precio actual</span>
+                <span class="small">Price now</span>
                 <span class="fw-bold"></span>
             </button>
             <div id="return-periods" class="d-flex flex-wrap gap-2"></div>
@@ -66,7 +80,7 @@
     <script>
         (async () => {
             const LWC = LightweightCharts;
-            const BTC_COLOR = '#000000', ETH_COLOR = '#627EEA';
+            const BTC_COLOR = DARK ? '#ffffff' : '#000000', ETH_COLOR = '#627EEA';
             const getJson = url => fetch(url).then(response => response.json()).catch(() => []);
 
             const [data_price, data_ohlc, data_ohlc_1h] = await Promise.all([
@@ -110,7 +124,7 @@
             // ---- Returns boxes (same logic as the original) ----
             const returnButtons = document.querySelectorAll('#returns button');
             const getButtonClass = (value) => value >= 0 ? 'text-success' : 'text-danger';
-            const UNITS = {h: ['h', 'h'], d: ['día', 'días'], w: ['semana', 'semanas'], m: ['mes', 'meses'], y: ['año', 'años']};
+            const UNITS = {h: ['h', 'h'], d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years']};
             const periodLabel = ([n, u]) => (u === 'h' ? n + ' h' : n + ' ' + UNITS[u][n === 1 ? 0 : 1]);
             const shiftDate = (ts, [n, u]) => {
                 const d = new Date(ts);
@@ -123,7 +137,7 @@
             };
             // [amount, unit, zoom button]
             const PERIODS = [[24, 'h', '1d'], [1, 'w', '1w'], [1, 'm', '1m'], [3, 'm', '3m'], [6, 'm', '6m'], [1, 'y', '1y'], [2, 'y', '2y'], [4, 'y', '4y']];
-            const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+            const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
             const periodsBox = document.getElementById('return-periods');
             let selectedRange = '1w';
             const periodButtons = PERIODS.map(p => {
@@ -146,7 +160,7 @@
                 const isLast = end[0] === lastTs;
                 const label = returnButtons[0].querySelectorAll('span')[0];
                 const value = returnButtons[0].querySelectorAll('span')[1];
-                label.textContent = isLast ? 'Precio actual' : 'Precio ' + fmtDate(end[0]);
+                label.textContent = isLast ? 'Price now' : 'Price ' + fmtDate(end[0]);
                 value.textContent = '$' + end[1].toFixed(end[1] < 100 ? 2 : 0);
                 value.className = 'fw-bold text-success';
 
@@ -176,11 +190,11 @@
             const fmtAxis = v => v >= 10000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'k' : v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : 0 });
             const chart = LWC.createChart(document.getElementById('chart'), {
                 autoSize: true,
-                layout: { background: { type: 'solid', color: '#ffffff' }, textColor: '#666666', fontSize: 11, attributionLogo: true },
-                grid: { vertLines: { visible: false }, horzLines: { color: '#e6e6e6' } },
+                layout: { background: { type: 'solid', color: DARK ? 'rgba(0,0,0,0)' : '#ffffff' }, textColor: DARK ? '#ffffff' : '#666666', fontSize: 11, attributionLogo: true },
+                grid: { vertLines: { visible: false }, horzLines: DARK ? { visible: false } : { color: '#e6e6e6' } },
                 rightPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.05 } },
                 leftPriceScale: { visible: true, borderVisible: false, textColor: ETH_COLOR, scaleMargins: { top: 0.08, bottom: 0.05 } },
-                timeScale: { borderColor: '#cccccc', rightOffset: 2, minBarSpacing: 0.01, timeVisible: true, secondsVisible: false },
+                timeScale: { borderColor: DARK ? '#707073' : '#cccccc', rightOffset: 2, minBarSpacing: 0.01, timeVisible: true, secondsVisible: false },
                 crosshair: { mode: LWC.CrosshairMode.Normal },
                 localization: {
                     timeFormatter: t => new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
@@ -227,8 +241,8 @@
             // Legend (values under the cursor)
             const legend = document.getElementById('legend');
             const items = [
-                { name: 'Precio BTC', s: btcSeries, color: BTC_COLOR },
-                { name: 'Precio ETH', s: ethSeries, color: ETH_COLOR }
+                { name: 'BTC price', s: btcSeries, color: BTC_COLOR },
+                { name: 'ETH price', s: ethSeries, color: ETH_COLOR }
             ];
             items.forEach(item => {
                 const el = document.createElement('span');
@@ -297,9 +311,9 @@
                 '4h': fromBtc(merge(ethDailyPts, eth4hPts), '4h'),
                 'd': fromBtc(ethDailyPts, 'd')
             };
-            const keep = chart.timeScale().getVisibleRange();
             ethSeries.setData(ethRes[currentRes]);
-            if (keep) chart.timeScale().setVisibleRange(keep);
+            // The first zoom may not be applied yet (it waits for the chart size), so re-apply it
+            selectRange(selectedRange);
         })();
     </script>
 
