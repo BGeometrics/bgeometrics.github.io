@@ -5,34 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Realized Price</title>
     <style>
-        html, body { margin: 0; padding: 0; background: #000000; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
         #wrap { position: relative; width: 100%; height: 600px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; }
         #topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px 4px 10px; }
-        #title { font-size: 18px; color: #ffffff; text-decoration: none; margin-right: auto; }
+        #title { font-size: 18px; color: #333333; text-decoration: none; margin-right: auto; }
         #title:hover { text-decoration: underline; }
         .btn-group { display: flex; gap: 2px; }
-        .btn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; font-size: 12px; padding: 4px 8px; border-radius: 3px; cursor: pointer; }
-        .btn:hover { background: #1f1836; border-color: #ffffff; }
-        .btn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; font-weight: bold; }
+        .btn { border: 0; background: #f7f7f7; color: #333333; font-size: 12px; padding: 4px 8px; border-radius: 3px; cursor: pointer; }
+        .btn:hover { background: #e6ebf5; }
+        .btn.active { background: #e6e9ff; color: #000000; font-weight: bold; }
         #chart { position: relative; flex: 1; min-height: 0; }
-        #legend { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 12px; color: #ffffff; background: rgba(0,0,0,0.6); padding: 3px 8px; border-radius: 3px; pointer-events: auto; }
+        #legend { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 12px; color: #333333; background: rgba(255,255,255,0.75); padding: 3px 8px; border-radius: 3px; pointer-events: auto; }
         .leg { cursor: pointer; white-space: nowrap; user-select: none; }
         .leg .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
-        .leg.off { color: #555555; }
-        .leg.off .sw { background: #555555 !important; }
+        .leg.off { color: #cccccc; }
+        .leg.off .sw { background: #cccccc !important; }
         .leg .val { font-weight: bold; margin-left: 4px; }
-        #date { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 11px; color: #aaaaaa; pointer-events: none; }
+        #date { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 11px; color: #666666; pointer-events: none; }
         #nav { position: relative; height: 64px; margin: 0 10px 6px 10px; flex: none; }
         #nav-ov { position: absolute; left: 0; right: 0; top: 0; z-index: 3; cursor: pointer; touch-action: none; }
-        #nav-ov .mask { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.1); pointer-events: none; }
-        #nav-sel { position: absolute; top: 0; bottom: 0; border-left: 1px solid #CCCCCC; border-right: 1px solid #CCCCCC; background: transparent; cursor: grab; box-sizing: border-box; }
+        #nav-ov .mask { position: absolute; top: 0; bottom: 0; background: rgba(102,133,164,0.18); pointer-events: none; }
+        #nav-sel { position: absolute; top: 0; bottom: 0; border-left: 1px solid #999999; border-right: 1px solid #999999; background: rgba(102,133,164,0.08); cursor: grab; box-sizing: border-box; }
         #nav-sel:active { cursor: grabbing; }
-        .handle { position: absolute; top: 50%; width: 8px; height: 16px; margin-top: -8px; background: #BBBAC5; border: 1px solid #2F2B38; border-radius: 2px; cursor: ew-resize; box-sizing: border-box; }
-        .handle::after { content: ''; position: absolute; left: 2px; right: 2px; top: 4px; bottom: 4px; border-left: 1px solid #2F2B38; border-right: 1px solid #2F2B38; }
+        .handle { position: absolute; top: 50%; width: 8px; height: 16px; margin-top: -8px; background: #f2f2f2; border: 1px solid #999999; border-radius: 2px; cursor: ew-resize; box-sizing: border-box; }
+        .handle::after { content: ''; position: absolute; left: 2px; right: 2px; top: 4px; bottom: 4px; border-left: 1px solid #999999; border-right: 1px solid #999999; }
         .handle.l { left: -5px; }
         .handle.r { right: -5px; }
-        #credits { position: absolute; right: 70px; bottom: 34px; z-index: 3; font: 11px sans-serif, Verdana, "Trebuchet MS"; color: #f0f0f0; text-decoration: none; }
-        #credits:hover { color: #ffffff; }
+        #credits { position: absolute; right: 70px; bottom: 34px; z-index: 3; font: 11px sans-serif, Verdana, "Trebuchet MS"; color: #999999; text-decoration: none; }
+        #credits:hover { color: #333333; }
         @media (max-width: 800px) {
             #title { font-size: 15px; width: 100%; }
             .btn { padding: 3px 6px; font-size: 11px; }
@@ -81,10 +81,10 @@
         const LWC = LightweightCharts;
         const BASE = 'https://charts.bgeometrics.com/files/';
         const defs = [
-            { id: 'btc_price', name: 'BTC price',        file: 'realized_price_btc_price.json', color: '#ffffff' },
-            { id: 'rp',        name: 'Realized Price',   file: 'realized_price.json',           color: '#A3EDBA' },
-            { id: 'delta',     name: 'Delta price',      file: 'delta_cap.json',                color: '#F19E53' },
-            { id: 'tmm',       name: 'True Market Mean', file: 'true_market_mean.json',         color: '#6699A1' }
+            { id: 'btc_price', name: 'BTC price',        file: 'realized_price_btc_price.json', color: '#000000' },
+            { id: 'rp',        name: 'Realized Price',   file: 'realized_price.json',           color: '#2caffe' },
+            { id: 'delta',     name: 'Delta price',      file: 'delta_cap.json',                color: '#544fc5' },
+            { id: 'tmm',       name: 'True Market Mean', file: 'true_market_mean.json',         color: '#00e272' }
         ];
 
         const toPoints = raw => raw
@@ -102,28 +102,28 @@
         const chart = LWC.createChart(container, {
             autoSize: true,
             layout: {
-                background: { type: 'solid', color: '#000000' },
-                textColor: '#ffffff',
+                background: { type: 'solid', color: '#ffffff' },
+                textColor: '#666666',
                 fontSize: 11,
                 attributionLogo: true
             },
             grid: {
                 vertLines: { visible: false },
-                horzLines: { visible: false }
+                horzLines: { color: '#e6e6e6' }
             },
             rightPriceScale: {
                 mode: LWC.PriceScaleMode.Logarithmic,
                 borderVisible: false,
                 scaleMargins: { top: 0.12, bottom: 0.05 }
             },
-            timeScale: { borderColor: '#707073', rightOffset: 5, minBarSpacing: 0.01 },
+            timeScale: { borderColor: '#cccccc', rightOffset: 5, minBarSpacing: 0.01 },
             crosshair: { mode: LWC.CrosshairMode.Normal },
             localization: { priceFormatter: fmt }
         });
 
         try {
             LWC.createImageWatermark(chart.panes()[0], '../assets/img/BGeometrics_logo_write.png', {
-                alpha: 0.3, padding: 0, maxWidth: 128, maxHeight: 128
+                alpha: 0.1, padding: 0, maxWidth: 128, maxHeight: 128
             });
         } catch (e) { console.warn('Watermark not available', e); }
 
@@ -183,18 +183,18 @@
         const navMR = document.getElementById('nav-mr');
         const nav = LWC.createChart(navEl, {
             autoSize: true,
-            layout: { background: { type: 'solid', color: '#000000' }, textColor: '#cccccc', fontSize: 10, attributionLogo: false },
+            layout: { background: { type: 'solid', color: '#ffffff' }, textColor: '#666666', fontSize: 10, attributionLogo: false },
             grid: { vertLines: { visible: false }, horzLines: { visible: false } },
             rightPriceScale: { visible: false, scaleMargins: { top: 0.1, bottom: 0.02 } },
             leftPriceScale: { visible: false },
-            timeScale: { borderColor: '#707073', rightOffset: 0, minBarSpacing: 0.001, fixLeftEdge: true, fixRightEdge: true },
+            timeScale: { borderColor: '#cccccc', rightOffset: 0, minBarSpacing: 0.001, fixLeftEdge: true, fixRightEdge: true },
             crosshair: { vertLine: { visible: false, labelVisible: false }, horzLine: { visible: false, labelVisible: false } },
             handleScroll: false,
             handleScale: false
         });
         const navData = datasets[0];
         nav.addSeries(LWC.AreaSeries, {
-            lineColor: '#A3EDBA', topColor: 'rgba(163,237,186,0.30)', bottomColor: 'rgba(163,237,186,0.03)',
+            lineColor: '#6685a4', topColor: 'rgba(102,133,164,0.35)', bottomColor: 'rgba(102,133,164,0.05)',
             lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
         }).setData(navData.map(p => ({ time: p.time, value: Math.log10(p.value) }))); // log shape, values not shown
 
