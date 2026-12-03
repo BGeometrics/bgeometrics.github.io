@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bitcoin Price</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        #wrap { position: relative; width: 100%; height: 300px; margin: 0 auto; background: linear-gradient(180deg, #1f1836 0%, #45445d 100%); display: flex; flex-direction: column; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        #topbar { display: flex; align-items: center; gap: 2px; padding: 6px 8px 2px 8px; font-size: 12px; color: #ffffff; }
+        #topbar .lbl { margin-right: 6px; }
+        .rbtn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; font-size: 12px; line-height: 1.2; padding: 3px 7px; border-radius: 3px; cursor: pointer; }
+        .rbtn:hover { background: #1f1836; border-color: #ffffff; }
+        .rbtn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; font-weight: bold; }
+        #chart { position: relative; flex: 1; min-height: 0; }
+        #legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 16px; font-size: 11px; color: #ffffff; padding: 2px 0 6px 0; }
+        .leg { cursor: pointer; white-space: nowrap; user-select: none; }
+        .leg .sw { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; }
+        .leg.off { color: #77768a; }
+        .leg.off .sw { background: #77768a !important; }
+        .leg .val { font-weight: bold; margin-left: 4px; }
+        @media (max-width: 500px) {
+            #topbar .lbl { display: none; }
+            .rbtn { padding: 3px 5px; font-size: 11px; }
+        }
+    </style>
+</head>
+
+<body data-bs-theme="dark">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
+
+    <div id="wrap">
+        <div id="topbar">
+            <span class="lbl">Zoom</span>
+            <div id="ranges" style="display:flex; gap:2px; flex-wrap:wrap;">
+                <button class="rbtn" data-range="1d">1d</button>
+                <button class="rbtn active" data-range="1w">1w</button>
+                <button class="rbtn" data-range="1m">1m</button>
+                <button class="rbtn" data-range="3m">3m</button>
+                <button class="rbtn" data-range="6m">6m</button>
+                <button class="rbtn" data-range="1y">1y</button>
+                <button class="rbtn" data-range="2y">2y</button>
+                <button class="rbtn" data-range="4y">4y</button>
+                <button class="rbtn" data-range="all">All</button>
+            </div>
+        </div>
+        <div id="chart"></div>
+        <div id="legend"></div>
+    </div>
+
+    <div id="returns" class="d-flex justify-content-center my-3">
+        <div class="vr mx-2"></div>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
+                <span class="small">Price now</span>
+                <span class="fw-bold"></span>
+            </button>
+            <div id="return-periods" class="d-flex flex-wrap gap-2"></div>
+        </div>
+        <div class="vr mx-2"></div>
+    </div>
+
+    <script>
+        (async () => {
+            const LWC = LightweightCharts;
+            const BTC_COLOR = '#ffffff', ETH_COLOR = '#627EEA';
+            const getJson = url => fetch(url).then(response => response.json()).catch(() => []);
+
+            const [data_price, data_ohlc, data_ohlc_1h] = await Promise.all([
+                getJson('https://charts.bgeometrics.com/files/realized_price_btc_price.json'),
+                getJson('https://charts.bgeometrics.com/files/btc_ohlc_4h.json'),
+                getJson('https://charts.bgeometrics.com/files/btc_ohlc_1h.json')
+            ]);
+
+            const oneYearAgo = new Date();
+            oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+            const cutoffTimestamp = oneYearAgo.getTime();
+
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            const cutoffTimestampWeek = oneWeekAgo.getTime();
+
+            // Same mixed-resolution close series as btc_price_300.html (used for the returns boxes):
+            // daily until a year ago, 4h for the last year, 1h for the last week.
+            const data_price_until_year = data_price.filter(item => item[0] < cutoffTimestamp);
+            const data_ohlc_from_year = data_ohlc
+                .filter(item => item[0] >= cutoffTimestamp && item[0] < cutoffTimestampWeek)
+                .map(item => [item[0], item[4]]);
+            const data_ohlc_from_week = data_ohlc_1h
+                .filter(item => item[0] >= cutoffTimestampWeek)
+                .map(item => [item[0], item[4]]);
+            const close_prices = data_price_until_year
+                .concat(data_ohlc_from_year)
+                .concat(data_ohlc_from_week);
+
+            const lastPrice = close_prices.length > 0 ? close_prices[close_prices.length - 1][1] : null;
+            const lastTs = close_prices.length > 0 ? close_prices[close_prices.length - 1][0] : null;
+            const priceAt = (ts) => {
+                let lo = 0, hi = close_prices.length - 1, idx = -1;
+                while (lo <= hi) {
+                    const mid = (lo + hi) >> 1;
+                    if (close_prices[mid][0] <= ts) { idx = mid; lo = mid + 1; } else { hi = mid - 1; }
+                }
+                return idx >= 0 ? close_prices[idx] : null;
+            };
+
+            // ---- Returns boxes (same logic as the original) ----
+            const returnButtons = document.querySelectorAll('#returns button');
+            const getButtonClass = (value) => value >= 0 ? 'text-success' : 'text-danger';
+            const UNITS = {h: ['h', 'h'], d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years']};
+            const periodLabel = ([n, u]) => (u === 'h' ? n + ' h' : n + ' ' + UNITS[u][n === 1 ? 0 : 1]);
+            const shiftDate = (ts, [n, u]) => {
+                const d = new Date(ts);
+                if (u === 'h') d.setHours(d.getHours() - n);
+                else if (u === 'd') d.setDate(d.getDate() - n);
+                else if (u === 'w') d.setDate(d.getDate() - 7 * n);
+                else if (u === 'm') d.setMonth(d.getMonth() - n);
+                else d.setFullYear(d.getFullYear() - n);
+                return d.getTime();
+            };
+            // [amount, unit, zoom button]
+            const PERIODS = [[24, 'h', '1d'], [1, 'w', '1w'], [1, 'm', '1m'], [3, 'm', '3m'], [6, 'm', '6m'], [1, 'y', '1y'], [2, 'y', '2y'], [4, 'y', '4y']];
+            const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            const periodsBox = document.getElementById('return-periods');
+            let selectedRange = '1w';
+            const periodButtons = PERIODS.map(p => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3';
+                const label = document.createElement('span');
+                label.className = 'small';
+                label.textContent = periodLabel(p);
+                const value = document.createElement('span');
+                value.className = 'fw-bold';
+                btn.append(label, value);
+                btn.addEventListener('click', () => selectRange(p[2]));
+                periodsBox.appendChild(btn);
+                return btn;
+            });
+            function updateReturns(minTs, maxTs, selectedText) {
+                if (!close_prices.length) return;
+                const end = priceAt(Math.min(maxTs ?? lastTs, lastTs));
+                if (!end) return;
+                const isLast = end[0] === lastTs;
+                const label = returnButtons[0].querySelectorAll('span')[0];
+                const value = returnButtons[0].querySelectorAll('span')[1];
+                label.textContent = isLast ? 'Price now' : 'Price ' + fmtDate(end[0]);
+                value.textContent = '$' + end[1].toFixed(end[1] < 100 ? 2 : 0);
+                value.className = 'fw-bold text-success';
+
+                const firstTs = close_prices[0][0];
+                const span = end[0] - Math.max(minTs ?? firstTs, firstTs);
+                PERIODS.forEach((p, i) => {
+                    const ts = shiftDate(end[0], p);
+                    const start = ts >= firstTs ? priceAt(ts) : null;
+                    const span_el = periodButtons[i].querySelectorAll('span')[1];
+                    if (!start || !start[1] || start[0] >= end[0]) {
+                        span_el.textContent = '—';
+                        span_el.className = 'fw-bold text-secondary';
+                    } else {
+                        const ret = (end[1] / start[1] - 1) * 100;
+                        span_el.textContent = ret.toFixed(2) + '%';
+                        span_el.className = `fw-bold ${getButtonClass(ret)}`;
+                    }
+                    const nominal = end[0] - ts;
+                    const isActive = selectedText === p[2] && Math.abs(span - nominal) < 0.15 * nominal;
+                    periodButtons[i].classList.toggle('border-2', isActive);
+                    periodButtons[i].classList.toggle('border-light', isActive);
+                });
+            }
+
+            // ---- Chart ----
+            const fmt = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const fmtAxis = v => v >= 10000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'k' : v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : 0 });
+            const chart = LWC.createChart(document.getElementById('chart'), {
+                autoSize: true,
+                layout: { background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: '#ffffff', fontSize: 11, attributionLogo: true },
+                grid: { vertLines: { visible: false }, horzLines: { visible: false } },
+                rightPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.05 } },
+                leftPriceScale: { visible: true, borderVisible: false, textColor: ETH_COLOR, scaleMargins: { top: 0.08, bottom: 0.05 } },
+                timeScale: { borderColor: '#707073', rightOffset: 2, minBarSpacing: 0.01, timeVisible: true, secondsVisible: false },
+                crosshair: { mode: LWC.CrosshairMode.Normal },
+                localization: {
+                    timeFormatter: t => new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
+                }
+            });
+            const axisFormat = { type: 'custom', minMove: 0.01, formatter: fmtAxis };
+            const btcSeries = chart.addSeries(LWC.LineSeries, {
+                color: BTC_COLOR, lineWidth: 2, priceScaleId: 'right', priceLineVisible: false, priceFormat: axisFormat
+            });
+            const ethSeries = chart.addSeries(LWC.LineSeries, {
+                color: ETH_COLOR, lineWidth: 1.5, priceScaleId: 'left', priceLineVisible: false, lastValueVisible: false, priceFormat: axisFormat
+            });
+
+            // Lightweight Charts spaces points evenly, so each zoom uses a single resolution:
+            // 1h for 1d/1w, 4h for 1m..1y, daily for 2y/4y/All.
+            const toPts = rows => {
+                const out = [];
+                let prev = -Infinity;
+                for (const r of rows) {
+                    if (!r || r[1] == null || !(r[1] > 0)) continue;
+                    const time = Math.floor(r[0] / 1000);
+                    if (time > prev) { out.push({ time, value: r[1] }); prev = time; }
+                }
+                return out;
+            };
+            const lastClose = rows => rows.length ? [rows[rows.length - 1]] : [];
+            const close = rows => rows.map(r => [r[0], r[4]]);
+            const DAY_MS = 86400000;
+            const btcRes = {
+                '1h': toPts(close(data_ohlc_1h.filter(r => r[0] >= Date.now() - 120 * DAY_MS))),
+                '4h': toPts(close(data_ohlc).concat(lastClose(close(data_ohlc_1h)))),
+                'd': toPts(data_price.concat(lastClose(close(data_ohlc_1h))))
+            };
+            let ethRes = { '1h': [], '4h': [], 'd': [] };
+            const RES_OF = { '1d': '1h', '1w': '1h', '1m': '4h', '3m': '4h', '6m': '4h', '1y': '4h', '2y': 'd', '4y': 'd', 'all': 'd' };
+            let currentRes = null;
+            function setResolution(res) {
+                if (res === currentRes) return;
+                currentRes = res;
+                btcSeries.setData(btcRes[res]);
+                ethSeries.setData(ethRes[res]);
+            }
+
+            // Legend (values under the cursor)
+            const legend = document.getElementById('legend');
+            const items = [
+                { name: 'BTC price', s: btcSeries, color: BTC_COLOR },
+                { name: 'ETH price', s: ethSeries, color: ETH_COLOR }
+            ];
+            items.forEach(item => {
+                const el = document.createElement('span');
+                el.className = 'leg';
+                el.innerHTML = `<span class="sw" style="background:${item.color}"></span>${item.name}<span class="val"></span>`;
+                el.addEventListener('click', () => {
+                    const visible = !item.s.options().visible;
+                    item.s.applyOptions({ visible });
+                    el.classList.toggle('off', !visible);
+                });
+                legend.appendChild(el);
+                item.valEl = el.querySelector('.val');
+            });
+            chart.subscribeCrosshairMove(param => {
+                items.forEach(item => {
+                    const d = param && param.point && param.time !== undefined ? param.seriesData.get(item.s) : null;
+                    item.valEl.textContent = d && d.value !== undefined ? fmt(d.value) : '';
+                });
+            });
+
+            // Zoom buttons
+            const RANGE_PERIOD = Object.fromEntries(PERIODS.map(p => [p[2], p]));
+            const rangeButtons = document.querySelectorAll('#ranges .rbtn');
+            function selectRange(r) {
+                selectedRange = r;
+                rangeButtons.forEach(b => b.classList.toggle('active', b.dataset.range === r));
+                setResolution(RES_OF[r]);
+                const pts = btcRes[currentRes];
+                if (!pts.length) return;
+                const last = pts[pts.length - 1].time;
+                if (r === 'all') {
+                    chart.timeScale().fitContent();
+                } else {
+                    const from = Math.floor(shiftDate(last * 1000, RANGE_PERIOD[r]) / 1000);
+                    chart.timeScale().setVisibleRange({ from: Math.max(from, pts[0].time), to: last });
+                }
+            }
+            rangeButtons.forEach(btn => btn.addEventListener('click', () => selectRange(btn.dataset.range)));
+
+            chart.timeScale().subscribeVisibleTimeRangeChange(range => {
+                if (!range) return;
+                // On manual zoom/scroll the box highlight is kept only while the span still matches (see updateReturns)
+                updateReturns(range.from * 1000, range.to * 1000, selectedRange);
+            });
+
+            selectRange('1w');
+
+            // ETH on its own axis with the same resolutions (eth_ohlc_*, refreshed hourly on Mercurio)
+            const [eth_daily, eth_4h, eth_1h] = await Promise.all([
+                getJson('https://charts.bgeometrics.com/files/eth_price_full.json'),
+                getJson('https://charts.bgeometrics.com/files/eth_ohlc_4h.json'),
+                getJson('https://charts.bgeometrics.com/files/eth_ohlc_1h.json')
+            ]);
+            // If an intraday file is missing or short, the coarser one fills the start of the period
+            const eth4hPts = toPts(close(eth_4h).concat(lastClose(close(eth_1h))));
+            const ethDailyPts = toPts(eth_daily.concat(lastClose(close(eth_1h.length ? eth_1h : eth_4h))));
+            const merge = (coarse, fine) => {
+                if (!fine.length) return coarse;
+                const start = fine[0].time;
+                return coarse.filter(p => p.time < start).concat(fine);
+            };
+            // Never start before BTC in the same resolution: extra times on the left would shift the view
+            const fromBtc = (pts, res) => btcRes[res].length ? pts.filter(p => p.time >= btcRes[res][0].time) : pts;
+            ethRes = {
+                '1h': fromBtc(merge(eth4hPts, toPts(close(eth_1h))), '1h'),
+                '4h': fromBtc(merge(ethDailyPts, eth4hPts), '4h'),
+                'd': fromBtc(ethDailyPts, 'd')
+            };
+            const keep = chart.timeScale().getVisibleRange();
+            ethSeries.setData(ethRes[currentRes]);
+            if (keep) chart.timeScale().setVisibleRange(keep);
+        })();
+    </script>
+
+</body>
+
+</html>

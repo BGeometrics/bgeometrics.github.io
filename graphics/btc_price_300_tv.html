@@ -290,12 +290,16 @@
                 const start = fine[0].time;
                 return coarse.filter(p => p.time < start).concat(fine);
             };
+            // Never start before BTC in the same resolution: extra times on the left would shift the view
+            const fromBtc = (pts, res) => btcRes[res].length ? pts.filter(p => p.time >= btcRes[res][0].time) : pts;
             ethRes = {
-                '1h': merge(eth4hPts, toPts(close(eth_1h))),
-                '4h': merge(ethDailyPts, eth4hPts),
-                'd': ethDailyPts
+                '1h': fromBtc(merge(eth4hPts, toPts(close(eth_1h))), '1h'),
+                '4h': fromBtc(merge(ethDailyPts, eth4hPts), '4h'),
+                'd': fromBtc(ethDailyPts, 'd')
             };
+            const keep = chart.timeScale().getVisibleRange();
             ethSeries.setData(ethRes[currentRes]);
+            if (keep) chart.timeScale().setVisibleRange(keep);
         })();
     </script>
 
