@@ -8,18 +8,18 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        #wrap { position: relative; width: 100%; height: 300px; margin: 0 auto; background: linear-gradient(180deg, #1f1836 0%, #45445d 100%); display: flex; flex-direction: column; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
-        #topbar { display: flex; align-items: center; gap: 2px; padding: 6px 8px 2px 8px; font-size: 12px; color: #ffffff; }
+        #wrap { position: relative; width: 100%; height: 300px; margin: 0 auto; background: #ffffff; display: flex; flex-direction: column; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        #topbar { display: flex; align-items: center; gap: 2px; padding: 6px 8px 2px 8px; font-size: 12px; color: #666666; }
         #topbar .lbl { margin-right: 6px; }
-        .rbtn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; font-size: 12px; line-height: 1.2; padding: 3px 7px; border-radius: 3px; cursor: pointer; }
-        .rbtn:hover { background: #1f1836; border-color: #ffffff; }
-        .rbtn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; font-weight: bold; }
+        .rbtn { border: 0; background: #f7f7f7; color: #333333; font-size: 12px; line-height: 1.2; padding: 3px 7px; border-radius: 3px; cursor: pointer; }
+        .rbtn:hover { background: #e6ebf5; }
+        .rbtn.active { background: #e6e9ff; color: #000000; font-weight: bold; }
         #chart { position: relative; flex: 1; min-height: 0; }
-        #legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 16px; font-size: 11px; color: #ffffff; padding: 2px 0 6px 0; }
+        #legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 16px; font-size: 11px; color: #333333; padding: 2px 0 6px 0; }
         .leg { cursor: pointer; white-space: nowrap; user-select: none; }
         .leg .sw { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; }
-        .leg.off { color: #77768a; }
-        .leg.off .sw { background: #77768a !important; }
+        .leg.off { color: #cccccc; }
+        .leg.off .sw { background: #cccccc !important; }
         .leg .val { font-weight: bold; margin-left: 4px; }
         @media (max-width: 500px) {
             #topbar .lbl { display: none; }
@@ -66,7 +66,7 @@
     <script>
         (async () => {
             const LWC = LightweightCharts;
-            const BTC_COLOR = '#ffffff', ETH_COLOR = '#627EEA';
+            const BTC_COLOR = '#000000', ETH_COLOR = '#627EEA';
             const getJson = url => fetch(url).then(response => response.json()).catch(() => []);
 
             const [data_price, data_ohlc, data_ohlc_1h] = await Promise.all([
@@ -176,11 +176,11 @@
             const fmtAxis = v => v >= 10000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'k' : v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : 0 });
             const chart = LWC.createChart(document.getElementById('chart'), {
                 autoSize: true,
-                layout: { background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: '#ffffff', fontSize: 11, attributionLogo: true },
-                grid: { vertLines: { visible: false }, horzLines: { visible: false } },
+                layout: { background: { type: 'solid', color: '#ffffff' }, textColor: '#666666', fontSize: 11, attributionLogo: true },
+                grid: { vertLines: { visible: false }, horzLines: { color: '#e6e6e6' } },
                 rightPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.05 } },
                 leftPriceScale: { visible: true, borderVisible: false, textColor: ETH_COLOR, scaleMargins: { top: 0.08, bottom: 0.05 } },
-                timeScale: { borderColor: '#707073', rightOffset: 2, minBarSpacing: 0.01, timeVisible: true, secondsVisible: false },
+                timeScale: { borderColor: '#cccccc', rightOffset: 2, minBarSpacing: 0.01, timeVisible: true, secondsVisible: false },
                 crosshair: { mode: LWC.CrosshairMode.Normal },
                 localization: {
                     timeFormatter: t => new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
