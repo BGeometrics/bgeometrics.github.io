@@ -61,7 +61,7 @@
     <script src="../assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 
     <div id="wrap">
-        <a id="title" href="https://charts.bgeometrics.com" target="_top">Bitcoin and Ethereum price (USD)</a>
+        <a id="title" href="https://charts.bgeometrics.com" target="_top">Precio de Bitcoin y Ethereum (USD)</a>
         <div id="topbar">
             <span class="lbl">Zoom</span>
             <div id="ranges" style="display:flex; gap:2px; flex-wrap:wrap;">
@@ -84,7 +84,7 @@
         <div class="vr mx-2"></div>
         <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-outline-secondary d-flex flex-column align-items-center py-1 px-3">
-                <span class="small">Price now</span>
+                <span class="small">Precio actual</span>
                 <span class="fw-bold"></span>
             </button>
             <div id="return-periods" class="d-flex flex-wrap gap-2"></div>
@@ -139,7 +139,7 @@
             // ---- Returns boxes (same logic as the original) ----
             const returnButtons = document.querySelectorAll('#returns button');
             const getButtonClass = (value) => value >= 0 ? 'text-success' : 'text-danger';
-            const UNITS = {h: ['h', 'h'], d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years']};
+            const UNITS = {h: ['h', 'h'], d: ['día', 'días'], w: ['semana', 'semanas'], m: ['mes', 'meses'], y: ['año', 'años']};
             const periodLabel = ([n, u]) => (u === 'h' ? n + ' h' : n + ' ' + UNITS[u][n === 1 ? 0 : 1]);
             const shiftDate = (ts, [n, u]) => {
                 const d = new Date(ts);
@@ -152,7 +152,7 @@
             };
             // [amount, unit, zoom button]
             const PERIODS = [[24, 'h', '1d'], [1, 'w', '1w'], [1, 'm', '1m'], [3, 'm', '3m'], [6, 'm', '6m'], [1, 'y', '1y'], [2, 'y', '2y'], [4, 'y', '4y']];
-            const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
             const periodsBox = document.getElementById('return-periods');
             let selectedRange = '1w';
             const periodButtons = PERIODS.map(p => {
@@ -175,7 +175,7 @@
                 const isLast = end[0] === lastTs;
                 const label = returnButtons[0].querySelectorAll('span')[0];
                 const value = returnButtons[0].querySelectorAll('span')[1];
-                label.textContent = isLast ? 'Price now' : 'Price ' + fmtDate(end[0]);
+                label.textContent = isLast ? 'Precio actual' : 'Precio ' + fmtDate(end[0]);
                 value.textContent = '$' + end[1].toFixed(end[1] < 100 ? 2 : 0);
                 value.className = 'fw-bold text-success';
 
@@ -261,8 +261,8 @@
             // Legend (values under the cursor)
             const legend = document.getElementById('legend');
             const items = [
-                { name: 'BTC price', s: btcSeries, color: BTC_COLOR },
-                { name: 'ETH price', s: ethSeries, color: ETH_COLOR }
+                { name: 'Precio BTC', s: btcSeries, color: BTC_COLOR },
+                { name: 'Precio ETH', s: ethSeries, color: ETH_COLOR }
             ];
             items.forEach(item => {
                 const el = document.createElement('span');

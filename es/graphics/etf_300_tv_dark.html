@@ -133,7 +133,7 @@
         totalSeries.setData(totalPts);
         chart.priceScale('total').applyOptions({ scaleMargins: { top: 0.08, bottom: 0.2 } });
 
-        // BTC price on the left axis, drawn on top
+        // Precio BTC on the left axis, drawn on top
         const priceSeries = chart.addSeries(LWC.LineSeries, {
             color: C.price, lineWidth: 2, priceScaleId: 'left', priceLineVisible: false, lastValueVisible: false, priceFormat: compactFmt
         });
@@ -141,7 +141,7 @@
 
         // Legend (values under the cursor)
         const items = [
-            { name: 'BTC price', s: priceSeries, sw: C.price, line: true, fmt: v => '$' + num(v, 2) },
+            { name: 'Precio BTC', s: priceSeries, sw: C.price, line: true, fmt: v => '$' + num(v, 2) },
             { name: 'ETF flow BTC', s: flowSeries, sw: `linear-gradient(90deg, ${C.flowUp} 50%, ${C.flowDown} 50%)`, fmt: v => num(v, 2) },
             { name: 'ETF Total BTC', s: totalSeries, sw: C.total, line: true, fmt: v => num(v, 2) },
             { name: 'ETF flow USD', s: usdSeries, sw: `linear-gradient(90deg, ${C.usdUp} 50%, ${C.usdDown} 50%)`, fmt: v => '$' + num(v, 2) }

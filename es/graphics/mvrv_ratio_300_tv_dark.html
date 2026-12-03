@@ -117,7 +117,7 @@
         chart.priceScale('right').applyOptions({ scaleMargins: { top: 0.08, bottom: 0.02 } });
 
         const items = [
-            { name: 'BTC price', s: priceSeries, pts: pricePts, sw: C.price, fmt: v => '$' + num(v, 2) },
+            { name: 'Precio BTC', s: priceSeries, pts: pricePts, sw: C.price, fmt: v => '$' + num(v, 2) },
             { name: 'MVRV 365D MA', s: maSeries, pts: maPts, sw: C.ma, fmt: v => num(v, 2) },
             { name: 'MVRV', s: mvrvSeries, pts: mvrvPts, sw: C.mvrv, fmt: v => num(v, 2) }
         ];

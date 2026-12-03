@@ -175,7 +175,7 @@
         ma30Series.setData(ma30Pts);
 
         const series = [
-            { name: 'BTC price', s: priceSeries, pts: pricePts, sw: COLORS.price },
+            { name: 'Precio BTC', s: priceSeries, pts: pricePts, sw: COLORS.price },
             { name: 'Regime Score', s: scoreSeries, pts: scorePts, sw: 'linear-gradient(90deg,#e74c3c,#e67e22,#f1c40f,#2ecc71)', zone: true },
             { name: 'Regime Score 7D MA', s: ma7Series, pts: ma7Pts, sw: COLORS.ma7 },
             { name: 'Regime Score 30D MA', s: ma30Series, pts: ma30Pts, sw: COLORS.ma30 }
@@ -353,7 +353,7 @@
         applyRange('all');
         layoutNav();
 
-        // Log / Linear switch (BTC price axis, like the original)
+        // Log / Linear switch (Precio BTC axis, like the original)
         const scaleBtn = document.getElementById('scaleBtn');
         let isLog = true;
         scaleBtn.addEventListener('click', () => {
