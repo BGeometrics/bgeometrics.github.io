@@ -46,8 +46,8 @@
         <div id="topbar">
             <div id="ranges">
                 <span class="lbl">Zoom</span>
-                <button class="rbtn active" data-range="1m">1m</button>
-                <button class="rbtn" data-range="3m">3m</button>
+                <button class="rbtn" data-range="1m">1m</button>
+                <button class="rbtn active" data-range="3m">3m</button>
                 <button class="rbtn" data-range="6m">6m</button>
                 <button class="rbtn" data-range="1y">1y</button>
                 <button class="rbtn" data-range="4y">4y</button>
@@ -166,10 +166,10 @@
             });
         });
 
-        // Zoom buttons (1m selected, like the original)
+        // Zoom buttons (3m selected by default)
         const lastTime = Math.max(...[pricePts, flowPts, totalPts].map(p => p.length ? p[p.length - 1].time : 0));
         const firstTime = Math.min(...[pricePts, flowPts, totalPts].map(p => p.length ? p[0].time : Infinity));
-        let selectedRange = '1m';
+        let selectedRange = '3m';
         function selectRange(r) {
             selectedRange = r;
             document.querySelectorAll('#ranges .rbtn').forEach(b => b.classList.toggle('active', b.dataset.range === r));
