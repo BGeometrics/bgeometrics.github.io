@@ -103,7 +103,8 @@
     <script>
     (async () => {
         const LWC = LightweightCharts;
-        const COLORS = DARK ? { price: '#ffffff', ma7: '#F19E53', ma30: '#6699A1' } : { price: '#000000', ma7: '#00e272', ma30: '#fe6a35' };
+        // Highcharts palette order skips series with an explicit colour: Regime Score #0, 7D MA #1, 30D MA #2
+        const COLORS = DARK ? { price: '#ffffff', ma7: '#A3EDBA', ma30: '#F19E53' } : { price: '#000000', ma7: '#544fc5', ma30: '#00e272' };
         const zoneColor = v => v < 25 ? '#e74c3c' : v < 50 ? '#e67e22' : v < 75 ? '#f1c40f' : '#2ecc71';
 
         // Same gated loading as regime_score.html (subscribers get full history from the API)
