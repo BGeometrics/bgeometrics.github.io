@@ -4,6 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bitcoin OHLC</title>
+    <script>
+        // Dark theme when served as *_dark.html (the site generator copies this file to *_dark.html)
+        var DARK = /_dark\.html$/.test(location.pathname);
+        if (DARK) document.documentElement.classList.add('dark');
+    </script>
     <style>
         html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
         #wrap { position: relative; width: 100%; height: 600px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; }
@@ -40,6 +45,23 @@
             #legend { font-size: 11px; gap: 2px 10px; }
             #credits { right: 60px; }
         }
+        /* Dark theme (brand-dark, like the Highcharts *_dark.html pages) */
+        html.dark, html.dark body { background: #000000; }
+        html.dark #title { color: #ffffff; }
+        html.dark .btn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; }
+        html.dark .btn:hover { background: #1f1836; border-color: #ffffff; }
+        html.dark .btn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; }
+        html.dark #legend { color: #ffffff; background: rgba(0,0,0,0.6); }
+        html.dark .leg.off { color: #555555; }
+        html.dark .leg.off .sw { background: #555555 !important; }
+        html.dark .leg .k { color: #aaaaaa; }
+        html.dark #date { color: #aaaaaa; }
+        html.dark #credits { color: #f0f0f0; }
+        html.dark #credits:hover { color: #ffffff; }
+        html.dark #nav-ov .mask { background: rgba(255,255,255,0.1); }
+        html.dark #nav-sel { border-left-color: #CCCCCC; border-right-color: #CCCCCC; background: transparent; }
+        html.dark .handle { background: #BBBAC5; border-color: #2F2B38; }
+        html.dark .handle::after { border-left-color: #2F2B38; border-right-color: #2F2B38; }
     </style>
 </head>
 <body>
@@ -79,7 +101,7 @@
     <script>
     (async () => {
         const LWC = LightweightCharts;
-        const UP = '#06b535', DOWN = '#f21313', VOL = '#544fc5';
+        const UP = '#06b535', DOWN = '#f21313', VOL = DARK ? '#A3EDBA' : '#544fc5';
         const raw = await fetch('https://charts.bgeometrics.com/files/btc_ohlc.json').then(r => r.json());
 
         // [ms, open, high, low, close, volume]
@@ -102,22 +124,22 @@
         const chart = LWC.createChart(container, {
             autoSize: true,
             layout: {
-                background: { type: 'solid', color: '#ffffff' },
-                textColor: '#666666',
+                background: { type: 'solid', color: DARK ? '#000000' : '#ffffff' },
+                textColor: DARK ? '#ffffff' : '#666666',
                 fontSize: 11,
                 attributionLogo: true,
-                panes: { separatorColor: '#e6e6e6', separatorHoverColor: 'rgba(102,133,164,0.15)', enableResize: true }
+                panes: { separatorColor: DARK ? '#2a2a2e' : '#e6e6e6', separatorHoverColor: DARK ? 'rgba(255,255,255,0.12)' : 'rgba(102,133,164,0.15)', enableResize: true }
             },
             grid: {
                 vertLines: { visible: false },
-                horzLines: { color: '#e6e6e6' }
+                horzLines: DARK ? { visible: false } : { color: '#e6e6e6' }
             },
             rightPriceScale: {
                 mode: LWC.PriceScaleMode.Normal,
                 borderVisible: false,
                 scaleMargins: { top: 0.12, bottom: 0.05 }
             },
-            timeScale: { borderColor: '#cccccc', rightOffset: 5, minBarSpacing: 0.01 },
+            timeScale: { borderColor: DARK ? '#707073' : '#cccccc', rightOffset: 5, minBarSpacing: 0.01 },
             crosshair: { mode: LWC.CrosshairMode.Normal }
         });
 
@@ -139,8 +161,8 @@
         chart.panes()[1].setStretchFactor(1);
 
         try {
-            LWC.createImageWatermark(chart.panes()[0], '../assets/img/BGeometrics_logo_write.png', {
-                alpha: 0.1, padding: 0, maxWidth: 128, maxHeight: 128
+            LWC.createImageWatermark(chart.panes()[0], DARK ? '../assets/img/BGeometrics_logo_write.png' : '../assets/img/BGeometrics_logo_write.png', {
+                alpha: DARK ? 0.3 : 0.1, padding: 0, maxWidth: 128, maxHeight: 128
             });
         } catch (e) { console.warn('Watermark not available', e); }
 
@@ -190,18 +212,18 @@
         const navMR = document.getElementById('nav-mr');
         const nav = LWC.createChart(navEl, {
             autoSize: true,
-            layout: { background: { type: 'solid', color: '#ffffff' }, textColor: '#666666', fontSize: 10, attributionLogo: false },
+            layout: { background: { type: 'solid', color: DARK ? '#000000' : '#ffffff' }, textColor: DARK ? '#cccccc' : '#666666', fontSize: 10, attributionLogo: false },
             grid: { vertLines: { visible: false }, horzLines: { visible: false } },
             rightPriceScale: { visible: false, scaleMargins: { top: 0.1, bottom: 0.02 } },
             leftPriceScale: { visible: false },
-            timeScale: { borderColor: '#cccccc', rightOffset: 0, minBarSpacing: 0.001, fixLeftEdge: true, fixRightEdge: true },
+            timeScale: { borderColor: DARK ? '#707073' : '#cccccc', rightOffset: 0, minBarSpacing: 0.001, fixLeftEdge: true, fixRightEdge: true },
             crosshair: { vertLine: { visible: false, labelVisible: false }, horzLine: { visible: false, labelVisible: false } },
             handleScroll: false,
             handleScale: false
         });
         const navData = candles.map(c => ({ time: c.time, value: c.close }));
         nav.addSeries(LWC.AreaSeries, {
-            lineColor: '#6685a4', topColor: 'rgba(102,133,164,0.35)', bottomColor: 'rgba(102,133,164,0.05)',
+            lineColor: DARK ? '#A3EDBA' : '#6685a4', topColor: DARK ? 'rgba(163,237,186,0.30)' : 'rgba(102,133,164,0.35)', bottomColor: DARK ? 'rgba(163,237,186,0.03)' : 'rgba(102,133,164,0.05)',
             lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
         }).setData(navData);
 
