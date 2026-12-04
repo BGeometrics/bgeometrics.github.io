@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Net Capital Flow</title>
+    <script>
+        // Dark theme when served as *_dark.html (the site generator copies this file to *_dark.html)
+        var DARK = /_dark\.html$/.test(location.pathname);
+        if (DARK) document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        #wrap { position: relative; width: 100%; height: 600px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; }
+        #topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px 4px 10px; }
+        #title { font-size: 18px; color: #333333; text-decoration: none; margin-right: auto; }
+        #title:hover { text-decoration: underline; }
+        .btn-group { display: flex; gap: 2px; }
+        .btn { border: 0; background: #f7f7f7; color: #333333; font-size: 12px; padding: 4px 8px; border-radius: 3px; cursor: pointer; }
+        .btn:hover { background: #e6ebf5; }
+        .btn.active { background: #e6e9ff; color: #000000; font-weight: bold; }
+        #chart { position: relative; flex: 1; min-height: 0; }
+        #legend { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 12px; color: #333333; background: rgba(255,255,255,0.75); padding: 3px 8px; border-radius: 3px; pointer-events: auto; }
+        .leg { cursor: pointer; white-space: nowrap; user-select: none; }
+        .leg .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+        .leg.off { color: #cccccc; }
+        .leg.off .sw { background: #cccccc !important; }
+        .leg .val { font-weight: bold; margin-left: 4px; }
+        #date { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 11px; color: #666666; pointer-events: none; }
+        #nav { position: relative; height: 64px; margin: 0 10px 6px 10px; flex: none; }
+        #nav-ov { position: absolute; left: 0; right: 0; top: 0; z-index: 3; cursor: pointer; touch-action: none; }
+        #nav-ov .mask { position: absolute; top: 0; bottom: 0; background: rgba(102,133,164,0.18); pointer-events: none; }
+        #nav-sel { position: absolute; top: 0; bottom: 0; border-left: 1px solid #999999; border-right: 1px solid #999999; background: rgba(102,133,164,0.08); cursor: grab; box-sizing: border-box; }
+        #nav-sel:active { cursor: grabbing; }
+        .handle { position: absolute; top: 50%; width: 8px; height: 16px; margin-top: -8px; background: #f2f2f2; border: 1px solid #999999; border-radius: 2px; cursor: ew-resize; box-sizing: border-box; }
+        .handle::after { content: ''; position: absolute; left: 2px; right: 2px; top: 4px; bottom: 4px; border-left: 1px solid #999999; border-right: 1px solid #999999; }
+        .handle.l { left: -5px; }
+        .handle.r { right: -5px; }
+        #credits { position: absolute; right: 70px; bottom: 34px; z-index: 3; font: 11px sans-serif, Verdana, "Trebuchet MS"; color: #999999; text-decoration: none; }
+        #credits:hover { color: #333333; }
+        @media (max-width: 800px) {
+            #title { font-size: 15px; width: 100%; }
+            .btn { padding: 3px 6px; font-size: 11px; }
+            #legend { font-size: 11px; gap: 2px 10px; }
+            #credits { right: 60px; }
+        }
+        /* Dark theme (brand-dark, like the Highcharts *_dark.html pages) */
+        html.dark, html.dark body { background: #000000; }
+        html.dark #title { color: #ffffff; }
+        html.dark .btn { border: 1px solid #BBBAC5; background: #46465C; color: #ffffff; }
+        html.dark .btn:hover { background: #1f1836; border-color: #ffffff; }
+        html.dark .btn.active { background: #1f1836; color: #ffffff; border-color: #ffffff; }
+        html.dark #legend { color: #ffffff; background: rgba(0,0,0,0.6); }
+        html.dark .leg.off { color: #555555; }
+        html.dark .leg.off .sw { background: #555555 !important; }
+        html.dark .leg .k { color: #aaaaaa; }
+        html.dark #date { color: #aaaaaa; }
+        html.dark #credits { color: #f0f0f0; }
+        html.dark #credits:hover { color: #ffffff; }
+        html.dark #nav-ov .mask { background: rgba(255,255,255,0.1); }
+        html.dark #nav-sel { border-left-color: #CCCCCC; border-right-color: #CCCCCC; background: transparent; }
+        html.dark .handle { background: #BBBAC5; border-color: #2F2B38; }
+        html.dark .handle::after { border-left-color: #2F2B38; border-right-color: #2F2B38; }
+    </style>
+</head>
+<body>
+    <div id="wrap">
+        <div id="topbar">
+            <a id="title" href="https://charts.bgeometrics.com" target="_top">Bitcoin: Net Capital Flow</a>
+            <div class="btn-group" id="ranges">
+                <button class="btn" data-range="1m">1m</button>
+                <button class="btn" data-range="3m">3m</button>
+                <button class="btn" data-range="6m">6m</button>
+                <button class="btn" data-range="ytd">YTD</button>
+                <button class="btn" data-range="1y">1y</button>
+                <button class="btn" data-range="4y">4y</button>
+                <button class="btn active" data-range="all">All</button>
+            </div>
+            <div class="btn-group">
+                <button class="btn active" id="scaleBtn" title="Toggle logarithmic / linear scale">Log</button>
+            </div>
+        </div>
+        <div id="chart">
+            <div id="legend"></div>
+            <div id="date"></div>
+            <a id="credits" href="https://charts.bgeometrics.com" target="_blank">Powered by BGeometrics.com</a>
+        </div>
+        <div id="nav">
+            <div id="nav-ov">
+                <div class="mask" id="nav-ml"></div>
+                <div class="mask" id="nav-mr"></div>
+                <div id="nav-sel" data-role="sel">
+                    <div class="handle l" data-role="l"></div>
+                    <div class="handle r" data-role="r"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
+    <script src="../assets/js/bg-chart-data.js"></script>
+    <script src="../assets/js/chart-upgrade-band-tv.js"></script>
+    <script>
+    // Net Capital Flow = NRPL + issuance in USD: money flowing into (+) or out of (-) Bitcoin.
+    (async () => {
+        const LWC = LightweightCharts;
+        const F = 'https://charts.bgeometrics.com/files/';
+        // Same gated loading as net_capital_flow.html (subscribers get full history from the API)
+        const [data_price, data_1d, data_7d, data_30d, data_90d] = await Promise.all([
+            bgSeries('btc-price', F + 'net_capital_flow_btc_price.json'),
+            bgSeries('capital-flows', F + 'net_capital_flow.json', 'netCapitalFlow1d'),
+            bgSeries('capital-flows', F + 'net_capital_flow_7d.json', 'netCapitalFlow7d'),
+            bgSeries('capital-flows', F + 'net_capital_flow_30d.json', 'netCapitalFlow30d'),
+            bgSeries('capital-flows', F + 'net_capital_flow_90d.json', 'netCapitalFlow90d')
+        ]);
+
+        const toPoints = (raw, positive) => raw
+            .filter(p => p && p[1] != null && (!positive || p[1] > 0))
+            .map(p => ({ time: Math.floor(p[0] / 1000), value: p[1] }));
+        const NEG = '#e74c3c', POS = '#2ecc71';   // original flowZones
+
+        const fmt2 = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const usd = v => {   // same compact format as the original axis labels
+            const a = Math.abs(v);
+            if (a >= 1e9) return '$' + (v / 1e9).toFixed(a >= 1e10 ? 0 : 1) + 'B';
+            if (a >= 1e6) return '$' + (v / 1e6).toFixed(0) + 'M';
+            return '$' + v.toFixed(0);
+        };
+        const fmtDate = t => new Date(t * 1000).toISOString().slice(0, 10);
+
+        const container = document.getElementById('chart');
+        const chart = LWC.createChart(container, {
+            autoSize: true,
+            layout: {
+                background: { type: 'solid', color: DARK ? '#000000' : '#ffffff' },
+                textColor: DARK ? '#ffffff' : '#666666',
+                fontSize: 11,
+                attributionLogo: true
+            },
+            grid: {
+                vertLines: { visible: false },
+                horzLines: DARK ? { visible: false } : { color: '#e6e6e6' }
+            },
+            rightPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.05 } },
+            leftPriceScale: {
+                visible: true, borderVisible: false, mode: LWC.PriceScaleMode.Logarithmic,
+                scaleMargins: { top: 0.12, bottom: 0.05 }
+            },
+            timeScale: { borderColor: DARK ? '#707073' : '#cccccc', rightOffset: 5, minBarSpacing: 0.01 },
+            crosshair: { mode: LWC.CrosshairMode.Normal }
+        });
+
+        try {
+            LWC.createImageWatermark(chart.panes()[0], DARK ? '../assets/img/BGeometrics_logo_write.png' : '../assets/img/BGeometrics_logo_write.png', {
+                alpha: DARK ? 0.3 : 0.1, padding: 0, maxWidth: 128, maxHeight: 128
+            });
+        } catch (e) { console.warn('Watermark not available', e); }
+
+        const priceFmt = { type: 'custom', minMove: 0.01, formatter: fmt2 };
+        const flowFmt = { type: 'custom', minMove: 1, formatter: usd };
+        const flowOpts = { priceScaleId: 'right', priceLineVisible: false, priceFormat: flowFmt };
+
+        // Subscribers' BTC price comes from the API with the full history: clip it to the flows' span
+        const flow30 = toPoints(data_30d);
+        const t0 = flow30.length ? flow30[0].time : 0;
+        const clip = pts => pts.filter(p => p.time >= t0);
+
+        const defs = [
+            { name: 'BTC price', pts: clip(toPoints(data_price, true)), sw: DARK ? '#ffffff' : '#000000', price: true,
+              make: () => chart.addSeries(LWC.LineSeries, { color: DARK ? '#ffffff' : '#000000', lineWidth: 2, priceScaleId: 'left', priceLineVisible: false, priceFormat: priceFmt }) },
+            { name: 'Net Capital Flow 30D', pts: flow30, zone: true,
+              make: () => chart.addSeries(LWC.BaselineSeries, { ...flowOpts, baseValue: { type: 'price', price: 0 }, lineWidth: 2,
+                  topLineColor: POS, topFillColor1: 'rgba(46,204,113,0.35)', topFillColor2: 'rgba(46,204,113,0.35)',
+                  bottomLineColor: NEG, bottomFillColor1: 'rgba(231,76,60,0.35)', bottomFillColor2: 'rgba(231,76,60,0.35)' }) },
+            { name: 'Net Capital Flow 7D', pts: clip(toPoints(data_7d)), sw: '#f39c12', hidden: true,
+              make: () => chart.addSeries(LWC.LineSeries, { ...flowOpts, color: '#f39c12', lineWidth: 1 }) },
+            { name: 'Net Capital Flow 90D', pts: clip(toPoints(data_90d)), sw: '#3498db', hidden: true,
+              make: () => chart.addSeries(LWC.LineSeries, { ...flowOpts, color: '#3498db', lineWidth: 2 }) },
+            { name: 'Net Capital Flow 1D', pts: clip(toPoints(data_1d)).map(p => ({ ...p, color: p.value < 0 ? NEG : POS })), zone: true, hidden: true,
+              make: () => chart.addSeries(LWC.HistogramSeries, { ...flowOpts, base: 0 }) }
+        ];
+
+        const series = defs.map(d => {
+            const s = d.make();
+            s.setData(d.pts);
+            if (d.hidden) s.applyOptions({ visible: false });
+            return {
+                ...d, s,
+                zone: d.zone ? [NEG, POS] : null,
+                sw: d.zone ? `linear-gradient(90deg,${NEG} 50%,${POS} 50%)` : d.sw,
+                fmt: d.price ? fmt2 : usd
+            };
+        });
+        // Zero line of the flows axis (original plotLine)
+        series[1].s.createPriceLine({ price: 0, color: '#888888', lineWidth: 1, lineStyle: LWC.LineStyle.Solid, axisLabelVisible: false });
+
+
+        // Legend
+        const legend = document.getElementById('legend');
+        const dateEl = document.getElementById('date');
+        series.forEach(item => {
+            const el = document.createElement('span');
+            el.className = 'leg';
+            el.innerHTML = `<span class="sw" style="background:${item.sw}"></span>${item.name}<span class="val"></span>`;
+            if (!item.s.options().visible) el.classList.add('off');
+            el.addEventListener('click', () => {
+                const visible = !item.s.options().visible;
+                item.s.applyOptions({ visible });
+                el.classList.toggle('off', !visible);
+                showLast();
+            });
+            legend.appendChild(el);
+            item.valEl = el.querySelector('.val');
+        });
+        // The legend wraps to 2+ rows here: keep the date just below it
+        const placeDate = () => { dateEl.style.top = (legend.offsetTop + legend.offsetHeight + 2) + 'px'; };
+        new ResizeObserver(placeDate).observe(legend);
+        placeDate();
+        const setVal = (item, v) => {
+            item.valEl.textContent = v == null ? '' : item.fmt(v);
+            if (item.zone) item.valEl.style.color = v == null ? '' : (v < 0 ? item.zone[0] : item.zone[1]);
+        };
+
+        const lastTime = Math.max(...series.map(i => i.pts.length ? i.pts[i.pts.length - 1].time : 0));
+        const firstTime = Math.min(...series.map(i => i.pts.length ? i.pts[0].time : Infinity));
+        const lastVal = i => i.pts.length ? i.pts[i.pts.length - 1].value : null;
+        function showLast() {
+            series.forEach(i => setVal(i, i.s.options().visible ? lastVal(i) : null));
+            dateEl.textContent = fmtDate(lastTime);
+        }
+        showLast();
+
+        chart.subscribeCrosshairMove(param => {
+            if (!param || param.time === undefined || !param.point) { showLast(); return; }
+            series.forEach(i => {
+                const d = param.seriesData.get(i.s);
+                setVal(i, d && d.value !== undefined && i.s.options().visible ? d.value : null);
+            });
+            dateEl.textContent = fmtDate(param.time);
+        });
+
+        // Non-subscribers: shaded "Login / Upgrade" band over the embargoed last days
+        if (!bgIsSubscriber()) {
+            addUpgradeBandTV(chart, container, data_30d, {
+                color: 'rgba(247,147,26,0.35)',
+                label: 'Upgrade',
+                url: 'https://portal.bgeometrics.com/pricing'
+            });
+        }
+
+        // Navigator (time slider)
+        const navEl = document.getElementById('nav');
+        const navOv = document.getElementById('nav-ov');
+        const navSel = document.getElementById('nav-sel');
+        const navML = document.getElementById('nav-ml');
+        const navMR = document.getElementById('nav-mr');
+        const nav = LWC.createChart(navEl, {
+            autoSize: true,
+            layout: { background: { type: 'solid', color: DARK ? '#000000' : '#ffffff' }, textColor: DARK ? '#cccccc' : '#666666', fontSize: 10, attributionLogo: false },
+            grid: { vertLines: { visible: false }, horzLines: { visible: false } },
+            rightPriceScale: { visible: false, scaleMargins: { top: 0.1, bottom: 0.02 } },
+            leftPriceScale: { visible: false },
+            timeScale: { borderColor: DARK ? '#707073' : '#cccccc', rightOffset: 0, minBarSpacing: 0.001, fixLeftEdge: true, fixRightEdge: true },
+            crosshair: { vertLine: { visible: false, labelVisible: false }, horzLine: { visible: false, labelVisible: false } },
+            handleScroll: false,
+            handleScale: false
+        });
+        const navData = series[0].pts;
+        nav.addSeries(LWC.AreaSeries, {
+            lineColor: DARK ? '#A3EDBA' : '#6685a4', topColor: DARK ? 'rgba(163,237,186,0.30)' : 'rgba(102,133,164,0.35)', bottomColor: DARK ? 'rgba(163,237,186,0.03)' : 'rgba(102,133,164,0.05)',
+            lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false
+        }).setData(navData.map(p => ({ time: p.time, value: Math.log10(p.value) }))); // log shape, values not shown
+
+        const idxOf = t => { // first navData index with time >= t
+            let lo = 0, hi = navData.length - 1;
+            while (lo < hi) { const m = (lo + hi) >> 1; if (navData[m].time < t) lo = m + 1; else hi = m; }
+            return lo;
+        };
+        const xOf = t => nav.timeScale().logicalToCoordinate(idxOf(t));
+        const timeOf = x => {
+            const l = nav.timeScale().coordinateToLogical(x);
+            const i = Math.min(navData.length - 1, Math.max(0, Math.round(l ?? 0)));
+            return navData[i].time;
+        };
+        const navWidth = () => navOv.clientWidth;
+
+        function drawSel(x1, x2) {
+            const w = navWidth();
+            x1 = Math.max(0, Math.min(x1, w)); x2 = Math.max(0, Math.min(x2, w));
+            navML.style.left = '0px'; navML.style.width = x1 + 'px';
+            navMR.style.left = x2 + 'px'; navMR.style.width = Math.max(0, w - x2) + 'px';
+            navSel.style.left = x1 + 'px'; navSel.style.width = Math.max(2, x2 - x1) + 'px';
+        }
+        let dragging = null;
+        function syncNav() {
+            if (dragging) return;
+            const r = chart.timeScale().getVisibleRange();
+            if (!r) return;
+            const x1 = xOf(r.from), x2 = xOf(r.to);
+            if (x1 === null || x2 === null) return;
+            drawSel(x1, x2);
+        }
+        function layoutNav() {
+            nav.timeScale().fitContent();
+            navOv.style.height = Math.max(0, navEl.clientHeight - nav.timeScale().height()) + 'px';
+            syncNav();
+        }
+        chart.timeScale().subscribeVisibleTimeRangeChange(syncNav);
+        new ResizeObserver(() => requestAnimationFrame(layoutNav)).observe(navEl);
+
+        const clearRangeButtons = () => document.querySelectorAll('#ranges .btn').forEach(b => b.classList.remove('active'));
+        function applyCoords(x1, x2) {
+            drawSel(x1, x2);
+            chart.timeScale().setVisibleRange({ from: timeOf(x1), to: timeOf(x2) });
+        }
+        navOv.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            const rect = navOv.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            let x1 = parseFloat(navSel.style.left) || 0;
+            let x2 = x1 + (parseFloat(navSel.style.width) || 0);
+            let role = e.target.dataset.role;
+            if (!role) { // click outside the window: centre it there
+                const half = (x2 - x1) / 2, w = navWidth();
+                let c = Math.max(half, Math.min(w - half, x));
+                x1 = c - half; x2 = c + half;
+                applyCoords(x1, x2);
+                role = 'sel';
+            }
+            dragging = { role, startX: x, x1, x2, left: rect.left };
+            clearRangeButtons();
+            navOv.setPointerCapture(e.pointerId);
+        });
+        navOv.addEventListener('pointermove', e => {
+            if (!dragging) return;
+            const d = dragging, w = navWidth();
+            const dx = (e.clientX - d.left) - d.startX;
+            let x1 = d.x1, x2 = d.x2;
+            if (d.role === 'l') x1 = Math.max(0, Math.min(d.x1 + dx, d.x2 - 6));
+            else if (d.role === 'r') x2 = Math.min(w, Math.max(d.x2 + dx, d.x1 + 6));
+            else {
+                const shift = Math.max(-d.x1, Math.min(w - d.x2, dx));
+                x1 = d.x1 + shift; x2 = d.x2 + shift;
+            }
+            applyCoords(x1, x2);
+        });
+        const endDrag = () => { if (dragging) { dragging = null; syncNav(); } };
+        navOv.addEventListener('pointerup', endDrag);
+        navOv.addEventListener('pointercancel', endDrag);
+
+        // Range buttons
+        const DAY = 86400;
+        function applyRange(r) {
+            const ts = chart.timeScale();
+            if (r === 'all') { ts.fitContent(); return; }
+            let from;
+            const end = new Date(lastTime * 1000);
+            if (r === 'ytd') {
+                from = Date.UTC(end.getUTCFullYear(), 0, 1) / 1000;
+            } else {
+                const months = { '1m': 1, '3m': 3, '6m': 6, '1y': 12, '4y': 48 }[r];
+                from = Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - months, end.getUTCDate()) / 1000;
+            }
+            ts.setVisibleRange({ from: Math.max(from, firstTime), to: lastTime + 2 * DAY });
+        }
+        document.querySelectorAll('#ranges .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearRangeButtons();
+                btn.classList.add('active');
+                applyRange(btn.dataset.range);
+            });
+        });
+        applyRange('all');
+        layoutNav();
+
+        // Log / Linear switch (BTC price axis, like the original)
+        const scaleBtn = document.getElementById('scaleBtn');
+        let isLog = true;
+        scaleBtn.addEventListener('click', () => {
+            isLog = !isLog;
+            chart.priceScale('left').applyOptions({
+                mode: isLog ? LWC.PriceScaleMode.Logarithmic : LWC.PriceScaleMode.Normal
+            });
+            scaleBtn.textContent = isLog ? 'Log' : 'Lin';
+            scaleBtn.classList.toggle('active', isLog);
+        });
+    })();
+    </script>
+</body>
+</html>
