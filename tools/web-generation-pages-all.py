@@ -148,6 +148,8 @@ def generate_pages(_mode):
             keywords = fields[4]    # Palabras claves de la página, es para los buscadores
             description = fields[5] # Descripción de la página. No lo estoy utilizando
             menu = fields[6]        # Grupo de menú en el que se encuentra
+            # Opcional: altura del iframe del gráfico (p. ej. 760px); por defecto la de la plantilla (600px)
+            iframe_height = fields[7].strip() if len(fields) > 7 else ''
             
             # Reprocesamos los campos que hay que cambiar por el modo oscuro
             if _mode == 'dark':
@@ -181,6 +183,9 @@ def generate_pages(_mode):
             for line in f_model:
                 for check, rep in zip(checkWords, repWords):
                     line = line.replace(check, rep)
+
+                if iframe_height and 'class="iframe"' in line and 'src="' + iframe + '"' in line:
+                    line = line.replace('height="600px"', 'height="' + iframe_height + '"')
 
                 line = line.replace('<title>BGeometrics</title>', title_tag)
                 line = line.replace('<meta content="Bitcoin Price" name="description">', description_tag)
