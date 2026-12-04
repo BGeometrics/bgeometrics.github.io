@@ -26,6 +26,7 @@
         .leg.off { color: #cccccc; }
         .leg.off .sw { background: #cccccc !important; }
         .leg .val { font-weight: bold; margin-left: 4px; }
+        #legend #date { position: static; transform: none; align-self: center; }
         .leg .sw.dash { height: 0; border-top: 2px dashed; background: none !important; }
         #note { width: 100%; font-size: 11px; color: #999999; }
         html.dark #note { color: #aaaaaa; }
@@ -194,6 +195,7 @@
         // Legend
         const legend = document.getElementById('legend');
         const dateEl = document.getElementById('date');
+        legend.prepend(dateEl); // inside the legend, so it never overlaps a wrapped second row
         const valEls = defs.map((d, i) => {
             if (!d.name) return null; // second line of the band shares the first entry
             const el = document.createElement('span');
