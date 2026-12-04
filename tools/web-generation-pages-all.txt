@@ -98,6 +98,7 @@
 /tmp/web/puell_multiple.html,web-generation-end-puell-multiple.html,Bitcoin Puell Multiple,graphics/puell_multiple.html,Bitcoin Puell Multiple,,miners-nav
 /tmp/web/hashrate.html,web-generation-end-hashrate.html,Bitcoin Hash Rate,graphics/hashrate.html,Bitcoin Hash Rate,,miners-nav
 /tmp/web/hashprice.html,web-generation-end-hashprice.html,Bitcoin Hash Price,graphics/hashprice.html,Bitcoin Hash Price,,miners-nav
+/tmp/web/mining_cost.html,web-generation-end-mining-cost.html,Bitcoin Mining Production Cost,graphics/mining_cost_tv.html,Bitcoin mining production cost: electricity cost to mine 1 BTC vs price and the price/cost ratio,,miners-nav
 /tmp/web/nvts_bg.html,web-generation-end-nvts-bg.html,Bitcoin NVT Signal,graphics/nvts_bg.html,Bitcoin NVT Signal,,market-nav
 /tmp/web/miner_reserves.html,web-generation-end-minerreserves.html,Bitcoin Miner Reserves,graphics/miner_reserves.html,Bitcoin Miner Reserves,,miners-nav
 /tmp/web/miner_sell_pressure.html,web-generation-end-minersellpressure.html,Bitcoin Miner Sell Pressure,graphics/miner_sell_pressure.html,Bitcoin Miner Sell Pressure,,miners-nav
