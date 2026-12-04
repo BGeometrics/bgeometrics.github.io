@@ -175,21 +175,25 @@
                     .then(response => response.ok ? response.json() : [])
                     .catch(() => []));
 
+            // Cada vela llega con la hora de apertura y el precio de cierre: se pinta el cierre
+            // en la hora de cierre (apertura + intervalo) para que cuadre con las liquidaciones.
             async function refinePrice(json) {
-                const price = json.price || [];
-                if (price.length < 2) return json;
-                const step = price[price.length - 1][0] - price[price.length - 2][0];
+                const raw = json.price || [];
+                if (raw.length < 2) return json;
+                const step = raw[raw.length - 1][0] - raw[raw.length - 2][0];
+                const price = raw.map(p => [p[0] + step, p[1]]);
+                json.price = price;
                 if (step <= HOUR) return json;
                 const [ohlc4h, ohlc1h] = await Promise.all([
                     step > 4 * HOUR ? getOhlc('btc_ohlc_4h') : Promise.resolve([]),
                     getOhlc('btc_ohlc_1h')
                 ]);
-                const start = price[0][0];
+                const start = raw[0][0];
                 const now = Date.now();
                 const weekCut = Math.max(start, now - 7 * 24 * HOUR);
                 const yearCut = ohlc4h.length ? Math.max(start, now - 365 * 24 * HOUR) : weekCut;
-                const h1 = ohlc1h.filter(r => r[0] >= weekCut && r[4] != null).map(r => [r[0], r[4]]);
-                const h4 = ohlc4h.filter(r => r[0] >= yearCut && r[0] < weekCut && r[4] != null).map(r => [r[0], r[4]]);
+                const h1 = ohlc1h.filter(r => r[0] >= weekCut && r[4] != null).map(r => [r[0] + HOUR, r[4]]);
+                const h4 = ohlc4h.filter(r => r[0] >= yearCut && r[0] < weekCut && r[4] != null).map(r => [r[0] + 4 * HOUR, r[4]]);
                 const fineStart = h4.length ? h4[0][0] : (h1.length ? h1[0][0] : Infinity);
                 json.price = price.filter(p => p[0] < fineStart).concat(h4, h1);
                 return json;
