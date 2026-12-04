@@ -115,6 +115,7 @@
                     rangeSelector: {
                         selected: undefined,
                         buttons: [
+                            { type: 'day', count: 1, text: '1d' },
                             { type: 'week', count: 1, text: '1w' },
                             { type: 'month', count: 1, text: '1m' },
                             { type: 'month', count: 3, text: '3m' },
@@ -165,12 +166,42 @@
                 chart = Highcharts.stockChart('container', chartOptions);
             }
 
+            // Precio intradia como en btc_price_300: velas 1h en la ultima semana y 4h en el
+            // ultimo ano, solo donde la resolucion del JSON del heatmap es mas gruesa.
+            const HOUR = 3600 * 1000;
+            const ohlcCache = {};
+            const getOhlc = name => ohlcCache[name] || (ohlcCache[name] =
+                fetch('https://charts.bgeometrics.com/files/' + name + '.json')
+                    .then(response => response.ok ? response.json() : [])
+                    .catch(() => []));
+
+            async function refinePrice(json) {
+                const price = json.price || [];
+                if (price.length < 2) return json;
+                const step = price[price.length - 1][0] - price[price.length - 2][0];
+                if (step <= HOUR) return json;
+                const [ohlc4h, ohlc1h] = await Promise.all([
+                    step > 4 * HOUR ? getOhlc('btc_ohlc_4h') : Promise.resolve([]),
+                    getOhlc('btc_ohlc_1h')
+                ]);
+                const start = price[0][0];
+                const now = Date.now();
+                const weekCut = Math.max(start, now - 7 * 24 * HOUR);
+                const yearCut = ohlc4h.length ? Math.max(start, now - 365 * 24 * HOUR) : weekCut;
+                const h1 = ohlc1h.filter(r => r[0] >= weekCut && r[4] != null).map(r => [r[0], r[4]]);
+                const h4 = ohlc4h.filter(r => r[0] >= yearCut && r[0] < weekCut && r[4] != null).map(r => [r[0], r[4]]);
+                const fineStart = h4.length ? h4[0][0] : (h1.length ? h1[0][0] : Infinity);
+                json.price = price.filter(p => p[0] < fineStart).concat(h4, h1);
+                return json;
+            }
+
             function load(variant) {
                 fetch('https://charts.bgeometrics.com/files/btc_liquidations_heatmap' + variant + '.json')
                     .then(response => {
                         if (!response.ok) throw new Error(response.status);
                         return response.json();
                     })
+                    .then(refinePrice)
                     .then(render)
                     .catch(error => console.warn('Heatmap ' + (variant || 'full') + ' not available yet:', error));
             }
