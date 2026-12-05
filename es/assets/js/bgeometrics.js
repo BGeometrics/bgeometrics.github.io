@@ -62,6 +62,7 @@ var names = [
 { name: "OHLC Semanal", link: "ohlc_7d.html" },
 { name: "Ciclo Pi", link: "pi_cycle.html" },
 { name: "Mayer Multiple (precio / SMA 200D)", link: "mayer_multiple.html" },
+{ name: "Bitcoin RSI (Índice de Fuerza Relativa) 14 días y 14 semanas", link: "rsi.html" },
 { name: "Direcciones activas", link: "address_active.html" },
 { name: "Circulante de las Stablecoin", link: "stablecoin_supply.html" },
 { name: "BTC Power Law", link: "power_law.html" },

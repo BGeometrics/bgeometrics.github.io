@@ -1,0 +1,91 @@
+  <br>
+
+    <section>
+      <div class="container">
+        <a href="graphics/rsi.html">
+          <h5>Bitcoin RSI (Relative Strength Index)</h5>
+        </a>
+        <p>
+          The <b>RSI</b> (Relative Strength Index), created by J. Welles Wilder in 1978, is a momentum oscillator that compares the size of recent gains with the size of recent losses. It moves between 0 and 100: the higher the value, the stronger the recent rises compared with the falls.
+        </p>
+        <p>
+          <code>RSI = 100 &minus; 100 / (1 + average gain / average loss)</code>, with Wilder's smoothing over 14 periods.
+        </p>
+        <strong>How to read it</strong>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              <li><strong>Above 70</strong><p>Overbought: the price has risen fast. In strong bull markets the RSI can stay above 70 for weeks, so on its own it is not a sell signal.</p></li>
+              <li><strong>Around 50</strong><p>Neutral zone. In uptrends the RSI tends to bounce on 40&ndash;50, in downtrends it tends to fail at 50&ndash;60.</p></li>
+              <li><strong>Below 30</strong><p>Oversold: the price has fallen fast. Readings below 20 on the daily RSI have coincided with capitulations and sharp sell-offs.</p></li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <ul>
+              <li><p><b>RSI 14 days</b> (blue line) reacts to short-term moves. <b>RSI 14 weeks</b> (orange, enable it in the legend) filters the noise and reflects the cycle: weekly readings above 85 have marked the bull market peaks (2013, 2017, 2021, 2024) and readings of 25&ndash;30 the bear market bottoms (2015, 2018, 2022).</p></li>
+              <li><p><b>Divergences</b>: a new price high with a lower RSI high (or a new low with a higher RSI low) points to a loss of momentum.</p></li>
+              <li><p>It is a price-only indicator. It works best combined with trend metrics (200-day average, <a href="mayer_multiple.html">Mayer Multiple</a>) and on-chain valuation.</p></li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Source: BGeometrics, calculated from the daily closing price of bitcoin since July 2010 (weekly close on Sunday, UTC; the current week uses the latest close). The chart uses Wilder's smoothing, like TradingView; the <code>rsi</code> field of the API endpoint below uses simple 14-day averages, so its values are somewhat different.
+          A Lightweight Charts version is also available: <a href="rsi_tv.html">RSI (TradingView)</a>.
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/technical-indicators/GET/v1/technical-indicators" target="_blank" rel="noopener noreferrer">Full endpoint documentation &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <strong>Past performance is no guarantee of future results.</strong></br>
+        <strong>It is not investment advice. Find out for yourself and act under your own criteria.</strong>
+      </div>
+      <div class="credits">
+        Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://x.com/BGeometrics" target="_blank" title="X / Twitter"><i class="bi bi-twitter-x"></i> X</a> &nbsp;&middot;&nbsp;
+        <a href="https://t.me/bgeometrics_signals" target="_blank" title="Telegram"><i class="bi bi-telegram"></i> Telegram</a> &nbsp;&middot;&nbsp;
+        <a href="https://primal.net/p/npub1hvuxjwcnlpkjw8aqwsjul70rrv4wwk2slsma2xxtpwvcunyne3dskpt32h" target="_blank" title="Nostr"><i class="bi bi-broadcast"></i> Nostr</a>
+      </div>
+      <div class="credits">
+        <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/subscription">Subscription &amp; Refund</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/changelog">What's new</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/system-status.html">Status</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+  
+  
+  
+  
+  
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bgeometrics.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Bitcoin RSI (Relative Strength Index)</title>
+</head>
+<body>
+    <link rel="stylesheet" type="text/css" href="../assets/css/stocktools/gui.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/annotations/popup.css">
+    <script src="../assets/stock/highstock.js"></script>
+    <script src="../assets/stock/indicators/indicators-all.js"></script>
+    <script src="../assets/stock/modules/drag-panes.js"></script>
+    <script src="../assets/modules/annotations-advanced.js"></script>
+    <script src="../assets/modules/price-indicator.js"></script>
+    <script src="../assets/modules/full-screen.js"></script>
+    <script src="../assets/modules/stock-tools.js"></script>
+    <script src="../assets/stock/modules/heikinashi.js"></script>
+    <script src="../assets/modules/accessibility.js"></script>
+
+    <div id="container-iframe" style="width:100%; height:700px;"></div>
+
+    <script>
+        (async () => {
+            const json = await fetch('https://charts.bgeometrics.com/files/rsi.json').then(response => response.json());
+
+        const pairs = (arr, dates) => {
+            dates = dates || json.d;
+            const out = [];
+            for (let i = 0; i < dates.length; i++) {
+                if (arr[i] !== null) out.push([dates[i], arr[i]]);
+            }
+            return out;
+        };
+        const OVERBOUGHT = 70, OVERSOLD = 30;
+
+        var chart = Highcharts.stockChart('container-iframe', {
+            stockTools: {
+                gui: {
+                    buttons: ['linLogSwitch', 'separator', 'indicators', 'separator', 'simpleShapes', 'lines', 'crookedLines', 'measure', 'advanced', 'separator', 'verticalLabels', 'flags', 'separator', 'zoomChange', 'fullScreen', 'separator', 'currentPriceIndicator', 'toggleAnnotations'],
+                    definitions: {
+                        linLogSwitch: {
+                            className: 'highcharts-lin-log-switch',
+                            symbol: 'logarithmic.svg'
+                        }
+                    }
+                }
+            },
+            navigation: {
+                bindings: {
+                    linLogSwitch: {
+                        className: 'highcharts-lin-log-switch',
+                        init: function (button) {
+                            const chart = this.chart,
+                                isLogarithmic = chart.yAxis[0].logarithmic,  // price axis only (RSI is 0-100)
+                                axisTypeIcon = isLogarithmic ? 'logarithmic.svg' : 'linear.svg',
+                                iconURL = '../assets/9.2.2/gfx/stock-icons/' + axisTypeIcon;
+
+                            chart.yAxis[0].update({
+                                type: isLogarithmic ? 'linear' : 'logarithmic',
+                                minorTickInterval: isLogarithmic ? null : 'auto'
+                            });
+
+                            button.firstChild.style['background-image'] = `url(${iconURL})`;
+
+                            Highcharts.fireEvent(this, 'deselectButton', { button: button });
+                        }
+                    }
+                }
+            },
+            title: {
+                text: 'Bitcoin RSI (Relative Strength Index)',
+                align: 'left',
+            },
+
+            subtitle: {
+                text: 'Wilder RSI 14 on the daily close (14 days) and on the weekly close (14 weeks)',
+                align: 'left',
+            },
+
+            chart: {
+                renderTo: 'container-iframe',
+                events: {
+                    load: function() {
+                        var image = new Image();
+                        var adresse_image = "https://charts.bgeometrics.com/assets/img/BGeometrics_logo.png";
+                        image.src = adresse_image;
+                        var height_image = 128;
+                        var width_image = 128;
+                        var textX = this.plotLeft + (this.plotWidth * 0.5);
+                        var textY = this.plotTop + (this.plotHeight * 0.35);
+                        var position_x = textX - width_image / 2;
+                        var position_y = textY - height_image / 2;
+                        this.renderer.image(adresse_image, position_x, position_y, width_image, height_image)
+                            .css({position: 'relative', "margin-left": "-90px", opacity: 0.1})
+                            .attr({zIndex: 1})
+                            .add();
+                    }
+                }
+            },
+
+            plotOptions: {
+                series: {
+                    showInLegend: true
+                }
+            },
+
+            tooltip: {
+                split: false,
+                shared: true,
+                valueDecimals: 2
+            },
+
+            yAxis: [{
+                title: { text: 'BTC price (USD)' },
+                type: 'logarithmic',
+                opposite: false,
+                height: '58%',
+                resize: { enabled: true }
+            }, {
+                title: { text: 'RSI 14' },
+                opposite: true,
+                top: '62%',
+                height: '38%',
+                offset: 0,
+                min: 0,
+                max: 100,
+                tickPositions: [0, 30, 50, 70, 100],
+                plotBands: [{
+                    from: OVERBOUGHT,
+                    to: 100,
+                    color: 'rgba(255, 0, 0, 0.1)',
+                    label: { text: 'Overbought (> 70)', align: 'left', x: 8, y: 14, style: { color: '#c00', fontSize: '11px' } }
+                }, {
+                    from: 0,
+                    to: OVERSOLD,
+                    color: 'rgba(0, 200, 0, 0.12)',
+                    label: { text: 'Oversold (< 30)', align: 'left', x: 8, verticalAlign: 'bottom', y: -6, style: { color: '#080', fontSize: '11px' } }
+                }],
+                plotLines: [{
+                    value: 50,
+                    color: '#888',
+                    dashStyle: 'Dash',
+                    width: 1,
+                    zIndex: 3
+                }]
+            }],
+
+            series: [{
+                id: 'price',
+                name: 'BTC price',
+                color: 'black',
+                lineWidth: 1,
+                data: pairs(json.price),
+                yAxis: 0
+            }, {
+                id: 'rsi',
+                name: 'RSI 14 days',
+                color: '#2caffe',
+                lineWidth: 1,
+                data: pairs(json.rsi),
+                zones: [
+                    { value: OVERSOLD, color: '#00a651' },
+                    { value: OVERBOUGHT, color: '#2caffe' },
+                    { color: '#e4003a' }
+                ],
+                yAxis: 1
+            }, {
+                id: 'rsi_w',
+                name: 'RSI 14 weeks',
+                color: '#f7931a',
+                lineWidth: 2,
+                visible: false,
+                data: pairs(json.rsi_w, json.dw),
+                yAxis: 1
+            }],
+
+            legend: {
+                enabled: true,
+                floating: true,
+                y: 25,
+                verticalAlign: 'top',
+                align: 'center'
+            },
+
+            rangeSelector: {
+                buttons: [
+                    {type: 'month', count: 3, text: '3m'},
+                    {type: 'month', count: 6, text: '6m'},
+                    {type: 'ytd', text: 'YTD'},
+                    {type: 'year', count: 1, text: '1y'},
+                    {type: 'year', count: 4, text: '4y'},
+                    {type: 'year', count: 8, text: '8y'},
+                    {type: 'all', text: 'All'}
+                ],
+                selected: 6
+            },
+
+            credits: {
+                text: 'Powered by BGeometrics.com',
+                href: 'https://charts.bgeometrics.com',
+                style: {
+                    font: '11px sans-serif, Verdana, "Trebuchet MS"'
+                },
+                position: {
+                    align: 'right',
+                    x: -70,
+                    y: -124
+                }
+            },
+            responsive: {
+                rules: [{
+                    condition: {
+                        maxWidth: 800
+                    },
+                    chartOptions: {
+                        subtitle: { text: null },
+                        rangeSelector: { inputEnabled: false },
+                        stockTools: { gui: { enabled: false } },
+                        navigator: { enabled: false },
+                        yAxis: [{ title: { text: null } }, { title: { text: null } }]
+                    }
+                }]
+            }
+        });
+    })();
+
+    </script>
+</body>
+</html>

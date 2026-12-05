@@ -82,6 +82,7 @@ var names = [
 { name: "Open Interest Futures", link: "open_interest_futures.html" },
 { name: "Pi Cycle", link: "pi_cycle.html" },
 { name: "Mayer Multiple (Price / 200D SMA)", link: "mayer_multiple.html" },
+{ name: "Bitcoin RSI (Relative Strength Index) 14 days and 14 weeks", link: "rsi.html" },
 { name: "Bitcoin Simulation Montecarlo next 100 days", link: "montecarlo_100.html" },
 { name: "Bitcoin Simulation Montecarlo last 365 days", link: "montecarlo_365.html" },
 { name: "M2 Money Stock", link: "m2.html" },
