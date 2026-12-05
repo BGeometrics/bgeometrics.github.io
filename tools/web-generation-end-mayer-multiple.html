@@ -1,0 +1,40 @@
+  <br>
+
+    <section>
+      <div class="container">
+        <a href="graphics/mayer_multiple.html">
+          <h5>Bitcoin Mayer Multiple</h5>
+        </a>
+        <p>
+          The <b>Mayer Multiple</b> is the ratio between the bitcoin price and its <b>200-day simple moving average</b> (200D SMA). It was proposed by Trace Mayer in 2017 as a simple way to see how far the price is stretched above or below its long-term trend.
+        </p>
+        <p>
+          <code>Mayer Multiple = BTC price / SMA 200 days</code>
+        </p>
+        <strong>How to read it</strong>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              <li><strong>Above 2.4</strong><p>Price more than 2.4 times its 200-day average. Historically this zone has only been reached in the euphoric phases of bull markets (2011, 2013, late 2017, early 2021) and marked areas of overheating.</p></li>
+              <li><strong>Around 1</strong><p>Price close to its 200-day average. Crossing 1 upwards or downwards is the same signal as the price crossing the 200-day moving average.</p></li>
+              <li><strong>Below 0.8</strong><p>Price more than 20% below its 200-day average. It has coincided with bear market bottoms and capitulations (2011, 2015, 2018, 2022), periods that have historically offered good long-term entry points.</p></li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <ul>
+              <li><p>Each cycle the peaks of the Mayer Multiple have been lower: about 13 in 2011, above 8 in 2013, close to 3.8 in December 2017, 2.8 in January 2021 and about 1.8 in March 2024. As the market grows, the deviations from the trend shrink.</p></li>
+              <li><p>The 2.4 threshold came from Trace Mayer's backtest: accumulating only when the multiple was below 2.4 gave better long-term results than buying at any time.</p></li>
+              <li><p>It is a trend indicator based only on price. It works best combined with on-chain valuation metrics such as MVRV or NUPL.</p></li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Source: BGeometrics, calculated from the daily closing price of bitcoin since July 2010; the 200-day average is available from early 2011.
+          A Lightweight Charts version is also available: <a href="mayer_multiple_tv.html">Mayer Multiple (TradingView)</a>.
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/bitcoin-price/GET/v1/mayer-multiple" target="_blank" rel="noopener noreferrer">Full endpoint documentation &rarr;</a>
+        </p>
+      </div>
+    </section>
+
