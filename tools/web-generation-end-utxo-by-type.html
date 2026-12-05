@@ -1,0 +1,49 @@
+  <br>
+
+    <section>
+      <div class="container">
+        <a href="graphics/utxo_by_type.html">
+          <h5>Bitcoin UTXO Set by Script Type</h5>
+        </a>
+        <p>
+          Every bitcoin sits in an unspent output (UTXO) locked by a script. This chart splits the whole UTXO set by script type at the end of each day: how many <b>BTC</b> each type holds, how many <b>addresses</b> of that type have a balance, and how many <b>UTXOs</b> it has. Use the buttons to switch between them and between stacked values and the share of the total.
+        </p>
+        <strong>Script types</strong>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              <li><strong>P2PK</strong><p>Pay-to-PubKey, used by the first coinbase outputs (2009&ndash;2010). Around 1.7 million BTC, most of it never moved, including coins attributed to Satoshi.</p></li>
+              <li><strong>P2PKH</strong><p>Legacy addresses starting with <code>1</code>. The dominant type until SegWit; still widely held by old wallets and long-term holders.</p></li>
+              <li><strong>P2SH</strong><p>Addresses starting with <code>3</code>: multisig (common in exchange cold storage) and wrapped SegWit.</p></li>
+              <li><strong>P2MS</strong><p>Bare multisig. It holds almost no BTC, but many outputs: most are data-carrying dust (e.g. Counterparty / Stamps).</p></li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <ul>
+              <li><strong>P2WPKH</strong><p>Native SegWit single-key addresses (<code>bc1q</code>, short). Today the most common type for wallets and exchanges.</p></li>
+              <li><strong>P2WSH</strong><p>Native SegWit script addresses (<code>bc1q</code>, long): multisig custody and Lightning channels.</p></li>
+              <li><strong>P2TR (Taproot)</strong><p>Addresses starting with <code>bc1p</code>, active since November 2021 (block 709,632). Many UTXOs but few BTC: a large part are inscriptions and Runes dust.</p></li>
+              <li><strong>Other</strong><p>Non-standard scripts, unknown witness versions and P2A anchors.</p></li>
+            </ul>
+          </div>
+        </div>
+        <strong>How to read it</strong>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              <li><p>The <b>BTC held</b> view shows where the supply lives: the slow decline of P2PKH and the growth of native SegWit track the upgrade of wallets and custodians.</p></li>
+              <li><p>Comparing <b>UTXOs</b> with <b>BTC held</b> separates value from activity: Taproot's share of UTXOs is far larger than its share of BTC.</p></li>
+              <li><p>An address is counted when its script holds a balance above zero; a wallet usually spreads its coins over many addresses.</p></li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Source: BGeometrics own calculation from the full node UTXO set; history before 2026-12-05 from the Bitcoin Research Kit (bitview.space).
+          A Lightweight Charts version is also available: <a href="utxo_by_type_tv.html">UTXO Set by Script Type (TradingView)</a>.
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/utxos/GET/v1/utxo-by-type" target="_blank" rel="noopener noreferrer">Full endpoint documentation &rarr;</a>
+        </p>
+      </div>
+    </section>
+

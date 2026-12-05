@@ -45,6 +45,7 @@
 /tmp/web/bitcoin_liveliness_g.html,web-generation-end.html,Bitcoin Liveliness,reports/bitcoin_liveliness_g.html,Bitcoin Liveliness,,market-nav
 /tmp/web/bitcoin_distribution_coins_tables.html,web-generation-end.html,Coins Distribution BTC,reports/bitcoin_distribution_coins_tables.html,Coins distribution BTC,,address-nav
 /tmp/web/bitcoin_distribution_addr_tables.html,web-generation-end.html,Address Distribution BTC,reports/bitcoin_distribution_addr_tables.html,Address Distribution BTC,,address-nav
+/tmp/web/utxo_by_type.html,web-generation-end-utxo-by-type.html,Bitcoin UTXO Set by Script Type,graphics/utxo_by_type.html,Bitcoin addresses with balance UTXOs and BTC held by script type P2PK P2PKH P2SH P2WPKH P2WSH Taproot P2TR,,address-nav,740px
 /tmp/web/bitcoin_distribution_coin_g.html,web-generation-end.html,Bitcoin Address Coins,reports/bitcoin_distribution_coin_g.html,BTC Address Coins,,address-nav
 /tmp/web/distribution_coin_humpback.html,web-generation-end.html,Coins Humpback Addresses > 10 BTC,graphics/distribution_coin_humpback.html,Coins Humpback Addresses > 10K BTC,,address-nav
 /tmp/web/distribution_coin_whale.html,web-generation-end-whales-coin.html,Coins Whale Addresses 1K to 10 BTC,graphics/distribution_coin_whale.html,Coins Whale Addresses 1K to 10K BTC,,address-nav

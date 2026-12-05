@@ -1,0 +1,49 @@
+  <br>
+
+    <section>
+      <div class="container">
+        <a href="graphics/utxo_by_type.html">
+          <h5>Conjunto de UTXOs de Bitcoin por tipo de script</h5>
+        </a>
+        <p>
+          Cada bitcoin está en una salida no gastada (UTXO) bloqueada por un script. Este gráfico divide todo el conjunto de UTXOs por tipo de script al final de cada día: cuántos <b>BTC</b> guarda cada tipo, cuántas <b>direcciones</b> de ese tipo tienen saldo y cuántos <b>UTXOs</b> tiene. Con los botones se cambia entre las tres medidas y entre valores apilados y porcentaje del total.
+        </p>
+        <strong>Tipos de script</strong>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              <li><strong>P2PK</strong><p>Pay-to-PubKey, usado en las primeras salidas coinbase (2009&ndash;2010). Unos 1,7 millones de BTC, casi todos sin moverse nunca, incluidas las monedas atribuidas a Satoshi.</p></li>
+              <li><strong>P2PKH</strong><p>Direcciones legacy que empiezan por <code>1</code>. El tipo dominante hasta SegWit; siguen en carteras antiguas y en manos de holders de largo plazo.</p></li>
+              <li><strong>P2SH</strong><p>Direcciones que empiezan por <code>3</code>: multifirma (habitual en el almacenamiento en frío de exchanges) y SegWit envuelto.</p></li>
+              <li><strong>P2MS</strong><p>Multifirma desnuda. Casi no guarda BTC pero tiene muchas salidas: la mayoría son polvo con datos (p. ej. Counterparty / Stamps).</p></li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <ul>
+              <li><strong>P2WPKH</strong><p>Direcciones SegWit nativas de una clave (<code>bc1q</code>, cortas). Hoy el tipo más habitual en carteras y exchanges.</p></li>
+              <li><strong>P2WSH</strong><p>Direcciones SegWit nativas de script (<code>bc1q</code>, largas): custodia multifirma y canales de Lightning.</p></li>
+              <li><strong>P2TR (Taproot)</strong><p>Direcciones que empiezan por <code>bc1p</code>, activas desde noviembre de 2021 (bloque 709.632). Muchos UTXOs y pocos BTC: buena parte son inscripciones y polvo de Runes.</p></li>
+              <li><strong>Otros</strong><p>Scripts no estándar, versiones de witness desconocidas y anclas P2A.</p></li>
+            </ul>
+          </div>
+        </div>
+        <strong>Cómo leerlo</strong>
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              <li><p>La vista <b>BTC</b> muestra dónde está el supply: la lenta caída de P2PKH y el crecimiento de SegWit nativo reflejan la actualización de carteras y custodios.</p></li>
+              <li><p>Comparar <b>UTXOs</b> con <b>BTC</b> separa valor de actividad: la cuota de Taproot en UTXOs es mucho mayor que su cuota en BTC.</p></li>
+              <li><p>Una dirección cuenta cuando su script tiene saldo mayor que cero; una cartera suele repartir sus monedas en muchas direcciones.</p></li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Fuente: cálculo propio de BGeometrics a partir del conjunto de UTXOs del nodo completo; el histórico anterior al 2026-12-05 procede de Bitcoin Research Kit (bitview.space).
+          También hay una versión con Lightweight Charts: <a href="utxo_by_type_tv.html">UTXOs por tipo de script (TradingView)</a>.
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/utxos/GET/v1/utxo-by-type" target="_blank" rel="noopener noreferrer">Documentación completa del endpoint &rarr;</a>
+        </p>
+      </div>
+    </section>
+

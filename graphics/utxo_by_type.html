@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Bitcoin UTXO Set by Script Type</title>
+    <script>
+        // The dark copy (utxo_by_type_dark.html) is generated from this file; the HTML controls theme themselves.
+        var DARK = /_dark\.html$/.test(location.pathname);
+    </script>
+    <style>
+        body { margin: 0; font-family: sans-serif, Verdana, "Trebuchet MS"; }
+        #controls { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 8px 0 8px; font-size: 13px; }
+        #controls .grp { display: flex; gap: 4px; align-items: center; }
+        #controls .lbl { color: #666; margin-right: 2px; }
+        #controls button { font-size: 13px; padding: 3px 10px; border: 1px solid #ccc; background: #f7f7f7; color: #333; border-radius: 3px; cursor: pointer; }
+        #controls button.active { background: #e6e9ff; border-color: #335cad; color: #000; font-weight: bold; }
+        body.dark { background: #000; }
+        body.dark #controls .lbl { color: #bbb; }
+        body.dark #controls button { background: #46465C; border-color: #BBBAC5; color: #fff; }
+        body.dark #controls button.active { background: #1f1836; border-color: #8087E8; }
+    </style>
+</head>
+<body>
+    <link rel="stylesheet" type="text/css" href="../assets/css/stocktools/gui.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/annotations/popup.css">
+    <script src="../assets/stock/highstock.js"></script>
+    <script src="../assets/stock/indicators/indicators-all.js"></script>
+    <script src="../assets/stock/modules/drag-panes.js"></script>
+    <script src="../assets/modules/annotations-advanced.js"></script>
+    <script src="../assets/modules/price-indicator.js"></script>
+    <script src="../assets/modules/full-screen.js"></script>
+    <script src="../assets/modules/stock-tools.js"></script>
+    <script src="../assets/stock/modules/heikinashi.js"></script>
+    <script src="../assets/modules/accessibility.js"></script>
+
+    <div id="controls">
+        <div class="grp" id="metric-btns">
+            <span class="lbl">Show:</span>
+            <button data-metric="supply" class="active">BTC held</button>
+            <button data-metric="addresses">Addresses with balance</button>
+            <button data-metric="utxos">UTXOs</button>
+        </div>
+        <div class="grp" id="mode-btns">
+            <span class="lbl">Scale:</span>
+            <button data-mode="normal" class="active">Stacked</button>
+            <button data-mode="percent">% of total</button>
+        </div>
+    </div>
+    <div id="container-iframe" style="width:100%; height:660px;"></div>
+
+    <script>
+        if (DARK) document.body.classList.add('dark');
+
+        (async () => {
+            const json = await fetch('https://charts.bgeometrics.com/files/utxo_by_type.json').then(response => response.json());
+
+        // Bottom of the stack first: oldest script types at the bottom, Taproot on top.
+        const TYPES = [
+            { key: 'p2pk',   name: 'P2PK',   color: '#7a5195' },
+            { key: 'p2pkh',  name: 'P2PKH',  color: '#f7931a' },
+            { key: 'p2ms',   name: 'P2MS',   color: '#b0b0b0' },
+            { key: 'p2sh',   name: 'P2SH',   color: '#2caffe' },
+            { key: 'p2wpkh', name: 'P2WPKH', color: '#00c86a' },
+            { key: 'p2wsh',  name: 'P2WSH',  color: '#544fc5' },
+            { key: 'p2tr',   name: 'P2TR (Taproot)', color: '#e4003a' },
+            { key: 'other',  name: 'Other',  color: '#d8c36a' }
+        ];
+        const METRICS = {
+            supply:    { title: 'Bitcoin Supply by Script Type (BTC)', unit: 'BTC', dec: 2 },
+            addresses: { title: 'Bitcoin Addresses with Balance by Script Type', unit: 'addresses', dec: 0 },
+            utxos:     { title: 'Bitcoin UTXO Count by Script Type', unit: 'UTXOs', dec: 0 }
+        };
+        let metric = 'supply', mode = 'normal';
+
+        const seriesData = (m, key) => {
+            const arr = json[m][key];
+            if (!arr) return null;
+            const out = [];
+            for (let i = 0; i < json.d.length; i++) out.push([json.d[i], arr[i]]);
+            return out;
+        };
+        const fmt = (v, dec) => Highcharts.numberFormat(v, dec, '.', ',');
+        const fmtAxis = v => v >= 1e9 ? fmt(v / 1e9, 1) + 'B' : v >= 1e6 ? fmt(v / 1e6, 1) + 'M' : v >= 1e3 ? fmt(v / 1e3, 0) + 'K' : fmt(v, 0);
+
+        var chart = Highcharts.stockChart('container-iframe', {
+            stockTools: {
+                gui: {
+                    buttons: ['simpleShapes', 'lines', 'crookedLines', 'measure', 'advanced', 'separator', 'verticalLabels', 'flags', 'separator', 'zoomChange', 'fullScreen', 'separator', 'toggleAnnotations']
+                }
+            },
+            title: {
+                text: METRICS[metric].title,
+                align: 'left',
+            },
+
+            subtitle: {
+                text: 'Unspent output set at the end of each UTC day, split by output script type',
+                align: 'left',
+            },
+
+            chart: {
+                renderTo: 'container-iframe',
+                events: {
+                    load: function() {
+                        var image = new Image();
+                        var adresse_image = "https://charts.bgeometrics.com/assets/img/BGeometrics_logo.png";
+                        image.src = adresse_image;
+                        var height_image = 128;
+                        var width_image = 128;
+                        var textX = this.plotLeft + (this.plotWidth * 0.5);
+                        var textY = this.plotTop + (this.plotHeight * 0.35);
+                        var position_x = textX - width_image / 2;
+                        var position_y = textY - height_image / 2;
+                        this.renderer.image(adresse_image, position_x, position_y, width_image, height_image)
+                            .css({position: 'relative', "margin-left": "-90px", opacity: 0.1})
+                            .attr({zIndex: 6})
+                            .add();
+                    }
+                }
+            },
+
+            plotOptions: {
+                series: {
+                    showInLegend: true,
+                    dataGrouping: { approximation: 'close' }
+                },
+                area: {
+                    stacking: mode,
+                    lineWidth: 0.5,
+                    fillOpacity: 0.85,
+                    marker: { enabled: false }
+                }
+            },
+
+            tooltip: {
+                split: false,
+                shared: true,
+                formatter: function () {
+                    const m = METRICS[metric];
+                    const keys = TYPES.map(t => t.key);
+                    const pts = this.points.filter(p => keys.includes(p.series.options.id));
+                    const total = pts.reduce((s, p) => s + (p.y || 0), 0);
+                    let s = '<b>' + Highcharts.dateFormat('%Y-%m-%d', this.x) + '</b><br/>';
+                    pts.slice().reverse().forEach(p => {
+                        const pct = total > 0 ? fmt(100 * p.y / total, 2) + '%' : '';
+                        s += '<span style="color:' + p.color + '">●</span> ' + p.series.name + ': <b>' +
+                             fmt(p.y, m.dec) + '</b> ' + pct + '<br/>';
+                    });
+                    s += 'Total: <b>' + fmt(total, m.dec) + '</b> ' + m.unit;
+                    return s;
+                }
+            },
+
+            yAxis: [{
+                title: {
+                    text: 'BTC',
+                },
+                opposite: true,
+                reversedStacks: false,
+                min: 0,
+                labels: {
+                    formatter: function () { return mode === 'percent' ? this.value + '%' : fmtAxis(this.value); }
+                },
+            }],
+
+            series: TYPES.map(t => ({
+                id: t.key,
+                type: 'area',
+                name: t.name,
+                color: t.color,
+                data: seriesData(metric, t.key)
+            })),
+
+            legend: {
+                enabled: true,
+                floating: false,
+                verticalAlign: 'top',
+                align: 'center'
+            },
+
+            rangeSelector: {
+                buttons: [
+                    {type: 'month', count: 3, text: '3m'},
+                    {type: 'ytd', text: 'YTD'},
+                    {type: 'year', count: 1, text: '1y'},
+                    {type: 'year', count: 4, text: '4y'},
+                    {type: 'year', count: 8, text: '8y'},
+                    {type: 'all', text: 'All'}
+                ],
+                selected: 5
+            },
+
+            credits: {
+		        text: 'Powered by BGeometrics.com',
+                href: 'https://charts.bgeometrics.com',
+                style: {
+                    font: '11px sans-serif, Verdana, "Trebuchet MS"'
+                },
+                position: {
+                    align: 'right',
+                    x: -70,
+                    y: -124
+                }
+            },
+            responsive: {
+                rules: [{
+                    condition: {
+                        maxWidth: 800
+                    },
+                    chartOptions: {
+                        subtitle: {
+                            text: null
+                        },
+                        rangeSelector: {
+                            inputEnabled: false
+                        },
+                        stockTools: {
+                            gui: {
+                                enabled: false
+                            }
+                        },
+                        navigator: {
+                            enabled: false
+                        },
+                        legend: {
+                            floating: false,
+                            verticalAlign: 'bottom',
+                            y: 0
+                        }
+                    }
+                }]
+            }
+        });
+
+        function redraw() {
+            const m = METRICS[metric];
+            TYPES.forEach(t => {
+                const s = chart.get(t.key);
+                const data = seriesData(metric, t.key);
+                // P2MS and Other have no address count
+                s.update({ data: data || [], showInLegend: !!data, visible: !!data }, false);
+            });
+            chart.update({
+                title: { text: m.title + (mode === 'percent' ? ' (% of total)' : '') },
+                plotOptions: { area: { stacking: mode } },
+                yAxis: { title: { text: mode === 'percent' ? '%' : m.unit }, max: mode === 'percent' ? 100 : null }
+            }, false);
+            chart.redraw();
+        }
+
+        function bindButtons(groupId, attr, setter) {
+            document.querySelectorAll('#' + groupId + ' button').forEach(b => {
+                b.addEventListener('click', () => {
+                    document.querySelectorAll('#' + groupId + ' button').forEach(x => x.classList.remove('active'));
+                    b.classList.add('active');
+                    setter(b.getAttribute(attr));
+                    redraw();
+                });
+            });
+        }
+        bindButtons('metric-btns', 'data-metric', v => { metric = v; });
+        bindButtons('mode-btns', 'data-mode', v => { mode = v; });
+    })();
+
+    </script>
+</body>
+</html>
