@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Bitcoin URPD: supply movido por STH y LTH (1, 7, 14 y 30 días)</title>
+    <title>Bitcoin URPD: supply movido por STH y LTH (1, 2, 7, 14 y 30 días)</title>
 </head>
 <body>
     <link rel="stylesheet" type="text/css" href="../assets/css/stocktools/gui.css">
@@ -55,10 +55,10 @@
                 yAxis: 'Volumen BTC',
                 period: 'Periodo:',
                 hideOld: 'Ocultar supply antiguo',
-                windowName: { 1: 'Último día', 7: 'Últimos 7 días', 14: 'Últimos 14 días', 30: 'Últimos 30 días' },
+                windowName: { 1: 'Último día', 2: 'Últimos 2 días', 7: 'Últimos 7 días', 14: 'Últimos 14 días', 30: 'Últimos 30 días' },
                 holdName: 'Holdings: STH vs LTH',
-                inWindow: { 1: 'en el último día', 7: 'en los últimos 7 días', 14: 'en los últimos 14 días', 30: 'en los últimos 30 días' },
-                agoWindow: { 1: '1 día', 7: '7 días', 14: '14 días', 30: '30 días' },
+                inWindow: { 1: 'en el último día', 2: 'en los últimos 2 días', 7: 'en los últimos 7 días', 14: 'en los últimos 14 días', 30: 'en los últimos 30 días' },
+                agoWindow: { 1: '1 día', 2: '2 días', 7: '7 días', 14: '14 días', 30: '30 días' },
                 old: 'Movido por última vez hace más de {ago}',
                 sth: 'Movido {in} por STH',
                 lth: 'Movido {in} por LTH',
@@ -133,7 +133,7 @@
                     : { moved: data.moved30d }
             };
             const hold = data.hold || null;
-            const VIEWS = ['1', '7', '14', '30'].filter(w => windows[w]);
+            const VIEWS = ['1', '2', '7', '14', '30'].filter(w => windows[w]);
             if (hold) VIEWS.push('hold');
 
             VIEWS.forEach(v => {
