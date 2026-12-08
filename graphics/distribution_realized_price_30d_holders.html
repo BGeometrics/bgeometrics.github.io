@@ -51,6 +51,9 @@
             const T = {
                 title: 'Bitcoin Realized Price Distribution (URPD) — Supply Moved by STH and LTH',
                 titleHold: 'Bitcoin Realized Price Distribution (URPD) — Supply Held by STH and LTH',
+                titleAll: 'Bitcoin Realized Price Distribution (URPD)',
+                allName: 'Full URPD (no split)',
+                totalSupply: 'Total supply',
                 xAxis: 'BTC price',
                 yAxis: 'Volume BTC',
                 period: 'Period:',
@@ -133,13 +136,13 @@
                     : { moved: data.moved30d }
             };
             const hold = data.hold || null;
-            const VIEWS = ['1', '2', '7', '14', '30'].filter(w => windows[w]);
+            const VIEWS = ['all'].concat(['1', '2', '7', '14', '30'].filter(w => windows[w]));
             if (hold) VIEWS.push('hold');
 
             VIEWS.forEach(v => {
                 const o = document.createElement('option');
                 o.value = v;
-                o.textContent = v === 'hold' ? T.holdName : T.windowName[v];
+                o.textContent = v === 'all' ? T.allName : v === 'hold' ? T.holdName : T.windowName[v];
                 selectEl.appendChild(o);
             });
             document.getElementById('urpd-period-label').textContent = T.period;
@@ -150,7 +153,7 @@
 
             const params = new URLSearchParams(window.location.search);
             let view = params.get('period');
-            if (!VIEWS.includes(view)) view = VIEWS.includes('30') ? '30' : VIEWS[0];
+            if (!VIEWS.includes(view)) view = VIEWS.includes('30') ? '30' : VIEWS[1] || VIEWS[0];
             if (params.get('hideold') === '1') hideOldEl.checked = true;
             selectEl.value = view;
 
@@ -160,6 +163,16 @@
 
             // Series y textos de cada vista
             function viewData(v) {
+                if (v === 'all') {
+                    return {
+                        title: T.titleAll,
+                        subtitle: T.snapshot + ' ' + data.date + ' · ' + T.totalSupply + ': ' + fmtBtc(sum(total)),
+                        old: total, oldName: T.totalSupply,
+                        sth: [], sthName: '',
+                        lth: [], lthName: '',
+                        pctLabel: ''
+                    };
+                }
                 if (v === 'hold') {
                     return {
                         title: T.titleHold,
@@ -283,7 +296,7 @@
                         data: [],
                         color: COLOR_OLD,
                         legendIndex: 1,
-                        events: { show: () => { hideOldEl.checked = false; syncUrl(); }, hide: () => { if (view !== 'hold') { hideOldEl.checked = true; syncUrl(); } } }
+                        events: { show: () => { if (view !== 'all') { hideOldEl.checked = false; syncUrl(); } }, hide: () => { if (view !== 'hold' && view !== 'all') { hideOldEl.checked = true; syncUrl(); } } }
                     },
                     {
                         id: 'sth',
@@ -341,7 +354,7 @@
             function syncUrl() {
                 const p = new URLSearchParams(window.location.search);
                 p.set('period', view);
-                if (hideOldEl.checked && view !== 'hold') p.set('hideold', '1'); else p.delete('hideold');
+                if (hideOldEl.checked && view !== 'hold' && view !== 'all') p.set('hideold', '1'); else p.delete('hideold');
                 history.replaceState(null, '', window.location.pathname + '?' + p.toString());
             }
 
@@ -349,16 +362,17 @@
                 const d = viewData(view);
                 const [sOld, sSth, sLth] = ['old', 'sth', 'lth'].map(id => chart.get(id));
                 chart.setTitle({ text: d.title }, { text: d.subtitle }, false);
+                const noSplit = view === 'hold' || view === 'all';
                 sOld.update({ name: d.oldName, showInLegend: view !== 'hold' }, false);
                 sOld.setData(d.old, false);
-                sOld.setVisible(view !== 'hold' && !hideOldEl.checked, false);
-                sSth.update({ name: d.sthName }, false);
+                sOld.setVisible(view === 'all' || (view !== 'hold' && !hideOldEl.checked), false);
+                sSth.update({ name: d.sthName, showInLegend: d.sth.length > 0 }, false);
                 sSth.setData(d.sth, false);
                 sLth.update({ name: d.lthName, showInLegend: d.lth.length > 0 }, false);
                 sLth.setData(d.lth, false);
                 chart.redraw();
-                hideOldEl.disabled = view === 'hold';
-                hideOldLabel.classList.toggle('disabled', view === 'hold');
+                hideOldEl.disabled = noSplit;
+                hideOldLabel.classList.toggle('disabled', noSplit);
                 document.querySelectorAll('#urpd-summary tbody tr').forEach(tr =>
                     tr.classList.toggle('selected', tr.dataset.view === view));
                 syncUrl();
@@ -369,7 +383,7 @@
                 const cell = v => v == null ? T.na : v;
                 const head = '<thead><tr><th>' + [T.colPeriod, T.colMoved, T.colSth, T.colLth, T.colLthPct,
                     T.colLthAvg, T.colSthAvg].join('</th><th>') + '</th></tr></thead>';
-                const rows = VIEWS.map(v => {
+                const rows = VIEWS.filter(v => v !== 'all').map(v => {
                     let name, moved, sth, lth;
                     if (v === 'hold') {
                         name = T.holdName; moved = sum(total); sth = hold.sth; lth = hold.lth;
