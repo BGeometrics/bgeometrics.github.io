@@ -51,8 +51,9 @@
             const T = {
                 title: 'Bitcoin Distribución del precio realizado (URPD) — Supply movido por STH y LTH',
                 titleHold: 'Bitcoin Distribución del precio realizado (URPD) — Supply en poder de STH y LTH',
-                titleAll: 'Bitcoin Distribución del precio realizado (URPD)',
-                allName: 'URPD completo (sin desglose)',
+                titleAll: 'Bitcoin Distribución del precio realizado (URPD) — Supply según su último movimiento',
+                allName: 'URPD completo (todos los periodos)',
+                band: 'Movido hace {lo}–{hi} días',
                 totalSupply: 'Supply total',
                 xAxis: 'Precio BTC',
                 yAxis: 'Volumen BTC',
@@ -92,6 +93,11 @@
             const COLOR_OLD = DARK ? '#8087E8' : '#2caffe';
             const COLOR_STH = DARK ? '#F19E53' : '#f7931a';
             const COLOR_LTH = DARK ? '#DA6D85' : '#e8463a';
+            // Capas de la vista completa, de lo mas reciente (abajo) a lo mas antiguo
+            const BAND_COLOR = DARK
+                ? { '1': '#E0629A', '2': '#DA6D85', '7': '#F19E53', '14': '#F2D266', '30': '#90D47F' }
+                : { '1': '#9b1c50', '2': '#e8463a', '7': '#f7931a', '14': '#f2c94c', '30': '#7cc66e' };
+            const WINDOW_IDS = ['1', '2', '7', '14', '30'];
             const COLOR_PRICE = DARK ? '#FFFFFF' : '#000000';
             const COLOR_TEXT = DARK ? '#FFFFFF' : '#333333';
             const COLOR_BG = DARK ? '#000000' : '#FFFFFF';
@@ -164,12 +170,29 @@
             // Series y textos de cada vista
             function viewData(v) {
                 if (v === 'all') {
+                    const avail = WINDOW_IDS.filter(w => windows[w]);
+                    const r2 = x => Math.max(0, Math.round(x * 100) / 100);
+                    const bands = avail.map((w, i) => {
+                        const prev = i > 0 ? windows[avail[i - 1]] : null;
+                        const cur = windows[w];
+                        const moved = cur.moved.map((x, j) => r2(x - (prev ? prev.moved[j] : 0)));
+                        const split = Array.isArray(cur.lth) && (!prev || Array.isArray(prev.lth));
+                        const lth = split ? cur.lth.map((x, j) => r2(x - (prev ? prev.lth[j] : 0))) : null;
+                        return {
+                            w: w, data: moved,
+                            name: i === 0 ? fill(T.moved, w) : T.band.replace('{lo}', avail[i - 1]).replace('{hi}', w),
+                            lth: lth, sth: lth ? moved.map((x, j) => r2(x - lth[j])) : null
+                        };
+                    });
+                    const last = avail[avail.length - 1];
                     return {
                         title: T.titleAll,
                         subtitle: T.snapshot + ' ' + data.date + ' · ' + T.totalSupply + ': ' + fmtBtc(sum(total)),
-                        old: total, oldName: T.totalSupply,
+                        old: total.map((t, i) => r2(t - windows[last].moved[i])),
+                        oldName: fill(T.old, last),
                         sth: [], sthName: '',
                         lth: [], lthName: '',
+                        bands: bands,
                         pctLabel: ''
                     };
                 }
@@ -271,8 +294,11 @@
                         let tot = 0;
                         this.points.forEach(p => {
                             tot += p.y;
+                            const cu = p.series.userOptions.custom;
+                            const sp = cu && cu.lth && p.y > 0
+                                ? ' (LTH ' + fmtNum(cu.lth[p.index]) + ' · STH ' + fmtNum(cu.sth[p.index]) + ')' : '';
                             s += '<br><span style="color:' + p.color + '">●</span> ' +
-                                p.series.name + ': <b>' + fmtNum(p.y) + ' BTC</b>';
+                                p.series.name + ': <b>' + fmtNum(p.y) + ' BTC</b>' + sp;
                         });
                         const pick = id => (this.points.find(p => p.series.options.id === id) || {y: 0}).y;
                         const base = pick('sth') + pick('lth');
@@ -296,7 +322,7 @@
                         data: [],
                         color: COLOR_OLD,
                         legendIndex: 1,
-                        events: { show: () => { if (view !== 'all') { hideOldEl.checked = false; syncUrl(); } }, hide: () => { if (view !== 'hold' && view !== 'all') { hideOldEl.checked = true; syncUrl(); } } }
+                        events: { show: () => { hideOldEl.checked = false; syncUrl(); }, hide: () => { if (view !== 'hold') { hideOldEl.checked = true; syncUrl(); } } }
                     },
                     {
                         id: 'sth',
@@ -312,7 +338,10 @@
                         color: COLOR_LTH,
                         legendIndex: -1
                     }
-                ],
+                ].concat(WINDOW_IDS.map((w, i) => ({
+                    id: 'b' + w, name: '', data: [], color: BAND_COLOR[w],
+                    legendIndex: -10 + i, showInLegend: false
+                }))),
                 legend: {
                     enabled: true,
                     align: 'left',
@@ -354,7 +383,7 @@
             function syncUrl() {
                 const p = new URLSearchParams(window.location.search);
                 p.set('period', view);
-                if (hideOldEl.checked && view !== 'hold' && view !== 'all') p.set('hideold', '1'); else p.delete('hideold');
+                if (hideOldEl.checked && view !== 'hold') p.set('hideold', '1'); else p.delete('hideold');
                 history.replaceState(null, '', window.location.pathname + '?' + p.toString());
             }
 
@@ -362,14 +391,21 @@
                 const d = viewData(view);
                 const [sOld, sSth, sLth] = ['old', 'sth', 'lth'].map(id => chart.get(id));
                 chart.setTitle({ text: d.title }, { text: d.subtitle }, false);
-                const noSplit = view === 'hold' || view === 'all';
+                const noSplit = view === 'hold';
                 sOld.update({ name: d.oldName, showInLegend: view !== 'hold' }, false);
                 sOld.setData(d.old, false);
-                sOld.setVisible(view === 'all' || (view !== 'hold' && !hideOldEl.checked), false);
+                sOld.setVisible(view !== 'hold' && !hideOldEl.checked, false);
                 sSth.update({ name: d.sthName, showInLegend: d.sth.length > 0 }, false);
                 sSth.setData(d.sth, false);
                 sLth.update({ name: d.lthName, showInLegend: d.lth.length > 0 }, false);
                 sLth.setData(d.lth, false);
+                WINDOW_IDS.forEach(w => {
+                    const sb = chart.get('b' + w);
+                    const band = (d.bands || []).find(b => b.w === w);
+                    sb.update({ name: band ? band.name : '', showInLegend: !!band,
+                                custom: band ? { lth: band.lth, sth: band.sth } : {} }, false);
+                    sb.setData(band ? band.data : [], false);
+                });
                 chart.redraw();
                 hideOldEl.disabled = noSplit;
                 hideOldLabel.classList.toggle('disabled', noSplit);
