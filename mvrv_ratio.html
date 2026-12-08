@@ -1267,7 +1267,6 @@
         <a href="graphics/mvrv_ratio.html">
           <h1 class="h5">Bitcoin MVRV Ratio</h1>
         </a>
-        <p id="bg-latest-mvrv-ratio"></p>
         <p>
           The <strong>Bitcoin MVRV Ratio</strong> divides the market capitalization of Bitcoin by its realized capitalization.
           A value of 2 means that, on average, holders are sitting on a 100% unrealized profit; a value below 1 means that the average holder is at a loss.
@@ -1356,16 +1355,6 @@
           Related charts: <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="sth_mvrv.html">STH MVRV</a> &middot; <a href="lth_mvrv.html">LTH MVRV</a> &middot;
           <a href="sopr.html">SOPR</a> &middot; <a href="nupl.html">NUPL</a>
         </p>
-
-        <script>
-          (async () => {
-            const data = await (await fetch('files/mvrv_data.json')).json();
-            const last = data.filter(p => p[1] !== null).pop();
-            const date = new Date(last[0]).toISOString().slice(0, 10);
-            document.getElementById('bg-latest-mvrv-ratio').innerHTML =
-              'Latest public value (' + date + '): <strong>MVRV Ratio ' + last[1].toFixed(2) + '</strong>';
-          })();
-        </script>
 
         <p>Can MVRV be traded? <a href="https://bgeometrics.com/lab/">BG Lab</a> backtests Bitcoin on-chain trading rules built on MVRV, MVRV Z-Score and other metrics, validated on data they never saw.</p>
       </div>
