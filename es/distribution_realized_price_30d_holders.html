@@ -8,7 +8,7 @@
 
     <title>Espacio de trabajo de Gráficos de BGeometrics</title>
     <meta content="Bitcoin Price" name="description" />
-    <meta content="Realized Price Distribution (URPD) with supply moved in the last 30 days split by STH and LTH" name="keywords" />
+    <meta content="Realized Price Distribution (URPD) with supply moved in the last 1 7 14 and 30 days split by STH and LTH and supply held by STH and LTH" name="keywords" />
 
     <!-- Favicons -->
     <link href="assets/img/favicon.png" rel="icon" />
@@ -1335,7 +1335,7 @@
           <div class="row">
             <div id="container-iframe" class="row d-flex justify-content-center">
               <div class="col-lg-12-iframe col-md-6-iframe col-sm-3-iframe">
-                <iframe class="iframe" width="100%" height="600px" src="graphics/distribution_realized_price_30d_holders.html" allow="fullscreen" title="Bitcoin URPD: Supply Moved in the Last 30 Days by STH and LTH" scrolling="no" frameBorder="0"></iframe>
+                <iframe class="iframe" width="100%" height="820px" src="graphics/distribution_realized_price_30d_holders.html" allow="fullscreen" title="Bitcoin URPD: Supply Moved by STH and LTH (1-30 Days)" scrolling="no" frameBorder="0"></iframe>
               </div>
             </div>
 
@@ -1348,12 +1348,16 @@
     <section>
       <div class="container">
         <a href="graphics/distribution_realized_price_30d_holders.html">
-          <h5>Distribución de precios realizada: supply movido en los últimos 30 días por STH y LTH</h5>
+          <h5>Distribución de precios realizada: supply movido por STH y LTH (1, 7, 14 y 30 días)</h5>
         </a>
         <p> 
-          La distribución de precios realizada de UTXO (URPD) es un gráfico de barras donde en cada precio de compra se indica cuánto volumen de BTC se ha comprado. En esta versión cada barra de $1.000 muestra los BTC que se movieron por última vez hace más de 30 días y, encima, los movidos en los últimos 30 días separados según quién los movió: holders de corto plazo (STH) o de largo plazo (LTH).
+          La distribución de precios realizada de UTXO (URPD) es un gráfico de barras donde en cada precio de compra se indica cuánto volumen de BTC se ha comprado. En esta versión cada barra de $1.000 muestra los BTC que se movieron por última vez antes del periodo elegido y, encima, los movidos dentro del periodo separados según quién los movió: holders de corto plazo (STH) o de largo plazo (LTH). Con el selector se elige el último día, 7, 14 o 30 días: comparar periodos cortos y largos muestra si la distribución de los LTH se acelera o se apaga. La opción "Ocultar supply antiguo" quita el supply antiguo para leer bien las barras movidas.
           <br><br>
-          Cada UTXO creado en los últimos 30 días se asigna a LTH o STH según las monedas que gastó su transacción: la parte del valor gastado con 155 días o más cuenta como LTH y el resto como STH. Las monedas recién minadas cuentan como STH. Las barras LTH a precios recientes indican a qué niveles de precio han estado distribuyendo los holders de largo plazo.
+          Cada UTXO creado en el periodo se asigna a LTH o STH según las monedas que gastó su transacción: la parte del valor gastado con 155 días o más cuenta como LTH y el resto como STH. Las monedas recién minadas cuentan como STH. Las barras LTH a precios recientes indican a qué niveles de precio han estado distribuyendo los holders de largo plazo.
+          <br><br>
+          La vista <b>Holdings: STH vs LTH</b> muestra todo el supply según quién lo tiene hoy: monedas con menos de 155 días (STH) y con 155 días o más (LTH). Indica en qué niveles de precio tiene cada cohorte su base de coste.
+          <br><br>
+          La tabla bajo el gráfico resume cada periodo: BTC movidos, cantidades STH y LTH, cuota LTH y el precio medio ponderado por BTC al que cada cohorte movió sus monedas (en Holdings, la base de coste media de cada cohorte). Pulsa una fila para ver ese periodo en el gráfico.
           <br><br>
           Solo se ve el último salto: si un LTH envía monedas a un exchange y el exchange las mueve después entre sus wallets, ese segundo movimiento cuenta como STH. Por eso la parte LTH es una cota inferior de la distribución de los LTH.
           <br><br>
