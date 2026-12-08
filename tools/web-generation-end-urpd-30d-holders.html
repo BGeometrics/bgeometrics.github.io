@@ -2,12 +2,16 @@
     <section>
       <div class="container">
         <a href="graphics/distribution_realized_price_30d_holders.html">
-          <h5>Realized Price Distribution: Supply Moved in the Last 30 Days by STH and LTH</h5>
+          <h5>Realized Price Distribution: Supply Moved by STH and LTH (1, 7, 14 and 30 Days)</h5>
         </a>
         <p>
-          The realized price distribution of UTXO (URPD) is a bar chart where at each purchase price it is indicated how much volume of BTC has been purchased. In this version each $1,000 bar shows the BTC that last moved more than 30 days ago and, on top of it, the BTC moved in the last 30 days split by who moved it: short-term holders (STH) or long-term holders (LTH).
+          The realized price distribution of UTXO (URPD) is a bar chart where at each purchase price it is indicated how much volume of BTC has been purchased. In this version each $1,000 bar shows the BTC that last moved before the selected period and, on top of it, the BTC moved within the period split by who moved it: short-term holders (STH) or long-term holders (LTH). Use the selector to choose the last day, 7, 14 or 30 days: comparing short and long periods shows whether LTH distribution is accelerating or fading. The "Hide older supply" option removes the older supply so the moved bars can be read clearly.
           <br><br>
-          Each UTXO created in the last 30 days is assigned to LTH or STH according to the coins its transaction spent: the share of spent value that was 155 days old or more counts as LTH, the rest as STH. Newly mined coins count as STH. LTH bars at recent prices show at what price levels long-term holders have been distributing.
+          Each UTXO created in the period is assigned to LTH or STH according to the coins its transaction spent: the share of spent value that was 155 days old or more counts as LTH, the rest as STH. Newly mined coins count as STH. LTH bars at recent prices show at what price levels long-term holders have been distributing.
+          <br><br>
+          The <b>Holdings: STH vs LTH</b> view shows the whole supply split by who holds it today: coins younger than 155 days (STH) and coins 155 days or older (LTH). It shows the price levels where each cohort has its cost basis.
+          <br><br>
+          The table below the chart summarizes every period: BTC moved, STH and LTH amounts, LTH share and the BTC-weighted average price at which each cohort moved its coins (for Holdings, the average cost basis of each cohort). Click a row to show that period in the chart.
           <br><br>
           Only the last hop is visible: if an LTH sends coins to an exchange and the exchange then moves them between its own wallets, that second move counts as STH. The LTH part is therefore a lower bound of LTH distribution.
           <br><br>
