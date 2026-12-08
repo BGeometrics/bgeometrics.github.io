@@ -364,12 +364,14 @@
                 chart.setTitle({ text: d.title }, { text: d.subtitle }, false);
                 const noSplit = view === 'hold' || view === 'all';
                 sOld.update({ name: d.oldName, showInLegend: view !== 'hold' }, false);
-                sOld.setData(d.old, false);
+                // Copias: Highcharts modifica en el sitio el array que recibe y
+                // corromperia total/windows/hold al cambiar de vista.
+                sOld.setData(d.old.slice(), false);
                 sOld.setVisible(view === 'all' || (view !== 'hold' && !hideOldEl.checked), false);
                 sSth.update({ name: d.sthName, showInLegend: d.sth.length > 0 }, false);
-                sSth.setData(d.sth, false);
+                sSth.setData(d.sth.slice(), false);
                 sLth.update({ name: d.lthName, showInLegend: d.lth.length > 0 }, false);
-                sLth.setData(d.lth, false);
+                sLth.setData(d.lth.slice(), false);
                 chart.redraw();
                 hideOldEl.disabled = noSplit;
                 hideOldLabel.classList.toggle('disabled', noSplit);
