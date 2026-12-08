@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Bitcoin URPD: supply movido en los últimos 30 días por STH y LTH</title>
+    <title>Bitcoin URPD: supply movido por STH y LTH (1, 7, 14 y 30 días)</title>
 </head>
 <body>
     <link rel="stylesheet" type="text/css" href="../assets/css/stocktools/gui.css">
@@ -17,22 +17,70 @@
     <script src="../assets/stock/modules/heikinashi.js"></script>
     <script src="../assets/modules/accessibility.js"></script>
 
-    <div id="container" style="width:100%; height:600px;"></div>
+    <style>
+        body { margin: 0; font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif; }
+        #urpd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 6px 12px; font-size: 13px; }
+        #urpd-controls select { font-size: 13px; padding: 3px 6px; border-radius: 4px; }
+        #urpd-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        #urpd-controls label.disabled { opacity: 0.4; cursor: default; }
+        #urpd-summary-wrap { overflow-x: auto; padding: 4px 12px 8px; }
+        #urpd-summary { border-collapse: collapse; width: 100%; font-size: 12.5px; white-space: nowrap; }
+        #urpd-summary th, #urpd-summary td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--urpd-grid); }
+        #urpd-summary th:first-child, #urpd-summary td:first-child { text-align: left; }
+        #urpd-summary th { font-weight: 600; opacity: 0.8; }
+        #urpd-summary tbody tr { cursor: pointer; }
+        #urpd-summary tbody tr:hover { background: var(--urpd-hover); }
+        #urpd-summary tbody tr.selected { background: var(--urpd-selected); font-weight: 600; }
+        #urpd-summary-note { font-size: 11px; opacity: 0.7; padding: 4px 0 0; }
+    </style>
+
+    <div id="urpd-controls">
+        <label><span id="urpd-period-label"></span>
+            <select id="urpd-period"></select>
+        </label>
+        <label id="urpd-hide-old-label"><input type="checkbox" id="urpd-hide-old"> <span id="urpd-hide-old-text"></span></label>
+    </div>
+    <div id="container" style="width:100%; height:560px;"></div>
+    <div id="urpd-summary-wrap">
+        <table id="urpd-summary"></table>
+        <div id="urpd-summary-note"></div>
+    </div>
 
     <script>
         (async () => {
             const T = {
-                title: 'Bitcoin Distribución del precio realizado (URPD) — Movido en los últimos 30 días por STH y LTH',
+                title: 'Bitcoin Distribución del precio realizado (URPD) — Supply movido por STH y LTH',
+                titleHold: 'Bitcoin Distribución del precio realizado (URPD) — Supply en poder de STH y LTH',
                 xAxis: 'Precio BTC',
                 yAxis: 'Volumen BTC',
-                old: 'Movido por última vez hace más de 30 días',
-                sth: 'Movido en los últimos 30 días por STH',
-                lth: 'Movido en los últimos 30 días por LTH',
+                period: 'Periodo:',
+                hideOld: 'Ocultar supply antiguo',
+                windowName: { 1: 'Último día', 7: 'Últimos 7 días', 14: 'Últimos 14 días', 30: 'Últimos 30 días' },
+                holdName: 'Holdings: STH vs LTH',
+                inWindow: { 1: 'en el último día', 7: 'en los últimos 7 días', 14: 'en los últimos 14 días', 30: 'en los últimos 30 días' },
+                agoWindow: { 1: '1 día', 7: '7 días', 14: '14 días', 30: '30 días' },
+                old: 'Movido por última vez hace más de {ago}',
+                sth: 'Movido {in} por STH',
+                lth: 'Movido {in} por LTH',
+                moved: 'Movido {in}',
+                holdSth: 'En poder de STH (monedas < 155 días)',
+                holdLth: 'En poder de LTH (monedas ≥ 155 días)',
                 total: 'Total',
                 snapshot: 'UTXO set a',
-                movedTotals: 'movido en 30 días',
+                movedTotals: 'movido',
+                heldTotals: 'en poder',
                 noData: 'Reparto STH/LTH no disponible para esta fecha',
-                lthOfMoved: 'LTH sobre lo movido'
+                lthOfMoved: 'LTH sobre lo movido',
+                lthOfHeld: 'Cuota LTH',
+                colPeriod: 'Periodo',
+                colMoved: 'BTC movidos',
+                colSth: 'BTC STH',
+                colLth: 'BTC LTH',
+                colLthPct: '% LTH',
+                colLthAvg: 'Precio medio LTH',
+                colSthAvg: 'Precio medio STH',
+                na: 'n/d',
+                note: 'Precio medio = media ponderada por BTC de los buckets de $1.000 (punto medio) donde están ahora las monedas, es decir, el precio al que se movieron por última vez. Pulsa una fila para verla en el gráfico.'
             };
             // Las variantes _dark las generan web-generation-pages-dark(-es).py copiando
             // este fichero; el tema oscuro se decide aqui por la URL para no depender de
@@ -50,25 +98,98 @@
             const LOGO_OPACITY = DARK ? 0.3 : 0.1;
             const textStyle = { color: COLOR_TEXT };
 
+            document.body.style.background = COLOR_BG;
+            document.body.style.color = COLOR_TEXT;
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty('--urpd-grid', DARK ? '#333333' : '#e6e6e6');
+            rootStyle.setProperty('--urpd-hover', DARK ? '#1a1a1a' : '#f5f5f5');
+            rootStyle.setProperty('--urpd-selected', DARK ? '#262626' : '#ececec');
+            const selectEl = document.getElementById('urpd-period');
+            selectEl.style.background = COLOR_BG;
+            selectEl.style.color = COLOR_TEXT;
+            selectEl.style.border = '1px solid ' + (DARK ? '#555555' : '#cccccc');
+
             const data = await fetch(
                 'https://charts.bgeometrics.com/files/urpd_30d.json'
             ).then(response => response.json());
 
             const step = data.bucket_size;
+            const buckets = data.buckets;
             const fmtUsd = v => '$' + Highcharts.numberFormat(v, 0, '.', ',');
-            const categories = data.buckets.map(v => v);
-            const hasSplit = Array.isArray(data.moved30d_lth);
+            const fmtNum = v => Highcharts.numberFormat(v, 0, '.', ',');
+            const fmtBtc = v => fmtNum(v) + ' BTC';
             const sum = a => (a || []).reduce((x, y) => x + y, 0);
-            const fmtBtc = v => Highcharts.numberFormat(v, 0, '.', ',') + ' BTC';
-            const subtitle = T.snapshot + ' ' + data.date + ' · ' + (hasSplit
-                ? T.movedTotals + ': STH ' + fmtBtc(sum(data.moved30d_sth)) +
-                  ', LTH ' + fmtBtc(sum(data.moved30d_lth))
-                : T.noData);
+            const fill = (s, w) => s.replace('{in}', T.inWindow[w]).replace('{ago}', T.agoWindow[w]);
+            const wavg = a => {
+                const s = sum(a);
+                return s > 0 ? a.reduce((acc, v, i) => acc + v * (buckets[i] + step / 2), 0) / s : null;
+            };
+
+            // Compatibilidad con el JSON antiguo (solo 30d)
+            const total = data.total || data.old.map((v, i) => v + data.moved30d[i]);
+            const windows = data.windows || {
+                '30': Array.isArray(data.moved30d_lth)
+                    ? { moved: data.moved30d, lth: data.moved30d_lth, sth: data.moved30d_sth }
+                    : { moved: data.moved30d }
+            };
+            const hold = data.hold || null;
+            const VIEWS = ['1', '7', '14', '30'].filter(w => windows[w]);
+            if (hold) VIEWS.push('hold');
+
+            VIEWS.forEach(v => {
+                const o = document.createElement('option');
+                o.value = v;
+                o.textContent = v === 'hold' ? T.holdName : T.windowName[v];
+                selectEl.appendChild(o);
+            });
+            document.getElementById('urpd-period-label').textContent = T.period;
+            document.getElementById('urpd-hide-old-text').textContent = T.hideOld;
+            document.getElementById('urpd-summary-note').textContent = T.note;
+            const hideOldEl = document.getElementById('urpd-hide-old');
+            const hideOldLabel = document.getElementById('urpd-hide-old-label');
+
+            const params = new URLSearchParams(window.location.search);
+            let view = params.get('period');
+            if (!VIEWS.includes(view)) view = VIEWS.includes('30') ? '30' : VIEWS[0];
+            if (params.get('hideold') === '1') hideOldEl.checked = true;
+            selectEl.value = view;
+
             const priceIndex = data.price != null
-                ? Math.floor((data.price - data.buckets[0]) / step)
+                ? Math.floor((data.price - buckets[0]) / step)
                 : null;
 
-            Highcharts.chart('container', {
+            // Series y textos de cada vista
+            function viewData(v) {
+                if (v === 'hold') {
+                    return {
+                        title: T.titleHold,
+                        subtitle: T.snapshot + ' ' + data.date + ' · ' + T.heldTotals + ': STH ' +
+                            fmtBtc(sum(hold.sth)) + ', LTH ' + fmtBtc(sum(hold.lth)),
+                        old: [], oldName: '',
+                        sth: hold.sth, sthName: T.holdSth,
+                        lth: hold.lth, lthName: T.holdLth,
+                        pctLabel: T.lthOfHeld
+                    };
+                }
+                const w = windows[v];
+                const split = Array.isArray(w.lth);
+                return {
+                    title: T.title,
+                    subtitle: T.snapshot + ' ' + data.date + ' · ' + (split
+                        ? T.movedTotals + ' ' + T.inWindow[v] + ': STH ' + fmtBtc(sum(w.sth)) +
+                          ', LTH ' + fmtBtc(sum(w.lth))
+                        : T.noData),
+                    old: total.map((t, i) => Math.round((t - w.moved[i]) * 100) / 100),
+                    oldName: fill(T.old, v),
+                    sth: split ? w.sth : w.moved,
+                    sthName: fill(split ? T.sth : T.moved, v),
+                    lth: split ? w.lth : [],
+                    lthName: fill(T.lth, v),
+                    pctLabel: T.lthOfMoved
+                };
+            }
+
+            const chart = Highcharts.chart('container', {
                 chart: {
                     type: 'column',
                     renderTo: 'container',
@@ -92,7 +213,7 @@
                     style: textStyle
                 },
                 subtitle: {
-                    text: subtitle,
+                    text: '',
                     align: 'left',
                     style: textStyle
                 },
@@ -102,7 +223,7 @@
                         style: textStyle
                     },
                     labels: { style: textStyle },
-                    categories: categories,
+                    categories: buckets,
                     crosshair: true,
                     accessibility: {
                         description: T.xAxis
@@ -134,16 +255,17 @@
                     formatter: function () {
                         const lo = this.points[0].category;
                         let s = '<b>' + fmtUsd(lo) + ' – ' + fmtUsd(lo + step) + '</b>';
-                        let total = 0;
+                        let tot = 0;
                         this.points.forEach(p => {
-                            total += p.y;
+                            tot += p.y;
                             s += '<br><span style="color:' + p.color + '">●</span> ' +
-                                p.series.name + ': <b>' + Highcharts.numberFormat(p.y, 0, '.', ',') + ' BTC</b>';
+                                p.series.name + ': <b>' + fmtNum(p.y) + ' BTC</b>';
                         });
                         const pick = id => (this.points.find(p => p.series.options.id === id) || {y: 0}).y;
-                        const moved = pick('sth') + pick('lth');
-                        const pct = moved > 0 ? ' (' + T.lthOfMoved + ': ' + (pick('lth') / moved * 100).toFixed(1) + '%)' : '';
-                        return s + '<br>' + T.total + ': <b>' + Highcharts.numberFormat(total, 0, '.', ',') + ' BTC</b>' + pct;
+                        const base = pick('sth') + pick('lth');
+                        const pct = base > 0 && pick('lth') > 0
+                            ? ' (' + viewData(view).pctLabel + ': ' + (pick('lth') / base * 100).toFixed(1) + '%)' : '';
+                        return s + '<br>' + T.total + ': <b>' + fmtNum(tot) + ' BTC</b>' + pct;
                     }
                 },
                 plotOptions: {
@@ -157,22 +279,23 @@
                 series: [
                     {
                         id: 'old',
-                        name: T.old,
-                        data: data.old,
+                        name: '',
+                        data: [],
                         color: COLOR_OLD,
-                        legendIndex: 1
+                        legendIndex: 1,
+                        events: { show: () => { hideOldEl.checked = false; syncUrl(); }, hide: () => { if (view !== 'hold') { hideOldEl.checked = true; syncUrl(); } } }
                     },
                     {
                         id: 'sth',
-                        name: T.sth,
-                        data: hasSplit ? data.moved30d_sth : [],
+                        name: '',
+                        data: [],
                         color: COLOR_STH,
                         legendIndex: 0
                     },
                     {
                         id: 'lth',
-                        name: T.lth,
-                        data: hasSplit ? data.moved30d_lth : [],
+                        name: '',
+                        data: [],
                         color: COLOR_LTH,
                         legendIndex: -1
                     }
@@ -214,6 +337,69 @@
                     }]
                 }
             });
+
+            function syncUrl() {
+                const p = new URLSearchParams(window.location.search);
+                p.set('period', view);
+                if (hideOldEl.checked && view !== 'hold') p.set('hideold', '1'); else p.delete('hideold');
+                history.replaceState(null, '', window.location.pathname + '?' + p.toString());
+            }
+
+            function render() {
+                const d = viewData(view);
+                const [sOld, sSth, sLth] = ['old', 'sth', 'lth'].map(id => chart.get(id));
+                chart.setTitle({ text: d.title }, { text: d.subtitle }, false);
+                sOld.update({ name: d.oldName, showInLegend: view !== 'hold' }, false);
+                sOld.setData(d.old, false);
+                sOld.setVisible(view !== 'hold' && !hideOldEl.checked, false);
+                sSth.update({ name: d.sthName }, false);
+                sSth.setData(d.sth, false);
+                sLth.update({ name: d.lthName, showInLegend: d.lth.length > 0 }, false);
+                sLth.setData(d.lth, false);
+                chart.redraw();
+                hideOldEl.disabled = view === 'hold';
+                hideOldLabel.classList.toggle('disabled', view === 'hold');
+                document.querySelectorAll('#urpd-summary tbody tr').forEach(tr =>
+                    tr.classList.toggle('selected', tr.dataset.view === view));
+                syncUrl();
+            }
+
+            // Tabla resumen: una fila por ventana + Holdings
+            function buildSummary() {
+                const cell = v => v == null ? T.na : v;
+                const head = '<thead><tr><th>' + [T.colPeriod, T.colMoved, T.colSth, T.colLth, T.colLthPct,
+                    T.colLthAvg, T.colSthAvg].join('</th><th>') + '</th></tr></thead>';
+                const rows = VIEWS.map(v => {
+                    let name, moved, sth, lth;
+                    if (v === 'hold') {
+                        name = T.holdName; moved = sum(total); sth = hold.sth; lth = hold.lth;
+                    } else {
+                        const w = windows[v];
+                        name = T.windowName[v]; moved = sum(w.moved);
+                        sth = Array.isArray(w.lth) ? w.sth : null;
+                        lth = Array.isArray(w.lth) ? w.lth : null;
+                    }
+                    const sSum = sth ? sum(sth) : null, lSum = lth ? sum(lth) : null;
+                    const pct = sth && sSum + lSum > 0 ? (lSum / (sSum + lSum) * 100).toFixed(1) + '%' : null;
+                    const lAvg = lth ? wavg(lth) : null, sAvg = sth ? wavg(sth) : null;
+                    return '<tr data-view="' + v + '"><td>' + name + '</td><td>' + fmtNum(moved) + '</td><td>' +
+                        cell(sth && fmtNum(sSum)) + '</td><td>' + cell(lth && fmtNum(lSum)) + '</td><td>' +
+                        cell(pct) + '</td><td>' + cell(lAvg != null ? fmtUsd(lAvg) : null) + '</td><td>' +
+                        cell(sAvg != null ? fmtUsd(sAvg) : null) + '</td></tr>';
+                }).join('');
+                const table = document.getElementById('urpd-summary');
+                table.innerHTML = head + '<tbody>' + rows + '</tbody>';
+                table.querySelectorAll('tbody tr').forEach(tr => tr.addEventListener('click', () => {
+                    view = tr.dataset.view;
+                    selectEl.value = view;
+                    render();
+                }));
+            }
+
+            selectEl.addEventListener('change', () => { view = selectEl.value; render(); });
+            hideOldEl.addEventListener('change', render);
+            buildSummary();
+            render();
 
         })();
 
