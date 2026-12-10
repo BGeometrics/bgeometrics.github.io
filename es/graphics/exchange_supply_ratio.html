@@ -71,13 +71,21 @@
             chart: {
                 renderTo: 'container-iframe',
                 events: {
+                    render: function() {
+                        if (this.bgLogo) {
+                            this.bgLogo.attr({
+                                x: this.plotLeft + this.plotWidth / 2 - this.bgLogo.attr('width') / 2,
+                                y: this.plotTop + this.plotHeight / 2 - this.bgLogo.attr('height') / 2
+                            });
+                        }
+                    },
                     load: function() {
                         var adresse_image = "https://charts.bgeometrics.com/assets/img/BGeometrics_logo.png";
                         var height_image = 128;
                         var width_image = 128;
                         var position_x = this.plotLeft + (this.plotWidth * 0.5) - width_image / 2;
                         var position_y = this.plotTop + (this.plotHeight * 0.5) - height_image / 2;
-                        this.renderer.image(adresse_image, position_x, position_y, width_image, height_image)
+                        this.bgLogo = this.renderer.image(adresse_image, position_x, position_y, width_image, height_image)
                             .css({position: 'relative', "margin-left": "-90px", opacity: 0.1})
                             .attr({zIndex: 1})
                             .add();
