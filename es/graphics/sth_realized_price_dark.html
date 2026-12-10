@@ -55,12 +55,8 @@
         (async () => {
             const data_metrics = await bgSeries('sth-realized-price', 'https://charts.bgeometrics.com/files/sth_realized_price.json');
             const data_price = await bgSeries('btc-price', 'https://charts.bgeometrics.com/files/sth_realized_price_btc_price.json');
-            const data_sth_1m = await fetch(
-                'https://charts.bgeometrics.com/files/sth_realized_price_1m.json'
-            ).then(response => response.json());
-            const data_sth_3m = await fetch(
-                'https://charts.bgeometrics.com/files/sth_realized_price_3m.json'
-            ).then(response => response.json());
+            const data_sth_1m = await bgSeries('realized-price-sth-30d', 'https://charts.bgeometrics.com/files/sth_realized_price_1m.json');
+            const data_sth_3m = await bgSeries('realized-price-sth-90d', 'https://charts.bgeometrics.com/files/sth_realized_price_3m.json');
             const data_sth_diff = bgIsSubscriber()
                 ? bgDiffSeriesByTs(data_price, data_metrics)
                 : await fetch('https://charts.bgeometrics.com/files/sth_realized_price_diff.json').then(response => response.json());
