@@ -66,6 +66,8 @@ fi
 # Mode dark by default
 cp $DIR_TEMP/index.html $DIR_TEMP/index_light.html
 cp $DIR_TEMP/index_dark.html $DIR_TEMP/index.html
+cp $DIR_TEMP/es/index.html $DIR_TEMP/es/index_light.html
+cp $DIR_TEMP/es/index_dark.html $DIR_TEMP/es/index.html
 
 # Home with the TradingView / no-Highcharts charts (graphics/*_tv.html): index_tv.html + index_tv_light.html
 python3 $DIR_PROYECT/tools/web-generation-index-tv.py $DIR_TEMP

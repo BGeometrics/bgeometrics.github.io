@@ -14,6 +14,12 @@
 
     var light = file.replace(/_dark\.html$/, '.html');
     var dark = light.replace(/\.html$/, '_dark.html');
+    // Portada (y su copia _tv): dark por defecto -> index.html dark, index_light.html light
+    var home = file.match(/^(index(?:_tv)?)(?:_dark|_light)?\.html$/);
+    if (home) {
+      light = home[1] + '_light.html';
+      dark = home[1] + '.html';
+    }
     var query = window.location.search + window.location.hash;
 
     links.forEach(function (a) {

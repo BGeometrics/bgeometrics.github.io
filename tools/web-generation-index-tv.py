@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Builds index_tv.html (dark) and index_tv_light.html from the generated home pages,
-and the Spanish es/index_tv.html (light, like es/index.html) and es/index_tv_dark.html,
+and the Spanish es/index_tv.html (dark, like es/index.html), es/index_tv_light.html and es/index_tv_dark.html,
 pointing each embedded chart to its TradingView / no-Highcharts copy (graphics/<name>_tv.html)
 when that copy exists. Charts without a _tv copy are left as they are.
 It also builds <page>_tv.html / <page>_tv_dark.html (and es/...) for every other generated page
 that embeds at least one chart with a _tv copy (e.g. ohlc.html -> ohlc_tv.html).
 
 Usage: python3 web-generation-index-tv.py [DIR]
-DIR holds index.html (dark), index_light.html and es/index(_dark).html; default /tmp/web (as in
+DIR holds index.html (dark), index_light.html and es/index(_light|_dark).html; default /tmp/web (as in
 web-generation-pages-all.sh, run after the "Mode dark by default" copy).
 The graphics/ and es/graphics/ folders are looked up in the repo (parent of tools/)."""
 import os
@@ -60,14 +60,16 @@ en_graphics = os.path.join(repo, 'graphics')
 build('index.html', 'index_tv.html', en_graphics, [('</body>', SWITCH + '</body>')])
 build('index_light.html', 'index_tv_light.html', en_graphics, [('</body>', SWITCH + '</body>')])
 
-# Spanish: es/index.html is light and es/index_dark.html dark; assets/js/bg-theme-switch.js already
-# maps page.html <-> page_dark.html, so only its fallback hrefs and the language link change.
-ES = [('data-theme-link="light" href="index.html"', 'data-theme-link="light" href="index_tv.html"'),
-      ('data-theme-link="dark" href="index_dark.html"', 'data-theme-link="dark" href="index_tv_dark.html"'),
+# Spanish: es/index.html is dark (default) and es/index_light.html light, like English;
+# es/index_dark.html is kept for old links. assets/js/bg-theme-switch.js maps the theme link
+# (index_tv.html <-> index_tv_light.html), so only its fallback hrefs and the language link change.
+ES = [('data-theme-link="light" href="index_light.html"', 'data-theme-link="light" href="index_tv_light.html"'),
+      ('data-theme-link="dark" href="index_dark.html"', 'data-theme-link="dark" href="index_tv.html"'),
       ('href="../index.html"', 'href="../index_tv.html"'),        # English link (light page)
       ('href="../index_dark.html"', 'href="../index_tv.html"')]   # English link (dark page)
 es_graphics = os.path.join(repo, 'es', 'graphics')
 build(os.path.join('es', 'index.html'), os.path.join('es', 'index_tv.html'), es_graphics, ES)
+build(os.path.join('es', 'index_light.html'), os.path.join('es', 'index_tv_light.html'), es_graphics, ES)
 build(os.path.join('es', 'index_dark.html'), os.path.join('es', 'index_tv_dark.html'), es_graphics, ES)
 
 
