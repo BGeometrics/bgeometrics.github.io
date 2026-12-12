@@ -81,6 +81,9 @@ def search_replace_dark(_file, _file_out):
     # Los informes de reports/ solo existen en versión light
     filedata = re.sub(r'(reports/bitcoin_[A-Za-z0-9_]+)_dark\.html', r'\1.html', filedata)
     filedata = filedata.replace('"bg_alert_modal_dark.html"', '"bg_alert_modal.html"')
+    # Icono de tema: la plantilla light lleva la luna (ir a dark); en dark va el sol (ir a light)
+    filedata = filedata.replace('M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z', 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z')
+    filedata = filedata.replace("onclick=\"switchMode('dark')\" aria-label=\"Dark mode\" title=\"Dark mode\"", "onclick=\"switchMode('light')\" aria-label=\"Light mode\" title=\"Light mode\"")
     filedata = filedata.replace('css/style.css', 'css/style-dark.css')
 
     # For default mode dark. Combo light and dark set page index.html to index_light 
