@@ -16,7 +16,8 @@
     </style>
 </head>
 
-<body data-bs-theme="dark">
+<body>
+    <script>if (/_dark\.html$/.test(location.pathname)) document.body.setAttribute('data-bs-theme', 'dark');</script>
     <script src="../assets/stock/highstock.js"></script>
     <script src="../assets/stock/indicators/indicators-all.js"></script>
     <script src="../assets/stock/modules/drag-panes.js"></script>
