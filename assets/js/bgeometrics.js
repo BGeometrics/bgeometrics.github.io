@@ -71,6 +71,7 @@ var names = [
 { name: "Fear and Greed index color", link: "bitcoin_fear_greed_img.html" },
 { name: "SP500 (S&P 500), Gold, Tesla, MSTR", link: "sp500_gold.html" },
 { name: "Bitcoin vs SP500 (S&P 500), Nasdaq 100, MSCI World and Gold", link: "btc_vs_markets.html" },
+{ name: "Bitcoin vs Ethereum (ETH), Hyperliquid (HYPE), Monero (XMR) and Uniswap (UNI)", link: "crypto_vs_btc.html" },
 { name: "Bitcoin SP500 (S&P 500) correlation (Plotly)", link: "reports/bitcoin_sp500_correlation_g.html" },
 { name: "Bitcoin SP500 (S&P 500) correlation heatmap (Plotly)", link: "reports/bitcoin_sp500_corr_heatmap_g.html" },
 { name: "Bitcoin, SP500 (S&P 500) and Gold volatility (Plotly)", link: "reports/bitcoin_SP500_gold_volatility_g.html" },
