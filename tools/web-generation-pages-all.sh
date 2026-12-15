@@ -78,6 +78,8 @@ cp -r $DIR_TEMP/* $DIR_PROYECT
 cd $DIR_PROYECT
 
 safe_pull "antes del push"
+# Chart fragments (graphics/, reports/, es/...): noindex, indexifembedded (Search Console duplicates)
+python3 $DIR_PROYECT/tools/add-robots-fragments.py
 git add *
 git commit -a -m"daily"
 git push
