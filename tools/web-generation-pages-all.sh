@@ -56,8 +56,9 @@ cp $DIR_PROYECT/tools/es/graphics/* $DIR_ES/graphics/
 python3 web-generation-pages-dark-es.py
 python3 web-generation-translate-graphics.py
 
-# Titulo y descripcion propios de las paginas ES (tools/es/titles.txt)
-python3 web-generation-titles-es.py
+# Titulo y descripcion propios: paginas ES y portada/paneles en ingles
+python3 web-generation-titles.py es/titles.txt /tmp/web/es
+python3 web-generation-titles.py titles.txt /tmp/web
 
 # Set link canonical to dark pages
 python3 canonical.py

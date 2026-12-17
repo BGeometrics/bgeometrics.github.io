@@ -1,0 +1,24 @@
+# Title and description of the English pages that are NOT in web-generation-pages-all.txt
+# (home, dashboards, workspaces...). Applied by tools/web-generation-titles.py.
+# Chart pages take theirs from web-generation-pages-all.txt; do not repeat them here.
+# page|title|description      " | BGeometrics" is added to the title. _dark pages use the same line.
+index|Bitcoin On-Chain Charts: MVRV, SOPR, Realized Price|Free Bitcoin and Ethereum on-chain charts: MVRV, SOPR, NUPL, realized price, HODL waves, ETF flows and moving averages, plus dashboards and an API.
+index_3m|Bitcoin Heatmaps: Last 3 Months|Bitcoin price, STH MVRV and SOPR over the last 3 months as heatmaps. See at a glance how the market has changed.
+index_6m|Bitcoin Heatmaps: Last 6 Months|Bitcoin price, MVRV and SOPR over the last 6 months as heatmaps. See at a glance how the market has changed.
+dashboard_demand|Bitcoin Demand Dashboard: ETF Flows & Open Interest|Bitcoin demand indicators on one page: ETF flows, open interest, active addresses, NVT signal, Fear and Greed and Google Trends.
+dashboard_market_peaks|Bitcoin Market Top Indicators Dashboard|Indicators to spot Bitcoin market tops on one page: MVRV Z-Score, NUPL, Pi Cycle Top, VDD Multiple, NRPL and long-term HODL waves.
+dashboard_market_floors|Bitcoin Market Bottom Indicators Dashboard|Indicators to spot Bitcoin market bottoms on one page: realized price, MVRV ratio, Puell Multiple, NRPL, NVT signal and HODL waves.
+dashboard_short_term_trend|Bitcoin Short-Term Trend Dashboard|Follow the short-term Bitcoin trend on one page: STH realized price, SOPR, MVRV, NUPL, funding rate and moving averages.
+dashboard_trend|Bitcoin Medium-Term Trend Dashboard|Follow the medium-term Bitcoin trend on one page: moving averages, MVRV ratio, realized price, STH realized price and SOPR.
+miner_dashboard|Bitcoin Miner Dashboard: Hash Rate & Reserves|Bitcoin mining indicators on one page: hash rate, Puell Multiple, miner reserves, miner outflow and miner sell pressure.
+ohlc_dashboard|Bitcoin Candlestick Charts: 10m, 4h, Daily, Weekly|Bitcoin candlestick (OHLC) charts in four timeframes on one page: 10 minutes, 4 hours, daily and weekly.
+dashboard_workspace|Bitcoin Workspace With 4 Charts|Compare Bitcoin metrics side by side: four charts on one page, each with the on-chain and market data you choose.
+dashboard_workspace_400|Bitcoin Workspace With 8 Charts|Compare Bitcoin metrics side by side: eight charts on one page, each with the on-chain and market data you choose.
+workspace|Bitcoin Chart Builder: Combine On-Chain Metrics|Build your own Bitcoin chart: combine on-chain metrics, moving averages and market data with the BTC price.
+workspace_stocks|Bitcoin vs Stocks: Compare BTC With Any Company|Compare the Bitcoin price with the shares of hundreds of companies, from Apple and Nvidia to Tesla, on one chart.
+workspace_crypto|Bitcoin vs Crypto: Compare BTC With Altcoins|Compare the Bitcoin price with Ethereum, Solana, BNB, Cardano, Dogecoin and other cryptocurrencies on one chart.
+bitcoin_api|Bitcoin On-Chain Data API|REST API with Bitcoin on-chain and market metrics: MVRV, SOPR, NUPL, realized price and more. Free plan and paid subscriptions.
+services|Bitcoin Data, API and Development Services|Bitcoin on-chain data services by BGeometrics: interactive charts, a data API and custom development for teams and projects.
+pages-links|Bitcoin Resources and Tools|All BGeometrics tools on one page: chart workspace, Bitcoin API, block-level API and comparison of Bitcoin with stocks.
+pages-contact|Contact|Contact BGeometrics with questions about the Bitcoin charts, the API or your subscription.
+donation|Donate|Support BGeometrics and help keep the Bitcoin on-chain charts open to everyone.

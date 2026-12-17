@@ -1,4 +1,4 @@
-# Título y descripción en español de las páginas de /es/ (los aplica tools/web-generation-titles-es.py).
+# Título y descripción en español de las páginas de /es/ (los aplica tools/web-generation-titles.py).
 # pagina|título|descripción      El título recibe " | BGeometrics" al final. Las páginas _dark usan la misma línea.
 # --- Portada y paneles ---
 index|Gráficos on-chain de Bitcoin y Ethereum|Gráficos on-chain de Bitcoin y Ethereum: precio, MVRV, SOPR, precio realizado, flujos de ETF y medias móviles, con explicaciones en español.
