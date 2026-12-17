@@ -3,8 +3,8 @@
 
 Uso: web-generation-titles.py TITULOS DIR
   web-generation-titles.py es/titles.txt /tmp/web/es   todas las páginas en español
-  web-generation-titles.py titles.txt /tmp/web         portada, paneles, etc. en inglés (los gráficos
-                                                       toman los suyos de web-generation-pages-all.txt)
+  web-generation-titles.py titles.txt /tmp/web         páginas en inglés; las que no tengan línea
+                                                       conservan lo de web-generation-pages-all.txt
 
 Formato de TITULOS: pagina|título|descripción. Se ejecuta tras generar las páginas y antes de copiar
 index_light.html y de crear las versiones _tv, que los heredan.

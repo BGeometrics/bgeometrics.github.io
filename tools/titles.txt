@@ -1,7 +1,7 @@
-# Title and description of the English pages that are NOT in web-generation-pages-all.txt
-# (home, dashboards, workspaces...). Applied by tools/web-generation-titles.py.
-# Chart pages take theirs from web-generation-pages-all.txt; do not repeat them here.
+# Title and description of the English pages (applied by tools/web-generation-titles.py).
+# They replace the ones in web-generation-pages-all.txt, which are still used for pages without a line here.
 # page|title|description      " | BGeometrics" is added to the title. _dark pages use the same line.
+# --- Home, dashboards and tools ---
 index|Bitcoin On-Chain Charts: MVRV, SOPR, Realized Price|Free Bitcoin and Ethereum on-chain charts: MVRV, SOPR, NUPL, realized price, HODL waves, ETF flows and moving averages, plus dashboards and an API.
 index_3m|Bitcoin Heatmaps: Last 3 Months|Bitcoin price, STH MVRV and SOPR over the last 3 months as heatmaps. See at a glance how the market has changed.
 index_6m|Bitcoin Heatmaps: Last 6 Months|Bitcoin price, MVRV and SOPR over the last 6 months as heatmaps. See at a glance how the market has changed.
@@ -11,7 +11,7 @@ dashboard_market_floors|Bitcoin Market Bottom Indicators Dashboard|Indicators to
 dashboard_short_term_trend|Bitcoin Short-Term Trend Dashboard|Follow the short-term Bitcoin trend on one page: STH realized price, SOPR, MVRV, NUPL, funding rate and moving averages.
 dashboard_trend|Bitcoin Medium-Term Trend Dashboard|Follow the medium-term Bitcoin trend on one page: moving averages, MVRV ratio, realized price, STH realized price and SOPR.
 miner_dashboard|Bitcoin Miner Dashboard: Hash Rate & Reserves|Bitcoin mining indicators on one page: hash rate, Puell Multiple, miner reserves, miner outflow and miner sell pressure.
-ohlc_dashboard|Bitcoin Candlestick Charts: 10m, 4h, Daily, Weekly|Bitcoin candlestick (OHLC) charts in four timeframes on one page: 10 minutes, 4 hours, daily and weekly.
+ohlc_dashboard|Bitcoin Candlestick Charts: 10-Min, Daily, Weekly|Bitcoin candlestick (OHLC) charts on one page: live 10-minute candles, daily and weekly, plus the long-term price history.
 dashboard_workspace|Bitcoin Workspace With 4 Charts|Compare Bitcoin metrics side by side: four charts on one page, each with the on-chain and market data you choose.
 dashboard_workspace_400|Bitcoin Workspace With 8 Charts|Compare Bitcoin metrics side by side: eight charts on one page, each with the on-chain and market data you choose.
 workspace|Bitcoin Chart Builder: Combine On-Chain Metrics|Build your own Bitcoin chart: combine on-chain metrics, moving averages and market data with the BTC price.
@@ -22,3 +22,185 @@ services|Bitcoin Data, API and Development Services|Bitcoin on-chain data servic
 pages-links|Bitcoin Resources and Tools|All BGeometrics tools on one page: chart workspace, Bitcoin API, block-level API and comparison of Bitcoin with stocks.
 pages-contact|Contact|Contact BGeometrics with questions about the Bitcoin charts, the API or your subscription.
 donation|Donate|Support BGeometrics and help keep the Bitcoin on-chain charts open to everyone.
+# --- Price ---
+bitcoin_price_usd_g|Bitcoin Price History Chart in USD|Bitcoin price history in US dollars on one chart. Follow how BTC has evolved over the years.
+btc_price|Bitcoin and Ethereum Price Chart|Compare the Bitcoin and Ethereum prices in US dollars on the same chart.
+ohlc|Bitcoin Daily Candlestick Chart (OHLC)|Bitcoin daily candlestick chart with open, high, low, close and volume, plus technical analysis tools.
+ohlc_7d|Bitcoin Weekly Candlestick Chart (OHLC)|Bitcoin weekly candlestick chart with open, high, low, close and volume to see the long-term trend.
+ohlc_4h|Bitcoin 4-Hour Candlestick Chart (OHLC)|Bitcoin 4-hour candlestick chart with volume and the 10 and 20-period moving averages.
+ohlc_1m|Bitcoin Live Price Chart: 10-Minute Candles|Live Bitcoin price chart with 10-minute candles of the BTCUSDT pair on Binance.
+capitalization|Bitcoin Market Cap vs Realized Cap Chart|Bitcoin market cap compared with realized cap, investor cap and thermo cap. Learn what each one measures.
+bitcoin_price_usd_day_g|Bitcoin Price on This Day in History|What Bitcoin was worth on this day in every year of its history.
+bitcoin_monthly_history|Bitcoin Monthly Returns by Year|Table of Bitcoin returns month by month and year by year. Find the best and worst months and seasonal patterns.
+bitcoin_volatility_g|Bitcoin Volatility Chart (30-Day)|Bitcoin 30-day annualized volatility compared with the BTC price on a logarithmic scale.
+bitcoin_dominance_g|Bitcoin Dominance Chart|Bitcoin dominance: BTC share of the total crypto market cap, compared with the Bitcoin price.
+montecarlo_100|Bitcoin Monte Carlo Simulation: Next 100 Days|Monte Carlo simulation of the Bitcoin price for the next 100 days. It shows possible scenarios, not a forecast.
+montecarlo_365|Bitcoin Monte Carlo Simulation: Last 365 Days|Monte Carlo simulation of the Bitcoin price applied to the last 365 days.
+dca|Bitcoin DCA Calculator|Calculate the average cost of your recurring Bitcoin purchases (dollar cost averaging) and learn how the strategy works.
+# --- Halving and cycles ---
+bitcoin_price_g_log|Bitcoin Log Chart: BTC Price on a Log Scale|Bitcoin logarithmic chart: BTC price in USD on a log scale with the halvings and the bull and bear cycles marked.
+bitcoin_halving_radar_g|Bitcoin Halving Radar Chart|Radar chart with the date of every Bitcoin halving, to see where we are now in the 4-year cycle.
+bitcoin_year_candle_g|Bitcoin Yearly Candles Chart|Bitcoin yearly candles: open, high, low and close of every year on a single chart.
+bitcoin_halving_month_g|Bitcoin Price Month by Month After Each Halving|Compare how Bitcoin behaved month by month after each of its four halvings.
+bitcoin_halving_cycle_g|Bitcoin Halving Cycles Compared|The four Bitcoin halving cycles on one chart to compare how the price evolved in each of them.
+pi_cycle|Bitcoin Pi Cycle Top Indicator Chart|Bitcoin Pi Cycle Top: the cross of the 111-day moving average and twice the 350-day one, used to identify cycle tops.
+mayer_multiple|Bitcoin Mayer Multiple Chart|Bitcoin Mayer Multiple: BTC price divided by its 200-day moving average. See whether Bitcoin is overbought or oversold.
+rsi|Bitcoin RSI Chart: 14 Days and 14 Weeks|Bitcoin RSI (relative strength index) over 14 days and 14 weeks to spot overbought and oversold levels.
+power_law|Bitcoin Power Law Chart|Bitcoin power law model with its support and resistance bands against the actual BTC price.
+choppiness|Bitcoin Choppiness Index Chart (14-Day)|Bitcoin Choppiness Index: see whether the market is trending or moving sideways.
+# --- On-chain valuation ---
+realized_price_g|Bitcoin Realized Price Chart, With Delta Price|Bitcoin realized price, delta price and True Market Mean against the market price. See the average cost basis of BTC holders.
+terminal_price|Bitcoin Terminal Price Chart|Bitcoin terminal price, calculated from coin days destroyed and used as a reference for cycle tops.
+sth_realized_price|BTC STH Realized Price: Short-Term Holder Cost|Bitcoin STH realized price: average cost basis of short-term holders, often watched as support or resistance for the BTC price.
+lth_realized_price|BTC LTH Realized Price: Long-Term Holder Cost|Bitcoin LTH realized price: average cost basis of long-term holders, a reference level at market bottoms.
+sth_mvrv|Bitcoin STH MVRV Chart: Short-Term Holders|Bitcoin STH MVRV: unrealized profit or loss of short-term holders compared with their cost basis.
+lth_mvrv|Bitcoin LTH MVRV Chart: Long-Term Holders|Bitcoin LTH MVRV: unrealized profit or loss of long-term holders compared with their cost basis.
+nupl|Bitcoin NUPL Chart: Net Unrealized Profit/Loss|Bitcoin NUPL: net unrealized profit or loss of the whole market. See which phase of the cycle Bitcoin is in.
+aviv|Bitcoin AVIV Ratio Chart|Bitcoin AVIV ratio: active cap divided by investor cap. An alternative to MVRV focused on the coins that actually move.
+nvts_bg|Bitcoin NVT Signal Chart With Dynamic Range|Bitcoin NVT Signal with dynamic range bands: market cap compared with the dollar value moved on-chain.
+distribution_realized_price|Bitcoin Realized Price Distribution (URPD)|BTC URPD chart (UTXO realized price distribution): how many bitcoin last moved at each price. Find support and resistance zones.
+distribution_realized_price_30d|Bitcoin URPD: Supply Moved in the Last 30 Days|Bitcoin realized price distribution (URPD) with the BTC moved in the last 30 days at each price level.
+distribution_realized_price_90d|Bitcoin URPD: Supply Moved in the Last 90 Days|Bitcoin realized price distribution (URPD) with the BTC moved in the last 90 days at each price level.
+distribution_realized_price_30d_holders|Bitcoin URPD by STH and LTH (1 to 30 Days)|Bitcoin URPD split by short-term and long-term holders, with the BTC moved in the last 1, 7, 14 and 30 days.
+# --- Profit, loss and holder behaviour ---
+sth_sopr|Bitcoin STH SOPR Chart: Short-Term Holders|Bitcoin STH SOPR: see whether short-term holders are selling their coins at a profit or at a loss.
+lth_sopr|Bitcoin LTH SOPR Chart: Long-Term Holders|Bitcoin LTH SOPR: see whether long-term holders are selling their coins at a profit or at a loss.
+nrpl|Bitcoin Net Realized Profit/Loss (NRPL) Chart|Bitcoin net realized profit/loss: the net gain or loss holders lock in each day, in BTC and in US dollars.
+realized_profit_loss_ratio|Bitcoin Realized Profit/Loss Ratio Chart|BTC realized profit/loss ratio: realized profits divided by realized losses. See whether selling at a gain or at a loss dominates.
+realized_profit_loss_lth_sth|Bitcoin Realized Profit and Loss by LTH and STH|Profit and loss realized each day by Bitcoin long-term holders (LTH) and short-term holders (STH).
+net_capital_flow|Bitcoin Net Capital Flow Chart|On-chain estimate of the dollars flowing into or out of Bitcoin: net realized profit plus new coin issuance.
+supply_in_profit|Bitcoin Supply in Profit and Loss Chart (%)|Percentage of the Bitcoin supply in profit and in loss, based on the price at which each coin last moved.
+supply_lth_sth|Bitcoin Supply Held by Long and Short-Term Holders|How much BTC long-term holders (LTH) and short-term holders (STH) own, and how their share of the supply changes.
+supply_retention|Bitcoin Supply Retention Rate Chart|How much of the Bitcoin supply has not moved after 1 month, 6 months, 1 year or 2 years.
+holder_conviction_index|Bitcoin Holder Conviction Index|A 0-100 index that sums up Bitcoin holder conviction: retention, spending pressure and long-term positioning.
+cdd|Bitcoin Coin Days Destroyed (CDD) Chart|Bitcoin coin days destroyed: shows when coins that had been idle for a long time move, a sign of selling by old holders.
+bitcoin_cdd_ajusted_90dma_g|Bitcoin Adjusted CDD Chart: 90-Day Average|Supply-adjusted Bitcoin coin days destroyed with a 90-day average. Spikes point to long-term holders spending.
+vdd|Bitcoin Value Days Destroyed (VDD) Multiple Chart|Bitcoin VDD Multiple: coin days destroyed multiplied by price. High values show the heavy spending typical of market tops.
+bitcoin_liveliness_g|Bitcoin Liveliness Chart|Bitcoin liveliness rises when old coins are spent and falls when holders accumulate.
+reserve_risk|Bitcoin Reserve Risk Chart|Bitcoin Reserve Risk: price compared with the confidence of long-term holders, to weigh risk against reward.
+hodl_waves|Bitcoin HODL Waves Chart|Bitcoin HODL waves: the supply split by how long each coin has gone without moving.
+hodl_waves_10|Bitcoin HODL Waves Chart With 10+ Year Coins|Bitcoin HODL waves with more age bands, including the coins that have not moved in more than 10 years.
+hodl_waves_realized_cap|Bitcoin Realized Cap HODL Waves Chart|Bitcoin HODL waves weighted by realized cap: how much of the value sits in each coin age band.
+hodl_waves_supply|Bitcoin HODL Waves in BTC: Supply by Age|Amount of BTC in each age band, from coins moved recently to those idle for more than 10 years.
+bitcoin_reacap_hodl_waves_g|Bitcoin Realized Cap HODL Waves in Percent|Percentage of the Bitcoin realized cap in each age band, from 1 day to several years.
+rhodl_1m|Bitcoin RHODL Ratio Chart (1 Month)|Bitcoin 1-month RHODL ratio: compares realized cap age bands to see where we are in the market cycle.
+# --- Own indexes ---
+regime_score|Bitcoin Regime Score: Current Market Phase|Bitcoin Regime Score: a 0-100 indicator that classifies the current market phase from six groups of metrics.
+onchain_risk_index|Bitcoin On-Chain Risk Index|Bitcoin risk index from 0 to 100 that combines macro risk, short-term holder risk and options skew.
+sth_risk_index|Bitcoin STH Risk Index: Short-Term Holders|A 0-100 index that measures risk from the behaviour of Bitcoin short-term holders.
+cycle_extreme|Bitcoin Cycle Extreme Indicator|A 0-10 indicator built from 7 signals, such as MVRV Z-Score, Puell Multiple and Reserve Risk, to spot Bitcoin cycle extremes.
+bitcoin_macro_index|Bitcoin Macro Index|A 0-4 index that combines four signals, including Hash Ribbons, to assess the state of the Bitcoin market cycle.
+bgeometrics_index|BGeometrics Index: Demand, Trend and Peaks|Three 0-100 Bitcoin indexes on one chart: demand, short-term trend and market peaks.
+# --- Addresses and distribution ---
+address_active|Bitcoin Active Addresses Chart|Number of unique Bitcoin addresses that send or receive transactions, compared with the BTC price.
+utxo_by_type|Bitcoin UTXO Set by Script Type|Bitcoin UTXOs, addresses with balance and BTC held by script type: P2PK, P2PKH, P2SH, SegWit and Taproot.
+bitcoin_distribution_coins_tables|Bitcoin Distribution: BTC Held by Address Size|Table of the BTC held by each group of addresses according to their balance, from small holders to whales.
+bitcoin_distribution_addr_tables|Bitcoin Distribution: Number of Addresses by Size|Table with the number of Bitcoin addresses in each balance range.
+bitcoin_distribution_coin_g|BTC Held by Address Group: Crab to Humpback|BTC held by each address group (crab, fish, shark, whale and humpback) over time, compared with the price.
+distribution_coin_humpback|BTC Held by Addresses With Over 10K BTC|How much BTC the addresses with more than 10,000 BTC (humpbacks) hold and how it changes.
+distribution_coin_whale|BTC Held by Whales (1K to 10K BTC)|How much BTC Bitcoin whales hold, addresses with 1,000 to 10,000 BTC, and how it changes.
+distribution_coin_shark|BTC Held by Sharks (100 to 1K BTC)|How much BTC the addresses with 100 to 1,000 BTC (sharks) hold and how it changes.
+distribution_coin_fish|BTC Held by Fish (10 to 100 BTC)|How much BTC the addresses with 10 to 100 BTC (fish) hold and how it changes.
+distribution_coin_crab|BTC Held by Crabs (1 to 10 BTC)|How much BTC the addresses with 1 to 10 BTC (crabs) hold and how it changes.
+distribution_coin_shrimp|BTC Held by Shrimps (Under 1 BTC)|How much BTC the addresses with less than 1 BTC (shrimps) hold and how it changes.
+bitcoin_distribution_addr_g_humpback|Number of Addresses With Over 10K BTC|Number of Bitcoin addresses with more than 10,000 BTC (humpbacks) over time.
+distribution_addr_whale|Number of Bitcoin Whales (1K to 10K BTC)|Number of Bitcoin whales over time: addresses holding 1,000 to 10,000 BTC.
+bitcoin_distribution_addr_g_shark|Number of Addresses With 100 to 1K BTC|Number of Bitcoin addresses with 100 to 1,000 BTC (sharks) over time.
+bitcoin_distribution_addr_g_fish|Number of Addresses With 10 to 100 BTC|Number of Bitcoin addresses with 10 to 100 BTC (fish) over time.
+bitcoin_distribution_addr_g_crab|Number of Addresses With 1 to 10 BTC|Number of Bitcoin addresses with 1 to 10 BTC (crabs) over time.
+bitcoin_distribution_addr_g_shimp|Number of Addresses With Under 1 BTC|Number of Bitcoin addresses with less than 1 BTC (shrimps) over time.
+# --- Mining ---
+puell_multiple|Bitcoin Puell Multiple Chart|Bitcoin Puell Multiple: value of the daily issuance divided by its 365-day average. Points to possible tops and bottoms.
+hashrate|Bitcoin Hash Rate Chart|Bitcoin hash rate over time: the computing power that secures the network.
+hashprice|Bitcoin Hashprice Chart|Bitcoin hashprice: daily revenue in US dollars a miner earns per TH/s of hash rate.
+hashribbons|Bitcoin Hash Ribbons Chart|Bitcoin Hash Ribbons: 30 and 60-day averages of the hash rate to detect miner capitulation.
+mining_cost|Bitcoin Production Cost: Cost to Mine 1 BTC|Electricity cost to mine 1 BTC compared with the price, and the price/cost ratio to see whether mining is profitable.
+miner_reserves|Bitcoin Miner Reserves Chart|BTC that miners keep on their addresses and have not sold yet, compared with the price.
+miner_sell_pressure|Bitcoin Miner Sell Pressure Chart|Compares what miners sold in 30 days with their reserves to see whether they are selling more than usual.
+miner_outflow|Bitcoin Miner Outflow Chart|BTC leaving miner addresses with a 30-day average. High outflows can come before selling.
+miner_balance|Bitcoin Miner Balance: 30-Day Change|Change in the Bitcoin miner balance over the last 30 days: see whether miners accumulate or sell.
+miner_netflow|Bitcoin Miner Netflow Chart|Bitcoin miner netflow: BTC received minus BTC sent by miner addresses. Updated daily.
+miner_inflow_outflow|Bitcoin Miner Inflow and Outflow Chart|BTC entering and leaving the addresses of Bitcoin miners each day.
+miner_inflow_outflow_usd|Bitcoin Miner Inflow and Outflow in USD|Value in US dollars of the BTC entering and leaving miner addresses each day.
+miner_reserve_btc|Bitcoin Miner Reserve Chart in BTC|Total BTC held on miner addresses (miner reserve) and how it evolves against the price.
+miner_reserve_usd|Bitcoin Miner Reserve Chart in USD|Value in US dollars of the BTC that miners hold on their addresses.
+miner_reserve_change|Bitcoin Miner Reserve: 30-Day Change|30-day percentage change of the BTC held by Bitcoin miners.
+# --- Derivatives and liquidity ---
+open_interest_futures|Bitcoin Futures Open Interest Chart|Bitcoin futures open interest, total and by exchange: Binance, Bybit, Bitget and others.
+funding_rate|Bitcoin Funding Rate Chart|Bitcoin perpetual futures funding rate with a 7-period average. See whether longs or shorts dominate.
+btc_liquidations|Bitcoin Liquidations Chart: Longs vs Shorts|Daily liquidations of Bitcoin perpetual futures in US dollars, split into long and short positions.
+btc_liquidations_heatmap|Bitcoin Liquidation Heatmap|Map of the actual Bitcoin futures liquidations on Binance: when they happened, at what price and how large they were.
+orderbook_depth|Bitcoin Order Book Depth and Liquidity Chart|Liquidity within ±1% of the price in the Binance Bitcoin futures order book, and the balance between bids and asks.
+orderflow|Bitcoin CVD Chart: Spot and Futures Order Flow|Bitcoin CVD (cumulative volume delta): aggressive buying minus selling, separately for spot and perpetual futures.
+taker_sell_ratio|Bitcoin Taker Sell Ratio Chart|Taker sell volume divided by taker buy volume in Bitcoin futures. Above 1, aggressive selling dominates.
+taker_buy_ratio|Bitcoin Taker Buy Ratio Chart|Taker buy volume divided by taker sell volume in Bitcoin futures. Above 1, aggressive buying dominates.
+taker_cohorts|Bitcoin CVD by Trade Size|CVD of Bitcoin futures by trade size: compare what large and small trades are doing.
+liquidity_stress_index|Bitcoin Liquidity Stress Index|A 0-100 index that measures Bitcoin market stress from price, order flow and leverage.
+options_day|Bitcoin Options: Put/Call Ratio and Volatility|Daily put/call ratio, implied volatility and call and put volume of Bitcoin options.
+options_volatility|Bitcoin Upside and Downside Volatility Chart|Bitcoin UpVol, DownVol and skew: compare the volatility of upward and downward moves.
+# --- Exchanges ---
+exchange_netflow|Bitcoin Exchange Netflow Chart|BTC entering minus BTC leaving exchanges. Net inflows often signal an intention to sell. Updated daily.
+exchange_inflow_outflow|Bitcoin Exchange Inflow and Outflow Chart|BTC entering and leaving exchanges each day.
+exchange_inflow_outflow_usd|Bitcoin Exchange Inflow and Outflow in USD|Value in US dollars of the BTC entering and leaving exchanges each day.
+exchange_reserve|Bitcoin Exchange Reserve Chart|Total BTC held on exchange addresses and how it evolves against the price. Updated daily.
+exchange_reserve_usd|Bitcoin Exchange Reserve Chart in USD|Value in US dollars of the BTC held on exchanges.
+exchange_reserve_change|Bitcoin Exchange Reserve: 30-Day Change|30-day change of the BTC held on exchanges: see whether coins are leaving or piling up.
+exchange_supply_ratio|Bitcoin Supply on Exchanges (%)|Percentage of the circulating Bitcoin supply held on exchanges.
+exchange_tx_count|Bitcoin Exchange Deposits and Withdrawals Count|Number of Bitcoin transactions into and out of exchanges each day.
+exchange_mean_size|Average Bitcoin Exchange Deposit and Withdrawal|Average BTC per transaction entering and leaving exchanges.
+exchange_to_exchange|Bitcoin Exchange-to-Exchange Flow Chart|BTC moved directly from one exchange to another each day.
+coinbase_premium|Coinbase Premium Index Chart|Bitcoin price difference between Coinbase and Binance, used as a gauge of US demand.
+# --- ETFs, sentiment and markets ---
+etf|Bitcoin ETF Flows and Total Balance Chart|Bitcoin ETF daily inflows and outflows and total balance, in BTC and in US dollars.
+etf_btc|Bitcoin ETF Holdings and % of Supply|How much BTC each ETF holds (IBIT, FBTC, GBTC and others) and the share of the Bitcoin supply they represent.
+stablecoin_supply|Stablecoin Supply Chart: USDT, USDC, DAI|Total stablecoin supply (USDT, USDC, DAI and others) compared with the Bitcoin price.
+fear_greed|Bitcoin Fear and Greed Index Chart|History of the Fear and Greed Index compared with the Bitcoin price.
+bitcoin_fear_greed_img|Bitcoin Price Colored by Fear and Greed|Bitcoin price colored by the Fear and Greed Index, to see market sentiment at each moment.
+google_trends|Bitcoin Google Trends Chart|Google search interest in Bitcoin over time, compared with the price.
+wikipedia_pageviews|Bitcoin Wikipedia Pageviews Chart|Daily visits to the Bitcoin page on the English Wikipedia, a gauge of public interest.
+sp500_gold|Bitcoin vs S&P 500, Gold, Tesla, MicroStrategy|Compare the performance of Bitcoin with the S&P 500, gold, Tesla and MicroStrategy since 2015.
+btc_vs_markets|Bitcoin vs S&P 500, Nasdaq, MSCI World and Gold|Percentage change of Bitcoin compared with the S&P 500, Nasdaq 100, MSCI World and gold from any date you choose.
+crypto_vs_btc|Bitcoin vs Ethereum, HYPE, Monero and Uniswap|Percentage change of Bitcoin compared with Ethereum, Hyperliquid, Monero and Uniswap from any date you choose.
+# --- Macro ---
+m2_btc|Bitcoin vs M2 Money Supply by Central Bank|M2 money supply of each central bank compared with the Bitcoin price.
+m2|Bitcoin vs US M2 Money Supply Chart|US M2 money supply, from Federal Reserve data (FRED), compared with the Bitcoin price.
+fedfunds|Bitcoin vs Fed Funds Rate Chart|US federal funds rate compared with the Bitcoin price.
+btc_price_decomposition|What Drives the Bitcoin Price: Four Factors|Bitcoin returns split into monetary policy, conventional risk premium, crypto risk premium and crypto adoption.
+# --- Ethereum ---
+eth_ohlc|Ethereum Daily Candlestick Chart (OHLC)|Ethereum daily candlestick chart with open, high, low and close.
+eth_sopr|Ethereum SOPR Chart|Ethereum SOPR: see whether the ETH being moved is sold at a profit or at a loss.
+eth_mvrv|Ethereum MVRV Ratio Chart|Ethereum MVRV ratio: market cap divided by realized cap, to judge whether ETH is expensive or cheap.
+eth_mvrv_zscore|Ethereum MVRV Z-Score Chart|Ethereum MVRV Z-Score: distance between market cap and realized cap in standard deviations.
+eth_nupl|Ethereum NUPL Chart: Net Unrealized Profit/Loss|Ethereum NUPL: net unrealized profit or loss of ETH holders.
+eth_realized_price|Ethereum Realized Price Chart|Ethereum realized price: average acquisition cost of the ETH in circulation against the market price.
+eth_realized_cap|Ethereum Realized Cap Chart|Ethereum realized cap: every ETH valued at the price of its last move.
+eth_net_realized_pl|Ethereum Net Realized Profit/Loss Chart|Net profit or loss that Ethereum holders realize each day.
+eth_supply|Ethereum Circulating Supply Chart|ETH in circulation over time compared with the price.
+eth_market_cap|Ethereum Market Cap Chart|Ethereum market capitalization in US dollars over time.
+eth_staked|Total ETH Staked Chart|Total staked ETH: balance of the deposit contract net of withdrawals.
+eth_staking_deposits|Ethereum Staking Deposits Chart|ETH deposited into Ethereum staking each day.
+eth_staking_realized_price|Staked ETH Realized Price Chart|Average acquisition cost of staked ETH compared with the market price.
+eth_staking_mvrv|Staked ETH MVRV Chart|Market value of staked ETH divided by its cost: see whether it is in profit or at a loss.
+eth_active_addresses|Ethereum Active Addresses Chart|Number of Ethereum addresses active each day, compared with the ETH price.
+eth_new_addresses|Ethereum New Addresses Chart|Number of new addresses appearing on the Ethereum network each day.
+eth_addresses|Ethereum Total Addresses Chart|Total number of Ethereum addresses over time.
+eth_txs|Ethereum Daily Transactions Chart|Number of daily transactions on the Ethereum network.
+eth_total_volume|Ethereum On-Chain Volume Chart|ETH transferred on-chain each day, compared with the price.
+eth_active_1y|Ethereum Supply Not Moved in Over 1 Year|Share of the ETH supply that has not moved in at least a year, a measure of long-term holding.
+eth_total_tx_fees|Ethereum Total Fees Chart in ETH|Fees paid each day by users of the Ethereum network, in ETH.
+eth_total_tx_fees_usd|Ethereum Total Fees Chart in USD|Fees paid each day by users of the Ethereum network, in US dollars.
+eth_total_gas_used|Ethereum Total Gas Used Chart|Gas consumed each day by the Ethereum network, a gauge of its activity.
+eth_mean_tx_gas_price|Ethereum Average Gas Price Chart|Average gas price of Ethereum transactions over time.
+eth_etf_flows_usd|Ethereum ETF Flows Chart in USD|Daily net flows of the US spot Ethereum ETFs, in US dollars.
+# --- Hyperliquid ---
+hype_market_cap|Hyperliquid (HYPE) Market Cap Chart|Hyperliquid (HYPE) market capitalization over time.
+hype_mcap_fdv_ratio|Hyperliquid (HYPE) Market Cap / FDV Chart|HYPE market cap divided by its fully diluted value: how much of the supply is already circulating.
+hype_funding_rate|Hyperliquid (HYPE) Funding Rate Chart|Annualized funding rate of HYPE perpetual futures on Hyperliquid.
+hype_cex_futures_volume_usd|HYPE Futures Volume on Exchanges|Volume of Hyperliquid (HYPE) futures on centralized exchanges, in US dollars.
+hype_cex_funding_rate|HYPE Funding Rate on Centralized Exchanges|Annualized funding rate of HYPE futures on centralized exchanges.
+hype_cex_open_interest_usd|HYPE Futures Open Interest on Exchanges|Open interest of Hyperliquid (HYPE) futures on centralized exchanges, in US dollars.
+hype_cex_avg_order_size_usd|HYPE Futures Average Order Size|Average order size of HYPE futures on centralized exchanges, in US dollars.
+hype_cex_taker_cvd_90d_usd|HYPE Taker CVD Chart (90-Day)|Aggressive buying minus selling of HYPE futures accumulated over 90 days on centralized exchanges.
+hype_futures_retail_activity|HYPE Futures Retail Activity Chart|Retail activity in HYPE perpetual futures compared with its 365-day average.
+hype_spot_avg_order_size_usd|HYPE Spot Average Order Size|Average order size of HYPE on the spot market, in US dollars.
+hype_spot_retail_activity|HYPE Spot Retail Activity Chart|Retail activity in the HYPE spot market compared with its 365-day average.
