@@ -1,0 +1,205 @@
+# Título y descripción en español de las páginas de /es/ (los aplica tools/web-generation-titles-es.py).
+# pagina|título|descripción      El título recibe " | BGeometrics" al final. Las páginas _dark usan la misma línea.
+# --- Portada y paneles ---
+index|Gráficos on-chain de Bitcoin y Ethereum|Gráficos on-chain de Bitcoin y Ethereum: precio, MVRV, SOPR, precio realizado, flujos de ETF y medias móviles, con explicaciones en español.
+index_3m|Mapas de calor de Bitcoin: últimos 3 meses|Precio, STH MVRV y SOPR de Bitcoin de los últimos 3 meses en mapas de calor, para ver de un vistazo cómo ha cambiado el mercado.
+index_6m|Mapas de calor de Bitcoin: últimos 6 meses|Precio, MVRV y SOPR de Bitcoin de los últimos 6 meses en mapas de calor, para ver de un vistazo cómo ha cambiado el mercado.
+dashboard_demand|Panel de demanda de Bitcoin|Panel con los indicadores de demanda de Bitcoin: ETF, señal NVT, direcciones activas, interés abierto, miedo y codicia y Google Trends.
+dashboard_market_peaks|Panel de techos de mercado de Bitcoin|Indicadores para detectar techos de Bitcoin en un solo panel: MVRV, NUPL, NRPL, VDD, Pi Cycle y ondas HODL.
+dashboard_short_term_trend|Panel de tendencia a corto plazo de Bitcoin|Tendencia de Bitcoin a corto plazo en un panel: precio realizado STH, SOPR, NUPL, MVRV, múltiplo de Puell, funding rate y medias móviles.
+dashboard_trend|Panel de tendencia a medio plazo de Bitcoin|Tendencia de Bitcoin a medio plazo en un panel: medias móviles, ratio MVRV, precio realizado, precio realizado STH y SOPR.
+miner_dashboard|Panel de minería de Bitcoin|Los indicadores de los mineros de Bitcoin en un panel: múltiplo de Puell, presión de venta, reservas, salidas y tasa de hash.
+ohlc_dashboard|Panel de velas de Bitcoin (OHLC)|Velas de Bitcoin en varios marcos temporales en la misma página: 10 minutos, 4 horas, diario y semanal.
+workspace|Espacio de trabajo: compara métricas de Bitcoin|Combina varias métricas de Bitcoin en un mismo gráfico y compáralas con el precio en el espacio de trabajo de BGeometrics.
+bitcoin_api|API de datos on-chain de Bitcoin|API REST con métricas on-chain y de mercado de Bitcoin: MVRV, SOPR, NUPL, precio realizado y más. Consulta los datos disponibles.
+services|Servicios de datos y análisis de Bitcoin|Servicios de BGeometrics: datos on-chain de Bitcoin, API, gráficos y análisis para inversores, analistas y desarrolladores.
+pages-contact|Contacto|Contacta con BGeometrics para resolver dudas sobre los gráficos, la API o las suscripciones.
+donation|Donaciones|Apoya el proyecto BGeometrics y ayuda a mantener los gráficos on-chain de Bitcoin en abierto.
+# --- Precio ---
+bitcoin_price_usd_g|Histórico del precio de Bitcoin en dólares|Gráfico histórico del precio de Bitcoin en dólares para seguir su evolución a lo largo de los años.
+btc_price|Precio de Bitcoin y Ethereum en dólares|Compara en un mismo gráfico el precio de Bitcoin y el de Ethereum en dólares.
+ohlc|Velas diarias de Bitcoin (OHLC)|Gráfico de velas diarias de Bitcoin con apertura, máximo, mínimo, cierre y volumen, y herramientas de análisis técnico.
+ohlc_7d|Velas semanales de Bitcoin (OHLC)|Gráfico de velas semanales de Bitcoin con apertura, máximo, mínimo, cierre y volumen para ver la tendencia de fondo.
+ohlc_4h|Velas de 4 horas de Bitcoin (OHLC)|Gráfico de velas de 4 horas de Bitcoin con volumen y medias móviles de 10 y 20 periodos.
+ohlc_1m|Precio de Bitcoin en vivo: velas de 10 minutos|Precio de Bitcoin en vivo con velas de 10 minutos del par BTCUSDT de Binance.
+moving_average|Medias móviles de Bitcoin: 50 semanas y 200 días|Medias móviles de Bitcoin en un gráfico: 50 semanas, 200 días, 200 semanas y las líneas del Pi Cycle. Compáralas con el precio.
+capitalization|Capitalización de Bitcoin: de mercado y realizada|Capitalización de mercado de Bitcoin junto a la realizada, la de inversores y la térmica. Entiende qué mide cada una.
+bitcoin_price_usd_day_g|Precio de Bitcoin un día como hoy|Cuánto valía Bitcoin un día como hoy en cada año de su historia.
+bitcoin_monthly_history|Rentabilidad mensual de Bitcoin por año|Tabla con la rentabilidad de Bitcoin mes a mes y año a año, para detectar patrones estacionales.
+bitcoin_volatility_g|Volatilidad de Bitcoin a 30 días|Volatilidad anualizada de Bitcoin a 30 días comparada con el precio en escala logarítmica.
+bitcoin_dominance_g|Dominancia de Bitcoin|Dominancia de Bitcoin: su peso en la capitalización total de las criptomonedas, comparado con el precio de BTC.
+montecarlo_100|Simulación Montecarlo de Bitcoin: próximos 100 días|Simulación Montecarlo del precio de Bitcoin para los próximos 100 días. Muestra escenarios posibles, no una predicción.
+montecarlo_365|Simulación Montecarlo de Bitcoin: últimos 365 días|Simulación Montecarlo del precio de Bitcoin aplicada a los últimos 365 días.
+dca|Calculadora DCA de Bitcoin|Calcula el coste medio de tus compras periódicas de Bitcoin (DCA) y entiende cómo funciona esta estrategia.
+# --- Halving y ciclos ---
+bitcoin_price_g_log|Precio de Bitcoin y halving en escala logarítmica|Precio de Bitcoin en escala logarítmica con los halvings y los periodos alcistas y bajistas marcados.
+bitcoin_halving_radar_g|Radar del halving de Bitcoin|Gráfico de radar con las fechas de cada halving de Bitcoin, para situar el momento actual dentro del ciclo de 4 años.
+bitcoin_year_candle_g|Velas anuales de Bitcoin|Velas anuales de Bitcoin: apertura, máximo, mínimo y cierre de cada año en un solo gráfico.
+bitcoin_halving_month_g|Bitcoin mes a mes después de cada halving|Compara el comportamiento de Bitcoin mes a mes después de cada uno de sus cuatro halvings.
+bitcoin_halving_cycle_g|Ciclos de halving de Bitcoin comparados|Los cuatro ciclos de halving de Bitcoin superpuestos para comparar la evolución del precio en cada uno.
+pi_cycle|Indicador Pi Cycle Top de Bitcoin|Pi Cycle Top de Bitcoin: el cruce entre la media de 111 días y el doble de la de 350 días, usado para identificar techos de ciclo.
+mayer_multiple|Múltiplo de Mayer de Bitcoin|Múltiplo de Mayer: precio de Bitcoin dividido entre su media móvil de 200 días. Ayuda a ver si está caro o barato.
+rsi|RSI de Bitcoin: 14 días y 14 semanas|RSI (índice de fuerza relativa) de Bitcoin a 14 días y 14 semanas para detectar zonas de sobrecompra y sobreventa.
+power_law|Ley de potencia de Bitcoin|Modelo de ley de potencia de Bitcoin con sus bandas de suelo y techo frente al precio real.
+choppiness|Choppiness Index de Bitcoin (14 días)|Choppiness Index de Bitcoin: indica si el mercado sigue una tendencia o se mueve en lateral.
+# --- Valoración on-chain ---
+realized_price_g|Precio realizado de Bitcoin y precio delta|Precio realizado de Bitcoin, precio delta y True Market Mean frente al precio de mercado. Conoce el coste medio de los inversores.
+terminal_price|Precio terminal de Bitcoin|Precio terminal de Bitcoin, calculado a partir de los días de moneda destruidos. Se usa como referencia de techos de ciclo.
+sth_realized_price|Precio realizado STH de Bitcoin|Precio realizado STH: coste medio de los inversores de Bitcoin a corto plazo, usado como soporte o resistencia del precio.
+lth_realized_price|Precio realizado LTH de Bitcoin|Precio realizado LTH: coste medio de los inversores de Bitcoin a largo plazo, una referencia en los suelos de mercado.
+mvrv|MVRV Z-Score de Bitcoin|MVRV Z-Score de Bitcoin: distancia entre el valor de mercado y el realizado, con las versiones STH y LTH. Detecta techos y suelos.
+mvrv_ratio|Ratio MVRV de Bitcoin|Ratio MVRV de Bitcoin con su media de 365 días: capitalización de mercado entre la realizada. Mide si los inversores ganan o pierden.
+sth_mvrv|STH MVRV de Bitcoin: inversores a corto plazo|STH MVRV de Bitcoin: beneficio o pérdida latente de los inversores a corto plazo respecto a su precio de compra.
+lth_mvrv|LTH MVRV de Bitcoin: inversores a largo plazo|LTH MVRV de Bitcoin: beneficio o pérdida latente de los inversores a largo plazo respecto a su precio de compra.
+nupl|NUPL de Bitcoin: beneficio y pérdida no realizados|NUPL de Bitcoin: beneficio o pérdida neta no realizada del mercado. Muestra en qué fase emocional está el ciclo.
+aviv|Ratio AVIV de Bitcoin|Ratio AVIV de Bitcoin: capitalización activa entre la de inversores. Una alternativa al MVRV centrada en las monedas en movimiento.
+nvts_bg|Señal NVT de Bitcoin con rango dinámico|Señal NVT de Bitcoin con bandas dinámicas: compara la capitalización con el valor transferido en la cadena.
+distribution_realized_price|URPD de Bitcoin: distribución del precio realizado|URPD de Bitcoin: cuántos BTC se movieron por última vez en cada nivel de precio. Localiza zonas de soporte y resistencia.
+distribution_realized_price_30d|URPD de Bitcoin: BTC movidos en 30 días|Distribución del precio realizado de Bitcoin (URPD) con los BTC movidos en los últimos 30 días.
+distribution_realized_price_90d|URPD de Bitcoin: BTC movidos en 90 días|Distribución del precio realizado de Bitcoin (URPD) con los BTC movidos en los últimos 90 días.
+distribution_realized_price_30d_holders|URPD de Bitcoin por STH y LTH (1 a 30 días)|URPD de Bitcoin separada por inversores a corto y largo plazo, con los BTC movidos en los últimos 1, 7, 14 y 30 días.
+# --- Beneficio, pérdida y comportamiento ---
+sopr|SOPR de Bitcoin, con STH y LTH|SOPR de Bitcoin con STH-SOPR y LTH-SOPR. Comprueba si las monedas se venden con beneficio o con pérdida y cómo leer el nivel 1.
+sth_sopr|STH SOPR de Bitcoin: ventas a corto plazo|STH SOPR de Bitcoin: indica si los inversores a corto plazo están vendiendo con beneficio o con pérdida.
+lth_sopr|LTH SOPR de Bitcoin: ventas a largo plazo|LTH SOPR de Bitcoin: indica si los inversores a largo plazo están vendiendo con beneficio o con pérdida.
+nrpl|NRPL de Bitcoin: beneficio neto realizado|NRPL de Bitcoin: ganancia o pérdida neta realizada por los inversores cada día, en BTC y en dólares.
+realized_profit_loss_ratio|Ratio de beneficio y pérdida realizados de Bitcoin|Beneficios realizados entre pérdidas realizadas en Bitcoin. Muestra si domina la venta con ganancia o con pérdida.
+realized_profit_loss_lth_sth|Beneficio y pérdida realizados de LTH y STH|Beneficio y pérdida que realizan cada día los inversores de Bitcoin a largo plazo (LTH) y a corto plazo (STH).
+net_capital_flow|Flujo neto de capital en Bitcoin|Estimación on-chain de los dólares que entran o salen de Bitcoin: beneficio neto realizado más emisión de nuevas monedas.
+supply_in_profit|Oferta de Bitcoin en beneficio y en pérdida|Porcentaje de la oferta de Bitcoin en beneficio o en pérdida según el precio al que se movió cada moneda por última vez.
+supply_lth_sth|Oferta de Bitcoin en manos de LTH y STH|Cuántos BTC tienen los inversores a largo plazo (LTH) y a corto plazo (STH), y cómo cambia su peso en la oferta.
+supply_retention|Tasa de retención de la oferta de Bitcoin|Qué parte de la oferta de Bitcoin sigue sin moverse después de 1 mes, 6 meses, 1 año o 2 años.
+holder_conviction_index|Índice de convicción de los holders de Bitcoin|Índice de 0 a 100 que resume la convicción de los holders de Bitcoin: retención, presión de gasto y posición a largo plazo.
+cdd|Días de moneda destruidos de Bitcoin (CDD)|CDD de Bitcoin: mide cuándo se mueven monedas que llevaban mucho tiempo quietas, una señal de venta de inversores veteranos.
+bitcoin_cdd_ajusted_90dma_g|CDD ajustado de Bitcoin: media de 90 días|Días de moneda destruidos de Bitcoin, ajustados y con media de 90 días. Los picos indican ventas a largo plazo.
+vdd|Múltiplo VDD de Bitcoin|Múltiplo VDD de Bitcoin: días de moneda destruidos multiplicados por el precio. Señala fases de gasto elevado propias de los techos.
+bitcoin_liveliness_g|Liveliness de Bitcoin|Liveliness de Bitcoin: sube cuando se gastan monedas antiguas y baja cuando los inversores acumulan.
+reserve_risk|Reserve Risk de Bitcoin|Reserve Risk de Bitcoin: compara el precio con la confianza de los inversores a largo plazo para valorar riesgo y recompensa.
+hodl_waves|Ondas HODL de Bitcoin|Ondas HODL de Bitcoin: reparto de la oferta según el tiempo que lleva sin moverse cada moneda.
+hodl_waves_10|Ondas HODL de Bitcoin con tramo de más de 10 años|Ondas HODL de Bitcoin con más detalle por antigüedad, incluidas las monedas que llevan más de 10 años sin moverse.
+hodl_waves_realized_cap|Ondas HODL por capitalización realizada|Ondas HODL de Bitcoin ponderadas por capitalización realizada: qué parte del valor tiene cada tramo de antigüedad.
+hodl_waves_supply|Ondas HODL de Bitcoin en BTC|Cantidad de BTC en cada tramo de antigüedad, desde los que se han movido hace poco hasta los de más de 10 años.
+bitcoin_reacap_hodl_waves_g|Ondas HODL realizadas de Bitcoin en porcentaje|Porcentaje de la capitalización realizada de Bitcoin en cada tramo de antigüedad, desde 1 día hasta varios años.
+rhodl_1m|Ratio RHODL de Bitcoin a 1 mes|Ratio RHODL de Bitcoin a 1 mes: compara bandas de capitalización realizada por antigüedad para situar el ciclo.
+# --- Índices propios ---
+regime_score|Regime Score: fase del mercado de Bitcoin|Regime Score de Bitcoin: indicador de 0 a 100 que clasifica la fase actual del mercado a partir de varias métricas.
+onchain_risk_index|Índice de riesgo on-chain de Bitcoin|Índice de riesgo de Bitcoin de 0 a 100 que combina riesgo macro, riesgo de los inversores a corto plazo y otras señales on-chain.
+sth_risk_index|Índice de riesgo STH de Bitcoin|Índice de 0 a 100 que mide el riesgo a partir del comportamiento de los inversores de Bitcoin a corto plazo.
+cycle_extreme|Cycle Extreme: extremos del ciclo de Bitcoin|Indicador de 0 a 10 que reúne 7 señales, como MVRV Z-Score, múltiplo de Puell y Reserve Risk, para detectar extremos del ciclo.
+bitcoin_macro_index|Índice macro de Bitcoin|Índice de 0 a 4 que combina cuatro señales, entre ellas Hash Ribbons, para valorar el estado del ciclo de Bitcoin.
+bgeometrics_index|Índice BGeometrics de Bitcoin|Tres índices de 0 a 100 en un gráfico: demanda de Bitcoin, tendencia a corto plazo y techos de mercado.
+# --- Direcciones y distribución ---
+address_active|Direcciones activas de Bitcoin|Número de direcciones únicas de Bitcoin que envían o reciben transacciones, comparado con el precio.
+utxo_by_type|UTXO de Bitcoin por tipo de dirección|UTXO, direcciones con saldo y BTC guardados por tipo de dirección: P2PKH, P2SH, SegWit, Taproot y otros.
+bitcoin_distribution_coins_tables|Distribución de los BTC por tamaño de saldo|Tabla con los BTC que acumula cada grupo de direcciones según su saldo, de los pequeños ahorradores a las ballenas.
+bitcoin_distribution_addr_tables|Distribución de direcciones de Bitcoin por saldo|Tabla con el número de direcciones de Bitcoin en cada tramo de saldo.
+bitcoin_distribution_coin_g|BTC por grupo de direcciones según su saldo|Evolución de los BTC en manos de cada grupo de direcciones (crab, fish, shark, whale y humpback), comparada con el precio.
+distribution_coin_humpback|BTC en direcciones con más de 10.000 BTC|Cuántos BTC guardan las direcciones con más de 10.000 BTC (humpback) y cómo varía su saldo.
+distribution_coin_whale|BTC en manos de ballenas (1.000 a 10.000 BTC)|Cuántos BTC guardan las ballenas, direcciones con entre 1.000 y 10.000 BTC, y cómo varía su saldo.
+distribution_coin_shark|BTC en direcciones de 100 a 1.000 BTC|Cuántos BTC guardan las direcciones con entre 100 y 1.000 BTC (shark) y cómo varía su saldo.
+distribution_coin_fish|BTC en direcciones de 10 a 100 BTC|Cuántos BTC guardan las direcciones con entre 10 y 100 BTC (fish) y cómo varía su saldo.
+distribution_coin_crab|BTC en direcciones de 1 a 10 BTC|Cuántos BTC guardan las direcciones con entre 1 y 10 BTC (crab) y cómo varía su saldo.
+distribution_coin_shrimp|BTC en direcciones con menos de 1 BTC|Cuántos BTC guardan las direcciones con menos de 1 BTC (shrimp) y cómo varía su saldo.
+bitcoin_distribution_addr_g_humpback|Número de direcciones con más de 10.000 BTC|Evolución del número de direcciones de Bitcoin con más de 10.000 BTC (humpback).
+distribution_addr_whale|Número de ballenas de Bitcoin (1.000 a 10.000 BTC)|Evolución del número de ballenas de Bitcoin, direcciones con entre 1.000 y 10.000 BTC.
+bitcoin_distribution_addr_g_shark|Número de direcciones de 100 a 1.000 BTC|Evolución del número de direcciones de Bitcoin con entre 100 y 1.000 BTC (shark).
+bitcoin_distribution_addr_g_fish|Número de direcciones de 10 a 100 BTC|Evolución del número de direcciones de Bitcoin con entre 10 y 100 BTC (fish).
+bitcoin_distribution_addr_g_crab|Número de direcciones de 1 a 10 BTC|Evolución del número de direcciones de Bitcoin con entre 1 y 10 BTC (crab).
+bitcoin_distribution_addr_g_shimp|Número de direcciones con menos de 1 BTC|Evolución del número de direcciones de Bitcoin con menos de 1 BTC (shrimp).
+# --- Minería ---
+puell_multiple|Múltiplo de Puell de Bitcoin|Múltiplo de Puell: valor de la emisión diaria de Bitcoin entre su media de 365 días. Señala posibles techos y suelos.
+hashrate|Tasa de hash de Bitcoin|Evolución de la tasa de hash (hash rate) de Bitcoin, la potencia de cálculo que protege la red.
+hashprice|Precio del hash de Bitcoin (hashprice)|Hashprice de Bitcoin: ingresos diarios en dólares que obtiene un minero por cada TH/s de potencia.
+hashribbons|Hash Ribbons de Bitcoin|Hash Ribbons de Bitcoin: medias de 30 y 60 días de la tasa de hash para detectar la capitulación de los mineros.
+mining_cost|Coste de producción de Bitcoin|Coste eléctrico de minar 1 BTC comparado con el precio, y ratio entre precio y coste para ver si minar es rentable.
+miner_reserves|Reservas de los mineros de Bitcoin|BTC que los mineros guardan en sus direcciones y todavía no han vendido, comparados con el precio.
+miner_sell_pressure|Presión de venta de los mineros de Bitcoin|Compara lo que los mineros han vendido en 30 días con sus reservas para saber si venden más de lo habitual.
+miner_outflow|Salidas de BTC de los mineros|BTC que salen de las direcciones de los mineros, con media de 30 días. Las salidas altas pueden anticipar ventas.
+miner_balance|Balance de los mineros de Bitcoin a 30 días|Variación del saldo de los mineros de Bitcoin en los últimos 30 días: acumulan o venden.
+miner_netflow|Flujo neto de los mineros de Bitcoin|Flujo neto de los mineros: BTC recibidos menos BTC enviados por sus direcciones.
+miner_inflow_outflow|Entradas y salidas de los mineros en BTC|Entradas y salidas de las direcciones de los mineros de Bitcoin, medidas en BTC.
+miner_inflow_outflow_usd|Entradas y salidas de los mineros en dólares|Entradas y salidas de las direcciones de los mineros de Bitcoin, medidas en dólares.
+miner_reserve_btc|Reserva de los mineros en BTC|Total de BTC en las direcciones de los mineros (miner reserve) y su evolución frente al precio.
+miner_reserve_usd|Reserva de los mineros en dólares|Valor en dólares de los BTC que guardan los mineros en sus direcciones.
+miner_reserve_change|Variación a 30 días de la reserva de los mineros|Cambio porcentual a 30 días de los BTC que guardan los mineros de Bitcoin.
+# --- Derivados y liquidez ---
+open_interest_futures|Interés abierto de futuros de Bitcoin|Interés abierto de los futuros de Bitcoin, total y por exchange: Binance, Bybit, Bitget y otros.
+funding_rate|Funding rate de Bitcoin|Funding rate de los futuros perpetuos de Bitcoin con media de 7 periodos. Indica si dominan los largos o los cortos.
+btc_liquidations|Liquidaciones de Bitcoin: largos y cortos|Liquidaciones diarias de futuros perpetuos de Bitcoin en dólares, separadas en posiciones largas y cortas.
+btc_liquidations_heatmap|Mapa de calor de liquidaciones de Bitcoin|Mapa de las liquidaciones reales de futuros de Bitcoin en Binance: cuándo, a qué precio y por qué importe.
+orderbook_depth|Liquidez del libro de órdenes de Bitcoin|Liquidez a ±1 % del precio en el libro de órdenes de futuros de Bitcoin en Binance, y equilibrio entre compras y ventas.
+orderflow|CVD de Bitcoin: flujo de órdenes spot y futuros|CVD de Bitcoin: compras menos ventas agresivas acumuladas, por separado en el mercado spot y en los futuros perpetuos.
+taker_sell_ratio|Ratio de venta taker de Bitcoin|Volumen de venta taker entre el de compra en futuros de Bitcoin. Por encima de 1 domina la venta agresiva.
+taker_buy_ratio|Ratio de compra taker de Bitcoin|Volumen de compra taker entre el de venta en futuros de Bitcoin. Por encima de 1 domina la compra agresiva.
+taker_cohorts|CVD de Bitcoin por tamaño de operación|CVD de los futuros de Bitcoin por tamaño de operación: compara las operaciones grandes con las pequeñas.
+liquidity_stress_index|Índice de estrés de liquidez de Bitcoin|Índice de 0 a 100 que mide el estrés del mercado de Bitcoin a partir de precio, flujo de órdenes y apalancamiento.
+options_day|Opciones de Bitcoin: ratio put/call y volatilidad|Ratio put/call, volatilidad implícita y volumen de calls y puts de las opciones de Bitcoin, día a día.
+options_volatility|Volatilidad alcista y bajista de Bitcoin|UpVol, DownVol y skew de Bitcoin: compara la volatilidad de los movimientos al alza y a la baja.
+# --- Exchanges ---
+exchange_netflow|Flujo neto de Bitcoin en exchanges|BTC que entran menos BTC que salen de los exchanges. Las entradas netas suelen indicar intención de vender.
+exchange_inflow_outflow|Entradas y salidas de BTC en exchanges|Entradas y salidas de Bitcoin en los exchanges, medidas en BTC.
+exchange_inflow_outflow_usd|Entradas y salidas de exchanges en dólares|Entradas y salidas de Bitcoin en los exchanges, medidas en dólares.
+exchange_reserve|Reservas de Bitcoin en exchanges|Total de BTC guardados en direcciones de exchanges y su evolución frente al precio.
+exchange_reserve_usd|Reservas de Bitcoin en exchanges en dólares|Valor en dólares de los BTC guardados en los exchanges.
+exchange_reserve_change|Variación a 30 días de las reservas en exchanges|Cambio a 30 días de los BTC guardados en los exchanges: muestra si están saliendo o acumulándose.
+exchange_supply_ratio|Porcentaje de la oferta de Bitcoin en exchanges|Qué porcentaje de la oferta circulante de Bitcoin está guardado en los exchanges.
+exchange_tx_count|Transacciones de Bitcoin hacia y desde exchanges|Número de transacciones de Bitcoin que entran y salen de los exchanges.
+exchange_mean_size|Tamaño medio de las transacciones en exchanges|BTC medios por transacción de entrada y de salida en los exchanges.
+exchange_to_exchange|Transferencias de Bitcoin entre exchanges|BTC que se mueven directamente de un exchange a otro.
+coinbase_premium|Coinbase Premium Index de Bitcoin|Diferencia de precio de Bitcoin entre Coinbase y Binance, usada como termómetro de la demanda en Estados Unidos.
+# --- ETF, sentimiento y mercados ---
+etf|ETF de Bitcoin: saldo total y flujos diarios|Saldo total de los ETF de Bitcoin y flujos diarios de entrada y salida, en BTC y en dólares.
+etf_btc|BTC en manos de los ETF y porcentaje de la oferta|Cuántos BTC tiene cada ETF (IBIT, FBTC, GBTC y otros) y qué porcentaje de la oferta representan.
+stablecoin_supply|Oferta de stablecoins: USDT, USDC y DAI|Oferta total de stablecoins (USDT, USDC, DAI y otras) comparada con el precio de Bitcoin.
+fear_greed|Índice de miedo y codicia de Bitcoin|Histórico del índice de miedo y codicia (Fear and Greed) comparado con el precio de Bitcoin.
+bitcoin_fear_greed_img|Precio de Bitcoin coloreado por miedo y codicia|Precio de Bitcoin con los colores del índice de miedo y codicia, para ver el sentimiento en cada momento.
+google_trends|Bitcoin en Google Trends|Interés de búsqueda de Bitcoin en Google a lo largo del tiempo, comparado con el precio.
+wikipedia_pageviews|Visitas a la página de Bitcoin en Wikipedia|Visitas diarias a la página de Bitcoin en la Wikipedia en inglés como indicador del interés del público.
+sp500_gold|Bitcoin frente a S&P 500, oro, Tesla y MicroStrategy|Compara la evolución de Bitcoin con el S&P 500, el oro, Tesla y MicroStrategy.
+btc_vs_markets|Bitcoin frente a S&P 500, Nasdaq, MSCI World y oro|Variación porcentual de Bitcoin comparada con el S&P 500, el Nasdaq 100, el MSCI World y el oro desde la fecha que elijas.
+crypto_vs_btc|Bitcoin frente a ETH, HYPE, XMR y UNI|Variación porcentual de Bitcoin comparada con Ethereum, Hyperliquid, Monero y Uniswap desde la fecha que elijas.
+# --- Macro ---
+m2_global|M2 global y Bitcoin: masa monetaria mundial|M2 global frente a Bitcoin: masa monetaria de 21 economías en dólares y su variación interanual. Datos semanales.
+m2_global_10w|Liquidez global y Bitcoin: M2 con 10 semanas|Liquidez global frente a Bitcoin: la M2 mundial desplazada 10 semanas hacia delante y comparada con el precio.
+m2_btc|Bitcoin y la masa monetaria M2 por banco central|Masa monetaria M2 de cada banco central comparada con el precio de Bitcoin.
+m2|Bitcoin y la masa monetaria M2 de Estados Unidos|Masa monetaria M2 de Estados Unidos, según la Reserva Federal (FRED), comparada con el precio de Bitcoin.
+fedfunds|Bitcoin y los tipos de interés de la Fed|Tipo de los fondos federales de Estados Unidos comparado con el precio de Bitcoin.
+btc_price_decomposition|Qué mueve el precio de Bitcoin: cuatro factores|Rentabilidad de Bitcoin separada en política monetaria, prima de riesgo convencional, prima de riesgo cripto y adopción.
+# --- Ethereum ---
+eth_ohlc|Velas diarias de Ethereum (OHLC)|Gráfico de velas diarias de Ethereum con apertura, máximo, mínimo y cierre.
+eth_sopr|SOPR de Ethereum|SOPR de Ethereum: indica si el ETH que se mueve se vende con beneficio o con pérdida.
+eth_mvrv|Ratio MVRV de Ethereum|Ratio MVRV de Ethereum: capitalización de mercado entre la realizada, para valorar si ETH está caro o barato.
+eth_mvrv_zscore|MVRV Z-Score de Ethereum|MVRV Z-Score de Ethereum: distancia entre capitalización de mercado y realizada en desviaciones típicas.
+eth_nupl|NUPL de Ethereum|NUPL de Ethereum: beneficio o pérdida neta no realizada de los inversores en ETH.
+eth_realized_price|Precio realizado de Ethereum|Precio realizado de Ethereum: coste medio de adquisición del ETH en circulación frente al precio de mercado.
+eth_realized_cap|Capitalización realizada de Ethereum|Capitalización realizada de Ethereum: cada ETH valorado al precio de su último movimiento.
+eth_net_realized_pl|Beneficio y pérdida netos realizados de Ethereum|Ganancia o pérdida neta que realizan cada día los inversores en Ethereum.
+eth_supply|Oferta de Ethereum en circulación|Evolución de la oferta de ETH en circulación comparada con el precio.
+eth_market_cap|Capitalización de mercado de Ethereum|Evolución de la capitalización de mercado de Ethereum en dólares.
+eth_staked|ETH en staking|Total de ETH en staking: saldo del contrato de depósito una vez descontadas las retiradas.
+eth_staking_deposits|Depósitos de staking de Ethereum|ETH depositado cada día en el staking de Ethereum.
+eth_staking_realized_price|Precio realizado del ETH en staking|Coste medio de adquisición del ETH en staking comparado con el precio de mercado.
+eth_staking_mvrv|MVRV del ETH en staking|Valor de mercado del ETH en staking entre su coste: muestra si está en beneficio o en pérdida.
+eth_active_addresses|Direcciones activas de Ethereum|Número de direcciones de Ethereum activas cada día, comparado con el precio de ETH.
+eth_new_addresses|Direcciones nuevas de Ethereum|Número de direcciones nuevas que aparecen cada día en la red de Ethereum.
+eth_addresses|Direcciones totales de Ethereum|Evolución del número total de direcciones de Ethereum.
+eth_txs|Transacciones diarias de Ethereum|Número de transacciones diarias en la red de Ethereum.
+eth_total_volume|Volumen on-chain de Ethereum|ETH transferido cada día en la cadena, comparado con el precio.
+eth_active_1y|Oferta de Ethereum sin mover en más de 1 año|Parte de la oferta de ETH que no se ha movido en al menos un año. Mide la tenencia a largo plazo.
+eth_total_tx_fees|Comisiones totales de Ethereum en ETH|Comisiones que pagan cada día los usuarios de la red de Ethereum, en ETH.
+eth_total_tx_fees_usd|Comisiones totales de Ethereum en dólares|Comisiones que pagan cada día los usuarios de la red de Ethereum, en dólares.
+eth_total_gas_used|Gas total usado en Ethereum|Gas que consume cada día la red de Ethereum, un indicador de su actividad.
+eth_mean_tx_gas_price|Precio medio del gas de Ethereum|Precio medio del gas en las transacciones de Ethereum.
+eth_etf_flows_usd|Flujos de los ETF de Ethereum en dólares|Flujo neto diario de los ETF al contado de Ethereum de Estados Unidos, en dólares.
+# --- Hyperliquid ---
+hype_market_cap|Capitalización de Hyperliquid (HYPE)|Evolución de la capitalización de mercado de Hyperliquid (HYPE).
+hype_mcap_fdv_ratio|Capitalización / FDV de Hyperliquid (HYPE)|Capitalización de HYPE entre su valoración totalmente diluida: indica qué parte del suministro ya circula.
+hype_funding_rate|Funding rate de Hyperliquid (HYPE)|Funding rate anualizado de los futuros perpetuos de HYPE en Hyperliquid.
+hype_cex_futures_volume_usd|Volumen de futuros de HYPE en exchanges|Volumen de los futuros de Hyperliquid (HYPE) en exchanges centralizados, en dólares.
+hype_cex_funding_rate|Funding rate de HYPE en exchanges centralizados|Funding rate anualizado de los futuros de HYPE en exchanges centralizados.
+hype_cex_open_interest_usd|Interés abierto de HYPE en exchanges|Interés abierto de los futuros de Hyperliquid (HYPE) en exchanges centralizados, en dólares.
+hype_cex_avg_order_size_usd|Tamaño medio de orden de HYPE en futuros|Tamaño medio de las órdenes de futuros de HYPE en exchanges centralizados, en dólares.
+hype_cex_taker_cvd_90d_usd|CVD taker de HYPE a 90 días|Compras menos ventas agresivas de futuros de HYPE acumuladas en 90 días, en exchanges centralizados.
+hype_futures_retail_activity|Actividad minorista en futuros de HYPE|Actividad de los inversores minoristas en los futuros perpetuos de HYPE, comparada con su media de 365 días.
+hype_spot_avg_order_size_usd|Tamaño medio de orden de HYPE en spot|Tamaño medio de las órdenes de HYPE en el mercado al contado, en dólares.
+hype_spot_retail_activity|Actividad minorista de HYPE en spot|Actividad de los inversores minoristas en el mercado al contado de HYPE, comparada con su media de 365 días.
