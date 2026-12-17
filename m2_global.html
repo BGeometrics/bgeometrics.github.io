@@ -7,9 +7,9 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Bitcoin and M2 Growth Global of YoY | BGeometrics</title>
-  <meta content="Bitcoin and M2 Growth Global of YoY. Free chart updated daily by BGeometrics." name="description">
-  <meta content="Bitcoin and M2 Growth Global of YoY" name="keywords">
+  <title>Global M2 Money Supply vs Bitcoin Chart | BGeometrics</title>
+  <meta content="Global M2 money supply vs Bitcoin: total M2 of 21 economies in US dollars with its year-on-year growth. Free chart with 4 years of weekly data." name="description">
+  <meta content="Global M2 money supply vs Bitcoin: total M2 of 21 economies in US dollars with its year-on-year growth. Free chart with 4 years of weekly data." name="keywords">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -1236,7 +1236,7 @@
           <div class="row">
             <div id="container-iframe" class="row d-flex justify-content-center">
               <div class="col-lg-12-iframe col-md-6-iframe col-sm-3-iframe">
-                <iframe class="iframe" width="100%" height="600px" src="graphics/m2_global.html" allow="fullscreen" title="Bitcoin and M2 Growth Global of YoY" scrolling="no" frameBorder="0"></iframe>
+                <iframe class="iframe" width="100%" height="600px" src="graphics/m2_global.html" allow="fullscreen" title="Global M2 Money Supply vs Bitcoin Chart" scrolling="no" frameBorder="0"></iframe>
               </div>
             </div>
 
@@ -1249,44 +1249,130 @@
     <section>
       <div class="container">
         <a href="graphics/m2_global.html">
-          <h5>Bitcoin and M2 Growth Global of YoY</h5>
+          <h1 class="h5">Global M2 Money Supply vs Bitcoin</h1>
         </a>
-        <p> 
-	  The global money supply (M2) growth chart shows the money supply growth of the top 21 central banks against the price of Bitcoin and compares it to values from a year ago.
-          <br><br>
-	  The monetary mass or global liquidity includes cash, deposits in checks, savings, market accounts, funds and deposits of less than $100,000.
-          <br><br>
-	  If global liquidity is increasing it means that major central banks are making more money available to their country. They do this by reducing interest rates or by purchasing government bonds and other securities to increase the money supply.
-          <br><br>
-	  If we compare the price of BTC with the M2 growth rate of the central banks (FED, ECB, PBoC, BoJ...) it is observed that bitcoin moves together as the growth rate of the M2 money supply. Historically, Bitcoin bull markets have coincided with the expansion of global liquidity.
-          <br><br>
-	  The money supply data has been taken from 21 central banks.
-          <br><br>
-	  From North America Data: USM and CAM
-          <br>
-	  From the Eurozone: EUM
-          <br>
-	  From non-eurozone Europe: CHM, GBM, FIPOP and RUM
-          <br>
-	  From Pacific: NZM
-          <br>
-	  From Asia: CNM, TWM, HKM, INM, JPM, PHM and SGM
-          <br>
-	  From Latin America: BRM, COM and MXM
-          <br>
-	  From Middle East: AEM and TRM
-          <br>
-	  From Africa: ZAM 
+        <p id="bg-latest-m2"></p>
+        <p>
+          This chart compares the <strong>global M2 money supply</strong> with the <strong>Bitcoin</strong> price. It adds the M2 of 21 economies, converted to US dollars,
+          and shows the total, its year-on-year growth and its 7-week change. China, the United States, the euro area and Japan make up more than 80% of the total.
+        </p>
+
+        <h2 class="h5">How to read the chart</h2>
+        <ul>
+          <li><strong>M2 Growth YoY (%)</strong>: change in global M2 against the same week a year earlier. Green means the money supply is growing, orange means it is shrinking.</li>
+          <li><strong>M2 Growth 7 weeks (%)</strong>: the same calculation over 7 weeks, which reacts sooner. It is hidden at first; click its name in the legend to show it.</li>
+          <li><strong>M2 Global Supply (USD)</strong>: the total in dollars.</li>
+        </ul>
+
+        <h2 class="h5">How Bitcoin has behaved with M2 growth</h2>
+        <p>
+          Between 2013 and 2026, Bitcoin did best when global M2 was growing fast and worst when it was shrinking:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 520px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Global M2, year on year</th><th>Bitcoin, median 52-week change</th></tr></thead>
+            <tbody>
+              <tr><td>Growing more than 5%</td><td>+140%</td></tr>
+              <tr><td>Growing 0% to 5%</td><td>+50%</td></tr>
+              <tr><td>Shrinking</td><td>-56%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The longest contractions ran from December 2014 to September 2015 and from August 2022 to early 2023, both close to Bitcoin bear market lows.
+          These are only a few cycles, and other factors were at work in each of them, so past behavior does not guarantee the same result.
+        </p>
+
+        <h2 class="h5">Global M2 and Bitcoin FAQ</h2>
+        <p>
+          <strong>What is global M2?</strong>
+          <br>Global M2 is the sum of the M2 money supply of the main economies, converted to US dollars. M2 covers cash, checking and savings deposits and other money that can be spent quickly; the exact definition changes from country to country.
         </p>
         <p>
-           M2 (Money Supply) data is available in the <a href='https://portal.bgeometrics.com/pricing' target='_blank'>BGeometrics API subscription</a>
-	</p>
+          <strong>Does Bitcoin follow global M2?</strong>
+          <br>Over long periods both have risen together, but the relation is not stable. In November 2026 global M2 was growing about 8% year on year while Bitcoin traded well below its October 2025 high. Use M2 as macro context, not as a trading signal.
+        </p>
+        <p>
+          <strong>Why does global M2 fall when no central bank is tightening?</strong>
+          <br>The total is measured in US dollars. When the dollar strengthens, the money supply of China, the euro area or Japan is worth fewer dollars, so global M2 can fall even if each country's M2 is growing.
+        </p>
+        <p>
+          <strong>How often is the chart updated?</strong>
+          <br>The series is weekly. The free chart shows the last 4 years, and the M2 data has a one-month delay. Subscribers see the full history up to the latest week.
+        </p>
+
+        <h2 class="h5">Economies included</h2>
+        <p>
+          <strong>North America:</strong> United States, Canada.
+          <br><strong>Europe:</strong> euro area, United Kingdom, Switzerland, Russia, Finland.
+          <br><strong>Asia and Pacific:</strong> China, Japan, India, Taiwan, Hong Kong, Singapore, Philippines, New Zealand.
+          <br><strong>Latin America:</strong> Brazil, Mexico, Colombia.
+          <br><strong>Middle East and Africa:</strong> United Arab Emirates, Turkey, South Africa.
+        </p>
+        <p>
+          Related charts: <a href="m2_global_10w.html">Global Liquidity with a 10-Week Lead</a> &middot; <a href="m2_btc.html">M2 by Central Bank</a> &middot;
+          <a href="m2.html">US M2 Money Stock</a>
+        </p>
+        <p>
+          M2 (Money Supply) data is available in the <a href='https://portal.bgeometrics.com/pricing' target='_blank'>BGeometrics API subscription</a>.
+        </p>
 	<p>
 	  <b>API:</b>
 	  <a href="https://api.bgeometrics.com/scalar.html#tag/m2/GET/v1/m2global" target="_blank" rel="noopener noreferrer">M2 Global</a> &middot;
 	  <a href="https://api.bgeometrics.com/scalar.html#tag/m2/GET/v1/m2yoy-change" target="_blank" rel="noopener noreferrer">M2 YoY Change</a> &middot;
 	  <a href="https://api.bgeometrics.com/scalar.html#tag/m2/GET/v1/m2-weeks7-change" target="_blank" rel="noopener noreferrer">M2 7-Week Change</a>
 	</p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is global M2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Global M2 is the sum of the M2 money supply of the main economies, converted to US dollars. M2 covers cash, checking and savings deposits and other money that can be spent quickly; the exact definition changes from country to country."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Bitcoin follow global M2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Over long periods both have risen together, but the relation is not stable. In November 2026 global M2 was growing about 8% year on year while Bitcoin traded well below its October 2025 high. Use M2 as macro context, not as a trading signal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does global M2 fall when no central bank is tightening?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The total is measured in US dollars. When the dollar strengthens, the money supply of China, the euro area or Japan is worth fewer dollars, so global M2 can fall even if each country's M2 is growing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is the chart updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The series is weekly. The free chart shows the last 4 years, and the M2 data has a one-month delay. Subscribers see the full history up to the latest week."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const latest = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const [m2, yoy] = await Promise.all(['glm2_in', 'm2_yoy_change_in'].map(latest));
+            const date = new Date(m2[0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-m2').innerHTML =
+              'Latest public values (' + date + '): <strong>Global M2 $' + (m2[1] / 1e12).toFixed(1) + ' trillion</strong> &middot; ' + (yoy[1] > 0 ? '+' : '') + yoy[1].toFixed(1) + '% year on year';
+          })();
+        </script>
       </div>
 
     </section>
