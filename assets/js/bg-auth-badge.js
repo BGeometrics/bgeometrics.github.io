@@ -73,12 +73,21 @@
         }
     }
 
+    // Vuelve a esta misma pagina tras el login (bgLoginUrl esta en bg-chart-data.js).
+    // Los enlaces a /profile no llevan `next`: si piden login, acaban en el perfil.
+    function loginUrl() {
+        return (typeof bgLoginUrl === 'function') ? bgLoginUrl() : PORTAL + '/login';
+    }
+
     function render() {
         var authHost = document.getElementById('bg-auth-status');
         var profileHost = document.getElementById('bg-profile-status');
         if (!authHost && !profileHost) {
             return; // pagina sin cabecera (p.ej. un grafico embebido) → no hace nada
         }
+
+        var loginLink = document.querySelector('#bg-login-icon a');
+        if (loginLink) loginLink.href = loginUrl();
 
         var isSub = (typeof bgIsSubscriber === 'function') && bgIsSubscriber();
         var username = getCookie('bg_user');
@@ -123,7 +132,7 @@
         if (authHost) authHost.innerHTML = '';
         if (profileHost) {
             profileHost.innerHTML =
-                '<a href="' + PORTAL + '/login" style="' + PILL + 'background:#F7931A;margin-right:10px;" title="' +
+                '<a href="' + escapeHtml(loginUrl()) + '" style="' + PILL + 'background:#F7931A;margin-right:10px;" title="' +
                     (isEs ? 'Historico limitado. Inicia sesion con tu suscripcion para verlo completo'
                           : 'Limited history. Log in with your subscription to see it in full') + '">' +
                   '<i class="bi bi-lock-fill"></i>' +

@@ -14,6 +14,19 @@ function bgIsSubscriber() {
     return document.cookie.split('; ').indexOf('bg_full=1') !== -1;
 }
 
+// URL de login que devuelve al usuario a la pagina en la que esta (BGUser valida
+// `next` y solo acepta charts.bgeometrics.com; sin `next` el login acaba en /profile).
+// Las graficas van en un iframe: se usa la pagina que lo contiene, no el fragmento.
+function bgLoginUrl() {
+    let page = 'https://charts.bgeometrics.com/';
+    try {
+        page = window.top.location.href;
+    } catch (e) {
+        /* grafica incrustada en otro dominio: se vuelve a la portada */
+    }
+    return 'https://portal.bgeometrics.com/login?next=' + encodeURIComponent(page);
+}
+
 // Cache en memoria: una sola promesa compartida por slug durante la carga de
 // la pagina, para no repetir N fetches identicos a /chart/<slug> cuando varias
 // series (p.ej. los 21 paises de m2-bank) provienen del mismo endpoint.

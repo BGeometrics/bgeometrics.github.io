@@ -40,7 +40,7 @@ function addUpgradeBandTV(chart, containerEl, seriesData, opts) {
         ';padding:4px 10px;border-radius:12px;font-weight:bold;font-size:12px;font-family:sans-serif;' +
         'box-shadow:0 1px 3px rgba(0,0,0,0.4);';
     badge.innerHTML =
-        '<a href="' + (opts.loginUrl || 'https://portal.bgeometrics.com/login') +
+        '<a href="' + (opts.loginUrl || (typeof bgLoginUrl === 'function' ? bgLoginUrl() : 'https://portal.bgeometrics.com/login')) +
         '" target="_blank" style="color:inherit;text-decoration:none;">' + (opts.loginLabel || 'Login') + '</a>' +
         ' / ' +
         '<a href="' + (opts.url || 'https://portal.bgeometrics.com/pricing') +
