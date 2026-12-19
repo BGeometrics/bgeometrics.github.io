@@ -480,12 +480,6 @@ file2_path = 'web-generation-model-dashboard-demand-end.html'
 output_file_path = '/tmp/web/dashboard_demand.html'
 concatenate_files(file1_path, file2_path, output_file_path)
 
-# Generate page suggestion.html with menu
-file1_path = 'web-generation-model.html'
-file2_path = 'web-generation-model-bg-suggestion-end.html'
-output_file_path = '/tmp/web/bg_suggestion.html'
-concatenate_files(file1_path, file2_path, output_file_path)
-
 # Generate page status.html with menu
 file1_path = 'web-generation-model.html'
 file2_path = 'web-generation-end-status.html'
@@ -764,12 +758,6 @@ concatenate_files(file1_path, file2_path, output_file_path)
 file1_path = 'web-generation-model-dark.html'
 file2_path = 'web-generation-model-dashboard-demand-end-dark.html'
 output_file_path = '/tmp/web/dashboard_demand_dark.html'
-concatenate_files(file1_path, file2_path, output_file_path)
-
-# Generate page suggestion.html with menu
-file1_path = 'web-generation-model-dark.html'
-file2_path = 'web-generation-model-bg-suggestion-end.html'
-output_file_path = '/tmp/web/bg_suggestion_dark.html'
 concatenate_files(file1_path, file2_path, output_file_path)
 
 # Generate page status.html with menu dark
