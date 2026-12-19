@@ -139,7 +139,7 @@
                 }
                 return idx >= 0 ? close_prices[idx] : null;
             };
-            // Recuadros fijos, uno por botón de zoom (24 h ... 4 years). Retornos anclados al
+            // Recuadros fijos, uno por botón de zoom (24 h ... 8 years). Retornos anclados al
             // borde derecho del rango visible; se resalta el del zoom activo y al pulsarlo se aplica ese zoom.
             const UNITS = {h: ['h', 'h'], d: ['día', 'días'], w: ['semana', 'semanas'], m: ['mes', 'meses'], y: ['año', 'años']};
             const periodLabel = ([n, u]) => (u === 'h' ? n + ' h' : n + ' ' + UNITS[u][n === 1 ? 0 : 1]);
@@ -153,7 +153,7 @@
                 return d.getTime();
             };
             // [cantidad, unidad, texto del botón de zoom]
-            const PERIODS = [[24, 'h', '1d'], [1, 'w', '1w'], [1, 'm', '1m'], [3, 'm', '3m'], [6, 'm', '6m'], [1, 'y', '1y'], [2, 'y', '2y'], [4, 'y', '4y']];
+            const PERIODS = [[24, 'h', '1d'], [1, 'w', '1w'], [1, 'm', '1m'], [3, 'm', '3m'], [6, 'm', '6m'], [1, 'y', '1y'], [2, 'y', '2y'], [4, 'y', '4y'], [8, 'y', '8y']];
             const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
             const periodsBox = document.getElementById('return-periods');
             const periodButtons = PERIODS.map(p => {
@@ -375,6 +375,10 @@
                         type: 'year',
                         count: 1,
                         text: '1y'
+                    }, {
+                        type: 'year',
+                        count: 8,
+                        text: '8y'
                     }, {
                         type: 'all',
                         text: 'All'
