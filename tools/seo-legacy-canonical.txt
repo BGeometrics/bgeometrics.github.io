@@ -1,0 +1,33 @@
+# Old hand-made pages (not generated) that had no canonical: old|target
+# target = current page in the same folder (root or es/) that shows the same chart, or "noindex".
+# The _dark variant of each old page is handled automatically (same target).
+# Read by tools/web-generation-seo.py. Pages not listed and without canonical get a self canonical.
+bitcoin_aviv_g|aviv
+bitcoin_cdd|cdd
+bitcoin_cdd_g|cdd
+bitcoin_distribution_addr_g_whale|distribution_addr_whale
+bitcoin_distribution_coin_g_crab|distribution_coin_crab
+bitcoin_distribution_coin_g_fish|distribution_coin_fish
+bitcoin_distribution_coin_g_humpback|distribution_coin_humpback
+bitcoin_distribution_coin_g_shark|distribution_coin_shark
+bitcoin_distribution_coin_g_shrimp|distribution_coin_shrimp
+bitcoin_distribution_coin_g_whale|distribution_coin_whale
+bitcoin_distribution_tables|bitcoin_distribution_addr_tables
+bitcoin_ex_change_held_g|exchange_reserve
+bitcoin_hashprice_g|hashprice
+bitcoin_hashribbons_g|hashribbons
+bitcoin_hodl_waves_relative_g|hodl_waves
+bitcoin_nupl_g|nupl
+bitcoin_realized_pnl_g|realized_profit_loss_ratio
+bitcoin_realized_short_g|sth_realized_price
+fedfund|fedfunds
+hashpate|hashrate
+miner_sell_presure|miner_sell_pressure
+puell-multiple|puell_multiple
+realized-price-g|realized_price_g
+supply_realized_lth_sth|supply_lth_sth
+bitcoin_bookmarks_es|noindex
+index_es|noindex
+index_language|noindex
+workspace_formula|noindex
+workspace_zoom|noindex

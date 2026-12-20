@@ -84,6 +84,8 @@ cd $DIR_PROYECT
 safe_pull "antes del push"
 # Chart fragments (graphics/, reports/, es/...): noindex, indexifembedded (Search Console duplicates)
 python3 $DIR_PROYECT/tools/add-robots-fragments.py
+# Open Graph, hreflang, breadcrumbs, canonical of old pages and sitemaps (sitemap.xml index -> _en/_es)
+python3 $DIR_PROYECT/tools/web-generation-seo.py
 git add *
 git commit -a -m"daily"
 git push
