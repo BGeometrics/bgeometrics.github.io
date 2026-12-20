@@ -3,12 +3,29 @@
 
 <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/mvrv.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="MVRV Z-Score Chart for Bitcoin, Live and Updated Daily | BGeometrics">
+  <meta property="og:description" content="Bitcoin MVRV Z-Score chart updated daily, with STH and LTH versions and the Z-Score at every cycle top and bottom since 2013. Negative again in December 2026.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/mvrv.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+  <link rel="alternate" hreflang="en" href="https://charts.bgeometrics.com/mvrv.html">
+  <link rel="alternate" hreflang="es" href="https://charts.bgeometrics.com/es/mvrv.html">
+  <link rel="alternate" hreflang="x-default" href="https://charts.bgeometrics.com/mvrv.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Charts", "item": "https://charts.bgeometrics.com/"}, {"@type": "ListItem", "position": 2, "name": "MVRV Z-Score Chart for Bitcoin, Live and Updated Daily", "item": "https://charts.bgeometrics.com/mvrv.html"}]}</script>
+<!-- seo:end -->
 
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Bitcoin MVRV Z-Score Chart (Live) | BGeometrics</title>
-  <meta content="Bitcoin MVRV Z-Score chart updated daily: market value vs realized value in standard deviations plus STH-MVRV and LTH-MVRV. Spot Bitcoin cycle tops and bottoms." name="description">
+  <title>MVRV Z-Score Chart for Bitcoin, Live and Updated Daily | BGeometrics</title>
+  <meta content="Bitcoin MVRV Z-Score chart updated daily, with STH and LTH versions and the Z-Score at every cycle top and bottom since 2013. Negative again in December 2026." name="description">
   <meta content="Bitcoin MVRV Z-Score chart updated daily: market value vs realized value in standard deviations plus STH-MVRV and LTH-MVRV. Spot Bitcoin cycle tops and bottoms." name="keywords">
 
   <!-- Favicons -->
@@ -1253,78 +1270,47 @@
         </a>
         <p id="bg-latest-mvrv"></p>
         <p>
-          The <strong>Bitcoin MVRV Z-Score</strong> shows how far the market value of Bitcoin is from its realized value (the aggregate price at which every coin last moved),
-          measured in standard deviations. It is one of the most followed on-chain indicators to spot cycle tops and bottoms.
-          This chart also shows the STH and LTH MVRV Z-Score, the same indicator for short and long term holders. The plain ratio is in the <a href="mvrv_ratio.html">Bitcoin MVRV Ratio</a> chart.
-        </p>
-        <p>
-          <strong>Market Value Realized Value (MVRV)</strong> along with its Z-Score statistical correction, are a powerful tool for investors and traders seeking information on market valuation trends.
-          <br>MVRV provides a relationship between Bitcoin's current market value and the value it was purchased for (realized value), offering a unique perspective on the cryptocurrency's price dynamics.
+          The <strong>Bitcoin MVRV Z-Score</strong> shows how far the market value of Bitcoin is from its realized value (the aggregate price at which every coin last moved), measured in standard deviations: <strong>MVRV Z-Score = (Market Cap - Realized Cap) / std(Market Cap)</strong>. It is one of the most followed on-chain indicators to spot cycle tops and bottoms. The chart also shows the STH and LTH MVRV Z-Score. The plain ratio is in the <a href="mvrv_ratio.html">Bitcoin MVRV Ratio</a> chart.
         </p>
 
-        <span class="katex-mathml">
-            <math xmlns="http://www.w3.org/1998/Math/MathML">
-                <semantics><mrow><mtext>MVRV</mtext><mo>=</mo><mo>Market Value</mo><mo>/</mo><mtext>Realized Value</mtext></mrow></semantics>
-            </math>
-        </span>
-        <br>
-        <span class="katex-mathml">
-            <math xmlns="http://www.w3.org/1998/Math/MathML">
-                <semantics><mrow><mtext>MVRV Z-Score</mtext><mo>=</mo>
-                  <mo>(Market Cap - Realized Cap)</mo><mo>/</mo><mtext>std(Market Cap)</mtext></mrow>
-                </semantics>
-            </math>
-        </span>
-        <p>
-            <strong>The MVRV Z-Score</strong>, an extension of the MVRV, introduces a statistical element by measuring deviations from the historical average, penalizing volatility and thus improving its analytical capabilities.
-        </p>
-        <p><strong>The MVRV indicator consists of three key components:</strong></p>
-        <div class="row">
-            <div class="col-lg-6">
-                <ul>
-                    <li>
-                        <strong>MVRV ratio:</strong> 
-                        <p>This is the main component, which represents the current market value of Bitcoin divided by its purchase value. It reflects the potential profitability of current market participants relative to historical investors.</p>
-                    </li>
-                    <li>
-                        <strong>Average MVRV (mean):</strong>
-                        <p>The average MVRV is the historical average of the MVRV ratio. It provides a basis for evaluating current market conditions, allowing the identification of periods of overvaluation or undervaluation.</p>
-                    </li>
-                    <li> 
-                        <strong>MVRV Std (Standard Deviation):</strong>
-                        <p>The standard deviation of the MVRV ratio over time quantifies the degree of variability or volatility in the MVRV values. Higher standard deviations indicate more significant price fluctuations.</p>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <h2 class="h5">How to read the MVRV Z-Score</h2>
-        <p>
-            Adds a layer of statistical analysis to the MVRV index, allowing investors to make more informed decisions based on historical patterns. Here's how to interpret the MVRV Z-Score:
-        </p>
-        <div class="row">
-            <div class="col-lg-6">
-                <ul>
-                    <li>
-                        <strong>High values (MVRV Z-Score > 5):</strong>
-                        <p>
-                            Indicate that the current price of Bitcoin is significantly higher than average purchase prices, even after accounting for volatility corrections.
-                            Historically suggests an overbought market condition, indicating that the price of Bitcoin may be approaching a high.
-                        </p>
-                    </li>
-                    <li>
-                        <strong>Low values (MVRV Z-Score < 0):</strong> 
-                        <p>
-                            - Indicates that the current price of Bitcoin is lower than the purchase prices, which could indicate an undervalued market.
-                            - Presents a potential buying opportunity, as the market may be primed for a reversion to historical average values.
-                        </p>
-                    </li>
-                </ul>
-            </div>
+        <h2 class="h5">MVRV Z-Score at every cycle top and bottom</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Price top</th><th>Z-Score</th><th>Following low</th><th>Z-Score</th></tr></thead>
+            <tbody>
+              <tr><td>December 2013</td><td>7.7</td><td>January 2015</td><td>-0.60</td></tr>
+              <tr><td>December 2017</td><td>9.4</td><td>December 2018</td><td>-0.49</td></tr>
+              <tr><td>November 2021</td><td>3.5</td><td>November 2022</td><td>-0.36</td></tr>
+              <tr><td>October 2025</td><td>2.5</td><td>December 2026 (so far)</td><td>-0.29</td></tr>
+            </tbody>
+          </table>
         </div>
         <p>
-            The MVRV indicator, enriched with Z-Score, provides investors with a comprehensive framework to evaluate market conditions. 
-            <br>
-            By considering current market value relative to historical averages and taking volatility into account, the MVRV Z-Score helps identify potential overbought or oversold states, helping traders make more informed investment decisions in the dynamic world. of cryptocurrencies.
+          Bottoms have stayed close to zero, but tops have fallen from 7 to 10 to only 2.5, so the classic "sell above 7" rule would have missed the last two tops. The Z-Score went below zero again in December 2026, for the first time since January 2023.
+        </p>
+        <p>
+          <strong>Read the full guide:</strong> <a href="https://bgeometrics.com/blog/2026-10-mvrv-z-score-explained/">Bitcoin MVRV Z-Score Explained</a>, with the Z-Score at every cycle since 2013 and why the classic top signal stopped working.
+        </p>
+
+        <h2 class="h5">Bitcoin MVRV Z-Score FAQ</h2>
+        <p>
+          <strong>What is a high Bitcoin MVRV Z-Score?</strong>
+          <br>Readings above 7 marked the 2013 and 2017 tops, but each cycle has peaked lower: the price tops of November 2021 and October 2025 came with readings of only 3.5 and 2.5. Compare the current value with the range of the current cycle rather than with fixed levels.
+        </p>
+        <p>
+          <strong>What does a negative MVRV Z-Score mean?</strong>
+          <br>The market value is below the realized value: the average holder is at a loss. Readings below 0 have historically come near cycle bottoms, in 2015, 2018 to 2019, 2022 and again from December 2026, plus a few days in March 2020.
+        </p>
+        <p>
+          <strong>What is the difference between MVRV and MVRV Z-Score?</strong>
+          <br>MVRV is the plain ratio Market Value / Realized Value. The Z-Score uses the difference between both values divided by the standard deviation of the market value, which makes extremes comparable across cycles.
+        </p>
+        <p>
+          <strong>What are STH and LTH MVRV Z-Score?</strong>
+          <br>The same indicator calculated only with the coins of short-term holders (less than 155 days) or long-term holders (more than 155 days).
+        </p>
+        <p>
+          Related charts: <a href="mvrv_ratio.html">MVRV Ratio</a> &middot; <a href="sth_mvrv.html">STH MVRV</a> &middot; <a href="lth_mvrv.html">LTH MVRV</a> &middot; <a href="nupl.html">NUPL</a> &middot; <a href="sopr.html">SOPR</a>
         </p>
         <p>
           <b>API:</b>
@@ -1334,56 +1320,60 @@
           <a href="https://api.bgeometrics.com/scalar.html#tag/mvrv/GET/v1/sth-mvrv-zscore" target="_blank" rel="noopener noreferrer">STH MVRV Z-Score</a>
         </p>
         <p>
-          <strong>Read the full guide:</strong> <a href="https://bgeometrics.com/blog/2026-10-mvrv-z-score-explained/">Bitcoin MVRV Z-Score Explained</a>,
-          with the Z-Score at every cycle top and bottom since 2013 and why the classic top signal stopped working.
-        </p>
-
-        <h2 class="h5">Bitcoin MVRV Z-Score FAQ</h2>
-        <p>
-          <strong>What is a high MVRV Z-Score?</strong>
-          <br>Readings above 7 marked the 2013 and 2017 tops, but each cycle has peaked lower: the price tops of 2021 and 2025 came with readings of only 3.5 and 2.5. Compare the current value with the range of the current cycle rather than with a fixed level.
-        </p>
-        <p>
-          <strong>What does a negative MVRV Z-Score mean?</strong>
-          <br>The market value is below the realized value: the average holder is at a loss. Readings below 0 have historically marked cycle bottoms.
-        </p>
-        <p>
-          <strong>What is the difference between MVRV and MVRV Z-Score?</strong>
-          <br>MVRV is the plain ratio Market Value / Realized Value. The Z-Score uses the difference between both values divided by the standard deviation of the market value,
-          which makes extremes comparable across cycles.
-        </p>
-        <p>
-          Related charts: <a href="mvrv_ratio.html">MVRV Ratio</a> &middot; <a href="sth_mvrv.html">STH MVRV</a> &middot; <a href="lth_mvrv.html">LTH MVRV</a> &middot;
-          <a href="sopr.html">SOPR</a> &middot; <a href="nupl.html">NUPL</a>
+          Can MVRV be traded? <a href="https://bgeometrics.com/lab/">BG Lab</a> backtests Bitcoin on-chain trading rules built on MVRV, MVRV Z-Score and other metrics, validated on data they never saw.
         </p>
 
         <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {"@type": "Question", "name": "What is a high Bitcoin MVRV Z-Score?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Readings above 7 marked the 2013 and 2017 tops, but each cycle has peaked lower: the price tops of 2021 and 2025 came with readings of only 3.5 and 2.5. Compare the current value with the range of the current cycle rather than with a fixed level."}},
-            {"@type": "Question", "name": "What does a negative MVRV Z-Score mean?",
-             "acceptedAnswer": {"@type": "Answer", "text": "The market value is below the realized value: the average holder is at a loss. Readings below 0 have historically marked cycle bottoms."}},
-            {"@type": "Question", "name": "What is the difference between MVRV and MVRV Z-Score?",
-             "acceptedAnswer": {"@type": "Answer", "text": "MVRV is the plain ratio Market Value / Realized Value. The Z-Score uses the difference between both values divided by the standard deviation of the market value, which makes extremes comparable across cycles."}}
-          ]
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a high Bitcoin MVRV Z-Score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Readings above 7 marked the 2013 and 2017 tops, but each cycle has peaked lower: the price tops of November 2021 and October 2025 came with readings of only 3.5 and 2.5. Compare the current value with the range of the current cycle rather than with fixed levels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a negative MVRV Z-Score mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The market value is below the realized value: the average holder is at a loss. Readings below 0 have historically come near cycle bottoms, in 2015, 2018 to 2019, 2022 and again from December 2026, plus a few days in March 2020."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between MVRV and MVRV Z-Score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MVRV is the plain ratio Market Value / Realized Value. The Z-Score uses the difference between both values divided by the standard deviation of the market value, which makes extremes comparable across cycles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are STH and LTH MVRV Z-Score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same indicator calculated only with the coins of short-term holders (less than 155 days) or long-term holders (more than 155 days)."
+      }
+    }
+  ]
+}
         </script>
 
         <script>
           (async () => {
-            const latest = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
-            const [z, ratio] = await Promise.all(['mvrv_zscore_data', 'mvrv_data'].map(latest));
-            const date = new Date(z[0]).toISOString().slice(0, 10);
-            document.getElementById('bg-latest-mvrv').innerHTML =
-              'Latest public values (' + date + '): <strong>MVRV Z-Score ' + z[1].toFixed(2) + '</strong> &middot; MVRV Ratio ' + ratio[1].toFixed(2);
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["mvrv_zscore_data", "mvrv_data"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-mvrv').innerHTML = 'Latest public values (' + date + '): <strong>MVRV Z-Score ' + v[0][1].toFixed(2) + '</strong> &middot; MVRV Ratio ' + v[1][1].toFixed(2);
           })();
         </script>
-
-        <p>Can MVRV be traded? <a href="https://bgeometrics.com/lab/">BG Lab</a> backtests Bitcoin on-chain trading rules built on MVRV, MVRV Z-Score and other metrics, validated on data they never saw.</p>
       </div>
+
     </section>
 
   </main><!-- End #main -->

@@ -2,12 +2,29 @@
 <html lang="es">
   <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/es/sth_realized_price.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Precio realizado STH de Bitcoin (coste base a corto plazo) | BGeometrics">
+  <meta property="og:description" content="Precio realizado de los holders a corto plazo de Bitcoin: coste base de las monedas con menos de 155 días, actualizado a diario, y el descuento en cada mercado bajista desde 2012.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/es/sth_realized_price.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+  <link rel="alternate" hreflang="en" href="https://charts.bgeometrics.com/sth_realized_price.html">
+  <link rel="alternate" hreflang="es" href="https://charts.bgeometrics.com/es/sth_realized_price.html">
+  <link rel="alternate" hreflang="x-default" href="https://charts.bgeometrics.com/sth_realized_price.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gráficos", "item": "https://charts.bgeometrics.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Precio realizado STH de Bitcoin (coste base a corto plazo)", "item": "https://charts.bgeometrics.com/es/sth_realized_price.html"}]}</script>
+<!-- seo:end -->
 
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-    <title>Precio realizado STH de Bitcoin | BGeometrics</title>
-    <meta content="Precio realizado STH: coste medio de los inversores de Bitcoin a corto plazo, usado como soporte o resistencia del precio." name="description" />
+    <title>Precio realizado STH de Bitcoin (coste base a corto plazo) | BGeometrics</title>
+    <meta content="Precio realizado de los holders a corto plazo de Bitcoin: coste base de las monedas con menos de 155 días, actualizado a diario, y el descuento en cada mercado bajista desde 2012." name="description" />
     <meta content="STH Realized Price" name="keywords" />
 
     <!-- Favicons -->
@@ -1325,17 +1342,115 @@
     <section>
       <div class="container">
         <a href="graphics/sth_realized_price.html">
-          <h5>Precio realizado de Hodler a corto plazo de Bitcoin</h5>
+          <h1 class="h5">Precio realizado de los holders a corto plazo de Bitcoin (coste base STH)</h1>
         </a>
-        <p> 
-          STH Realized Price son inversores en el mundo de Bitcoin que mantienen sus activos por un período inferior a 155 días.
-	  <br><br>A diferencia de los 'Hodlers' a largo plazo, que pretenden conservar sus criptomonedas durante períodos prolongados, los STH buscan aprovechar las fluctuaciones de precios a corto plazo en el mercado; son más sensibles a los precios que los LTH.
-	  <br><br>El gráfico muestra el precio de mercado de BTC y el precio al que estos inversores adquirieron los bitcoins (Precio Realizado).
-	  <br><br>STH es conocido por su disposición a entrar y salir del mercado de Bitcoin en períodos relativamente cortos, basándose en rápidos cambios de precio.
-	  <br><br>Históricamente, cuando el precio realizado (de adquisición) de STH cruza el precio de mercado de arriba hacia abajo, es decir, vale menos, indica un período alcista, los STH están en ganancias y causa FOMO y cuando el cruce es de abajo hacia arriba Se nota que están entrando en un período bajista, están en pérdidas y hay muchas ventas de BTC.
-	  <br><br>En resumen, el Short Term Hodler en Bitcoin es un jugador activo en el mercado, aprovechando las oportunidades de ganancias a corto plazo mientras gestiona los riesgos asociados con la volatilidad del mercado de criptomonedas.
+        <p id="bg-latest-sth"></p>
+        <p>
+          El <strong>precio realizado de los holders a corto plazo (STH)</strong> es el precio medio al que se movieron por última vez los bitcoins con menos de 155 días: el <strong>coste base</strong> de los compradores recientes. Si el precio está por encima, el comprador reciente medio gana; si está por debajo, pierde.
         </p>
 
+        <h2 class="h5">Cómo leer el gráfico</h2>
+        <ul>
+          <li><strong>STH Realized Price</strong>: coste base de las monedas con menos de 155 días.</li>
+          <li><strong>STH 1m y STH 3m</strong>: el mismo cálculo para las monedas movidas en los últimos 30 y 90 días, que reaccionan antes.</li>
+          <li><strong>STH Momentum</strong>: el precio menos el precio realizado STH. Por encima de cero, los compradores recientes ganan.</li>
+        </ul>
+
+        <h2 class="h5">Bitcoin y el precio realizado STH desde 2012</h2>
+        <p>
+          Desde 2012, Bitcoin ha cotizado por encima del precio realizado STH el 59% de los días. Los mercados alcistas pasan casi todo el tiempo por encima y los bajistas pasan meses por debajo. Los mayores descuentos de cada mercado bajista:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Periodo bajo el precio realizado STH</th><th>Precio mínimo frente al precio realizado STH</th></tr></thead>
+            <tbody>
+              <tr><td>Agosto de 2014 a junio de 2015</td><td>-49%</td></tr>
+              <tr><td>Marzo de 2018 a marzo de 2019</td><td>-38%</td></tr>
+              <tr><td>Marzo de 2020 (breve)</td><td>-40%</td></tr>
+              <tr><td>Abril de 2022 a enero de 2023</td><td>-41%</td></tr>
+              <tr><td>Octubre de 2025 a agosto de 2026</td><td>-31%</td></tr>
+              <tr><td>Desde noviembre de 2026 (por ahora)</td><td>-36%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Volver por encima de la línea tras un periodo largo por debajo coincidió con el inicio de las subidas de octubre de 2015, marzo de 2019, abril de 2020 y enero de 2023. En 2026 el precio la recuperó el 19 de agosto y la volvió a perder el 4 de noviembre. En los techos, la prima sobre el precio realizado STH ha ido bajando: 2,8 veces en 2013, 2,4 en 2017, 1,8 en 2021 y 1,2 en 2025.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes sobre el precio realizado STH</h2>
+        <p>
+          <strong>¿Qué es el precio realizado de los holders a corto plazo (STH)?</strong>
+          <br>Es el precio medio al que se movieron por última vez las monedas que llevan menos de 155 días sin moverse: el coste de entrada de los compradores recientes. También se llama coste base STH.
+        </p>
+        <p>
+          <strong>¿Por qué 155 días?</strong>
+          <br>Las monedas que llevan unos 155 días sin moverse tienen mucha menos probabilidad de gastarse. El umbral separa a los holders a corto plazo, que reaccionan al precio, de los holders a largo plazo.
+        </p>
+        <p>
+          <strong>¿Es el precio realizado STH un soporte o una resistencia?</strong>
+          <br>En mercados alcistas el precio ha tendido a rebotar en él, porque los compradores recientes defienden su precio de entrada. En mercados bajistas ha actuado como resistencia, porque los compradores recientes venden al volver a su precio de compra.
+        </p>
+        <p>
+          <strong>¿En qué se diferencia del precio realizado?</strong>
+          <br>El precio realizado promedia el último precio de movimiento de todos los bitcoins. El precio realizado STH solo usa las monedas con menos de 155 días, así que sigue mucho más de cerca al precio de mercado.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="lth_realized_price.html">Precio realizado LTH</a> &middot; <a href="realized_price_g.html">Precio realizado</a> &middot; <a href="sth_mvrv.html">STH MVRV</a> &middot; <a href="sth_sopr.html">STH SOPR</a> &middot; <a href="moving_average.html">Medias móviles</a>
+        </p>
+        <p>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/realized-price/GET/v1/sth-realized-price" target="_blank" rel="noopener noreferrer">STH Realized Price</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es el precio realizado de los holders a corto plazo (STH)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es el precio medio al que se movieron por última vez las monedas que llevan menos de 155 días sin moverse: el coste de entrada de los compradores recientes. También se llama coste base STH."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué 155 días?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las monedas que llevan unos 155 días sin moverse tienen mucha menos probabilidad de gastarse. El umbral separa a los holders a corto plazo, que reaccionan al precio, de los holders a largo plazo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es el precio realizado STH un soporte o una resistencia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En mercados alcistas el precio ha tendido a rebotar en él, porque los compradores recientes defienden su precio de entrada. En mercados bajistas ha actuado como resistencia, porque los compradores recientes venden al volver a su precio de compra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué se diferencia del precio realizado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El precio realizado promedia el último precio de movimiento de todos los bitcoins. El precio realizado STH solo usa las monedas con menos de 155 días, así que sigue mucho más de cerca al precio de mercado."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["sth_realized_price", "sth_realized_price_btc_price"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-sth').innerHTML = 'Último valor público (' + date + '): <strong>precio realizado STH ' + Math.round(v[0][1]).toLocaleString('es-ES') + ' $</strong>';
+          })();
+        </script>
       </div>
 
     </section>

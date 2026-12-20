@@ -2,6 +2,19 @@
 <html lang="es">
   <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/es/nupl.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="NUPL de Bitcoin: beneficio y pérdida no realizados | BGeometrics">
+  <meta property="og:description" content="NUPL de Bitcoin: beneficio o pérdida neta no realizada del mercado. Muestra en qué fase emocional está el ciclo.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/es/nupl.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+<!-- seo:end -->
 
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -1325,29 +1338,108 @@
     <section>
       <div class="container">
         <a href="graphics/nupl.html">
-          <h5>Bitcoin NUPL (Ganancia / Pérdida neta no realizada)</h5>
+          <h1 class="h5">NUPL de Bitcoin (beneficio/pérdida neta no realizada)</h1>
         </a>
-        <p> 
-          Representa el sentimiento de los inversores y muestra lo que los poseedores de Bitcoin ganarían o perderían si vendieran ahora. 
-          <br>
-          Se calcula dividiendo la ganancia/pérdida no realizada por la capitalización de mercado.
-          <br>
-          Las ganancias/pérdidas no realizadas son la resta del precio al que se compró del valor que ahora tiene en el mercado.
-          <br><br>
-          NUPL = (Captación de mercado - Capitalización realizada) / Capitalización de mercado
-          <br><br>
-          
-          Históricamente, los períodos en los que esta métrica ha estado por debajo de 0 han sido buenos momentos para comprar BTC y cuando
-          <br><br>
-          Cuando se analiza la métrica NUPL, los analistas de mercado y los titulares de BTC pueden obtener información sobre el sentimiento de los inversores de Bitcoin.
-          <br>
-          Cuando el NUPL es alto, indica que una parte significativa del mercado se encuentra en estado de ganancias, lo que podría resultar en toma de ganancias o presión de venta.
-          <br>
-          Por el contrario, cuando el NUPL es bajo, sugiere que la mayoría de los participantes del mercado están en una situación perdedora, lo que podría generar una mayor actividad de compra o un sentimiento alcista.
-          <br><br>
-          NUPL se utiliza a menudo junto con otras métricas e indicadores para comprender la dinámica del mercado y tomar decisiones comerciales informadas. Ayuda a identificar posibles máximos o mínimos del mercado mediante el seguimiento de los cambios en el sentimiento de los inversores y su impacto en los movimientos de precios.
+        <p id="bg-latest-nupl"></p>
+        <p>
+          El <strong>NUPL (Net Unrealized Profit/Loss)</strong> mide el beneficio o pérdida latente de todos los holders de Bitcoin como parte de la capitalización: NUPL = (capitalización - capitalización realizada) / capitalización. El gráfico muestra también el <strong>NUPL STH</strong> y el <strong>NUPL LTH</strong>, el mismo cálculo para los holders a corto plazo (monedas con menos de 155 días) y a largo plazo, y una media de 7 días.
         </p>
 
+        <h2 class="h5">El NUPL en cada techo y suelo de Bitcoin</h2>
+        <p>
+          Cada techo de ciclo ha llegado con un NUPL más bajo que el anterior, y la zona de euforia por encima de 0,75 no se alcanza desde 2017:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Techo de precio</th><th>NUPL</th><th>Mínimo siguiente</th><th>NUPL</th></tr></thead>
+            <tbody>
+              <tr><td>Diciembre de 2013</td><td>0,79</td><td>Enero de 2015</td><td>-0,71</td></tr>
+              <tr><td>Diciembre de 2017</td><td>0,77</td><td>Diciembre de 2018</td><td>-0,43</td></tr>
+              <tr><td>Noviembre de 2021</td><td>0,65</td><td>Noviembre de 2022</td><td>-0,32</td></tr>
+              <tr><td>Octubre de 2025</td><td>0,56</td><td>Diciembre de 2026 (por ahora)</td><td>-0,21</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          El NUPL pasó a negativo el 4 de diciembre de 2026 por primera vez desde enero de 2023. En ciclos anteriores estuvo por debajo de cero, de forma intermitente, entre tres y diez meses, y los suelos han sido cada vez menos profundos, igual que los techos. En abril de 2021 el NUPL marcó 0,71, antes del techo de precio de noviembre.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes sobre el NUPL</h2>
+        <p>
+          <strong>¿Qué es el NUPL de Bitcoin?</strong>
+          <br>El Net Unrealized Profit/Loss es el beneficio o pérdida latente de todos los holders como parte de la capitalización: (capitalización - capitalización realizada) / capitalización. En 0,5, la mitad de la capitalización es beneficio no realizado.
+        </p>
+        <p>
+          <strong>¿Qué significa un NUPL negativo?</strong>
+          <br>La capitalización está por debajo de la capitalización realizada: en conjunto, los holders pierden. Pasó en 2011, 2015, entre finales de 2018 y principios de 2019, en 2022 y desde el 4 de diciembre de 2026, en la parte final de mercados bajistas, y unos días en marzo de 2020.
+        </p>
+        <p>
+          <strong>¿Cuáles son las zonas del NUPL?</strong>
+          <br>Por debajo de 0 capitulación, de 0 a 0,25 esperanza o miedo, de 0,25 a 0,5 optimismo o ansiedad, de 0,5 a 0,75 confianza o negación y por encima de 0,75 euforia o codicia. Los techos de 2021 y 2025 no llegaron a la zona de euforia.
+        </p>
+        <p>
+          <strong>¿Qué relación tiene el NUPL con el MVRV?</strong>
+          <br>Usan los mismos datos. NUPL = 1 - 1 / MVRV, así que un MVRV de 2 es un NUPL de 0,5 y un MVRV por debajo de 1 es un NUPL negativo.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="supply_in_profit.html">Oferta en beneficio</a> &middot; <a href="sopr.html">SOPR</a> &middot; <a href="realized_price_g.html">Precio realizado</a> &middot; <a href="sth_realized_price.html">Precio realizado STH</a>
+        </p>
+        <p>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl" target="_blank" rel="noopener noreferrer">NUPL</a> &middot;
+          <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl-lth" target="_blank" rel="noopener noreferrer">NUPL LTH</a> &middot;
+          <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl-sth" target="_blank" rel="noopener noreferrer">NUPL STH</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es el NUPL de Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El Net Unrealized Profit/Loss es el beneficio o pérdida latente de todos los holders como parte de la capitalización: (capitalización - capitalización realizada) / capitalización. En 0,5, la mitad de la capitalización es beneficio no realizado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significa un NUPL negativo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La capitalización está por debajo de la capitalización realizada: en conjunto, los holders pierden. Pasó en 2011, 2015, entre finales de 2018 y principios de 2019, en 2022 y desde el 4 de diciembre de 2026, en la parte final de mercados bajistas, y unos días en marzo de 2020."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuáles son las zonas del NUPL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Por debajo de 0 capitulación, de 0 a 0,25 esperanza o miedo, de 0,25 a 0,5 optimismo o ansiedad, de 0,5 a 0,75 confianza o negación y por encima de 0,75 euforia o codicia. Los techos de 2021 y 2025 no llegaron a la zona de euforia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué relación tiene el NUPL con el MVRV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usan los mismos datos. NUPL = 1 - 1 / MVRV, así que un MVRV de 2 es un NUPL de 0,5 y un MVRV por debajo de 1 es un NUPL negativo."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["nupl_data", "sth_nupl", "lth_nupl"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-nupl').innerHTML = 'Últimos valores públicos (' + date + '): <strong>NUPL ' + v[0][1].toFixed(2).replace('.', ',') + '</strong> &middot; NUPL STH ' + v[1][1].toFixed(2).replace('.', ',') + ' &middot; NUPL LTH ' + v[2][1].toFixed(2).replace('.', ',');
+          })();
+        </script>
       </div>
 
     </section>

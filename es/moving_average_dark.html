@@ -2,12 +2,25 @@
 <html lang="es">
   <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/es/moving_average.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Media móvil de 50 semanas de Bitcoin: 200 semanas y 200 días | BGeometrics">
+  <meta property="og:description" content="Gráfico de la media móvil de 50 semanas de Bitcoin (50 WMA) con las de 200 semanas, 200 y 50 días, actualizado a diario, y qué pasó tras cada cierre semanal bajo la 50 WMA.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/es/moving_average.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+<!-- seo:end -->
 
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-    <title>Medias móviles de Bitcoin: 50 semanas y 200 días | BGeometrics</title>
-    <meta content="Medias móviles de Bitcoin en un gráfico: 50 semanas, 200 días, 200 semanas y las líneas del Pi Cycle. Compáralas con el precio." name="description" />
+    <title>Media móvil de 50 semanas de Bitcoin: 200 semanas y 200 días | BGeometrics</title>
+    <meta content="Gráfico de la media móvil de 50 semanas de Bitcoin (50 WMA) con las de 200 semanas, 200 y 50 días, actualizado a diario, y qué pasó tras cada cierre semanal bajo la 50 WMA." name="description" />
     <meta content="Bitcoin moving averages chart: 50 week SMA / 200 day SMA / 200 week MA / Pi Cycle lines (111 SMA and 350 SMA x2). Free and updated daily." name="keywords" />
 
     <!-- Favicons -->
@@ -1325,23 +1338,126 @@
     <section>
       <div class="container">
         <a href="graphics/moving_average.html">
-          <h5>Precio medio móvil de Bitcoin</h5>
+          <h1 class="h5">Media móvil de 50 semanas de Bitcoin, 200 semanas y 200 días</h1>
         </a>
-        <p> 
-    Las medias móviles son una herramienta para realizar análisis técnicos de un activo como bitcoin. Permiten suavizar los datos de precios de BTC y ayudan a identificar tendencias subyacentes y facilitan la identificación de patrones.
-	  <br><br>
-	  Si la media móvil tiene pendiente ascendente, indica una tendencia alcista.
-	  <br>
-          Si tiene una pendiente descendente, indica una tendencia bajista.
-	  <br><br>
-          Bitcoin es un activo que históricamente ha seguido la tendencia y el promedio móvil (SMA) que mejor desempeño ha dado desde 2015 a la fecha es el de 40 días.
-	  <br><br>
-	  Los cruces entre promedios móviles se utilizan para identificar períodos alcistas y bajistas, un cruce de un promedio móvil de corto plazo que cruza por encima de un promedio móvil de largo plazo indica el comienzo de un período alcista y sugiere una oportunidad de compra, por lo tanto, por el contrario, un el cruce de una media móvil de corto plazo que cruza por debajo de una media móvil de largo plazo indica un período bajista y sugiere una oportunidad de venta.
-	  <br><br>
-    Hay dos cruces más seguidos por los traders: el 50 y 200 SMA para tendencias a mediano plazo y el 10 y 20 SMA para tendencias a corto plazo.
-	  <br><br>
-          En el mundo bitcoin existe un cruce interesante llamado ciclo Pi donde se siguen los cruces de la SMA 111 y la SMA 365x2.
+        <p id="bg-latest-ma"></p>
+        <p>
+          Este gráfico muestra el <strong>precio de Bitcoin</strong> con sus principales medias móviles simples (SMA): la <strong>media móvil de 50 semanas</strong>
+          (50 WMA, la media de los últimos 350 cierres diarios), la <strong>media móvil de 200 semanas</strong> (200 WMA), las SMA de 50, 200 y 365 días,
+          medias de corto plazo (10, 20 y 40 días) y las dos líneas del indicador Pi Cycle. Todas se calculan con cierres diarios y se actualizan cada día.
         </p>
+
+        <h2 class="h5">Cómo leer el gráfico</h2>
+        <ul>
+          <li><strong>50 WMA</strong>: la línea de tendencia de largo plazo más seguida. En mercados alcistas el precio suele mantenerse por encima; un cierre semanal por debajo ha marcado a menudo el inicio de un mercado bajista.</li>
+          <li><strong>200 WMA</strong>: una media muy lenta, unos cuatro años de precios. Durante casi toda la historia de Bitcoin fue el suelo de cada ciclo.</li>
+          <li><strong>SMA 50 y SMA 200</strong> (días): cuando la de 50 días cruza por encima de la de 200 se habla de cruce dorado; cuando cruza por debajo, de cruce de la muerte.</li>
+          <li><strong>SMA 111 y SMA 350 x2</strong>: las líneas del Pi Cycle. El cruce de la de 111 días por encima de la de 350 días doblada ha coincidido con techos de ciclo.</li>
+          <li>Pulsa un nombre en la leyenda para mostrar u ocultar cada media.</li>
+        </ul>
+
+        <h2 class="h5">Qué pasó cuando Bitcoin perdió la media de 50 semanas</h2>
+        <p>
+          Desde 2013, Bitcoin ha cerrado por encima de su media móvil de 50 semanas el 66% de los días. Cierres semanales por debajo y lo que vino en los 12 meses siguientes:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Cierre semanal bajo la 50 WMA</th><th>Precio mínimo en los 12 meses siguientes</th></tr></thead>
+            <tbody>
+              <tr><td>Agosto de 2014</td><td>-65%</td></tr>
+              <tr><td>Mayo de 2018</td><td>-57%</td></tr>
+              <tr><td>Diciembre de 2021 y enero de 2022</td><td>-67%</td></tr>
+              <tr><td>Noviembre de 2025</td><td>-38%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          La señal también falló: las caídas bajo la 50 WMA a finales de 2019, en marzo de 2020 y en julio de 2021 fueron seguidas de nuevos máximos históricos en un año o menos.
+          Recuperar la línea ha sido mejor señal. Los cierres semanales de vuelta por encima en octubre de 2015, mayo de 2019, mayo de 2020 y marzo de 2023 fueron seguidos de subidas
+          de entre el 55% y más del 250% al año siguiente. En 2026 el precio recuperó la 50 WMA en septiembre y la volvió a perder en noviembre.
+        </p>
+
+        <h2 class="h5">La media de 200 semanas ya no es un suelo</h2>
+        <p>
+          Desde 2016, cuando empieza esta serie, hasta 2020 el precio no cerró ningún día por debajo de la media móvil de 200 semanas. Cayó por debajo unos días en marzo de 2020,
+          durante casi todo el periodo entre junio de 2022 y marzo de 2023, con un mínimo un 34% por debajo de la línea, y de nuevo desde el 14 de noviembre de 2026.
+          Tómala como un nivel donde los mercados bajistas anteriores perdieron fuerza, no como un precio que no se puede romper.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes sobre las medias móviles de Bitcoin</h2>
+        <p>
+          <strong>¿Qué es la media móvil de 50 semanas de Bitcoin?</strong>
+          <br>Es el precio de cierre medio de las últimas 50 semanas, calculado aquí como la media simple de los últimos 350 cierres diarios. Se usa para distinguir mercados alcistas (precio por encima) de bajistas (precio por debajo).
+        </p>
+        <p>
+          <strong>¿Qué diferencia hay entre la media de 50 semanas y la de 200 días?</strong>
+          <br>La SMA de 200 días cubre unas 29 semanas, así que reacciona antes que la de 50 semanas. La línea de 50 semanas da menos señales y se usa sobre todo en el gráfico semanal.
+        </p>
+        <p>
+          <strong>¿Es la media móvil de 200 semanas el suelo de Bitcoin?</strong>
+          <br>Fue el suelo del mercado bajista de 2018, pero el precio cayó por debajo en 2020, entre 2022 y 2023 y en noviembre de 2026. Es un nivel de referencia, no una garantía.
+        </p>
+        <p>
+          <strong>¿Cada cuánto se actualiza el gráfico?</strong>
+          <br>Cada día, con el cierre diario de Bitcoin. Cada media se dibuja desde el primer día en que hay suficiente historia de precios.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="mayer_multiple.html">Mayer Multiple</a> &middot; <a href="pi_cycle.html">Pi Cycle Top</a> &middot;
+          <a href="realized_price_g.html">Precio realizado</a> &middot; <a href="sth_realized_price.html">Precio realizado STH</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es la media móvil de 50 semanas de Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es el precio de cierre medio de las últimas 50 semanas, calculado aquí como la media simple de los últimos 350 cierres diarios. Se usa para distinguir mercados alcistas (precio por encima) de bajistas (precio por debajo)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre la media de 50 semanas y la de 200 días?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La SMA de 200 días cubre unas 29 semanas, así que reacciona antes que la de 50 semanas. La línea de 50 semanas da menos señales y se usa sobre todo en el gráfico semanal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es la media móvil de 200 semanas el suelo de Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fue el suelo del mercado bajista de 2018, pero el precio cayó por debajo en 2020, entre 2022 y 2023 y en noviembre de 2026. Es un nivel de referencia, no una garantía."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cada cuánto se actualiza el gráfico?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada día, con el cierre diario de Bitcoin. Cada media se dibuja desde el primer día en que hay suficiente historia de precios."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const [price, x2, w200, d200] = await Promise.all(['moving_average_price', '350dma_x2', '200wma', '200dma'].map(last));
+            const usd = v => Math.round(v).toLocaleString('es-ES') + ' $';
+            const vs = v => ' (' + (price[1] >= v ? '+' : '') + ((price[1] / v - 1) * 100).toFixed(0) + '%)';
+            document.getElementById('bg-latest-ma').innerHTML =
+              'Últimos valores (' + new Date(price[0]).toISOString().slice(0, 10) + '): <strong>BTC ' + usd(price[1]) + '</strong> &middot; 50 WMA ' + usd(x2[1] / 2) + vs(x2[1] / 2) +
+              ' &middot; 200 WMA ' + usd(w200[1]) + vs(w200[1]) + ' &middot; SMA 200 días ' + usd(d200[1]) + vs(d200[1]);
+          })();
+        </script>
       </div>
 
     </section>

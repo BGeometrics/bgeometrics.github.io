@@ -3,12 +3,29 @@
 
 <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/nupl.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bitcoin NUPL Chart: Net Unrealized Profit/Loss | BGeometrics">
+  <meta property="og:description" content="Bitcoin NUPL chart with NUPL STH and LTH, updated daily: the market cycle zones and the NUPL at every top and bottom since 2013.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/nupl.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+  <link rel="alternate" hreflang="en" href="https://charts.bgeometrics.com/nupl.html">
+  <link rel="alternate" hreflang="es" href="https://charts.bgeometrics.com/es/nupl.html">
+  <link rel="alternate" hreflang="x-default" href="https://charts.bgeometrics.com/nupl.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Charts", "item": "https://charts.bgeometrics.com/"}, {"@type": "ListItem", "position": 2, "name": "Bitcoin NUPL Chart: Net Unrealized Profit/Loss", "item": "https://charts.bgeometrics.com/nupl.html"}]}</script>
+<!-- seo:end -->
 
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>Bitcoin NUPL Chart: Net Unrealized Profit/Loss | BGeometrics</title>
-  <meta content="Bitcoin NUPL: net unrealized profit or loss of the whole market. See which phase of the cycle Bitcoin is in." name="description">
+  <meta content="Bitcoin NUPL chart with NUPL STH and LTH, updated daily: the market cycle zones and the NUPL at every top and bottom since 2013." name="description">
   <meta content="NUPL (Net Unrealized Profit Loss)" name="keywords">
 
   <!-- Favicons -->
@@ -1249,33 +1266,108 @@
     <section>
       <div class="container">
         <a href="graphics/nupl.html">
-          <h5>Bitcoin NUPL (Net Unrealized Profit Loss)</h5>
+          <h1 class="h5">Bitcoin NUPL (Net Unrealized Profit/Loss)</h1>
         </a>
-        <p> 
-          It represents investor sentiment and shows what Bitcoin holders would gain or lose if they sold now. 
-          <br>
-          It is calculated by dividing the unrealized gain/loss by the market capitalization. 
-          <br>
-          Unrealized gains/losses are the subtraction of the price at which it was purchased from the value it now has in the market.
-          <br><br>
-          NUPL = (Market Cap - Realized Cap) / Market Cap
-          <br><br>
-          Historically, the periods in which this metric has been below 0 have been good times to buy BTC and whe
-          <br><br>
-          When the NUPL metric is analyzed, market analysts and BTC holders can gain insight into Bitcoin investor sentiment. 
-          <br>
-          When the NUPL is high, it indicates that a significant portion of the market is in a profit state, which could result in profit-taking or selling pressure. 
-          <br>
-          Conversely, when the NUPL is low, it suggests that most market participants are in a losing state, which could lead to more buying activity or bullish sentiment.
-          <br><br>
-          NUPL is often used in conjunction with other metrics and indicators to understand market dynamics and make informed trading decisions. Helps identify potential market highs or lows by tracking changes in investor sentiment and their impact on price movements.
-	  <br><br>
-	  <b>API:</b>
-	  <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl" target="_blank" rel="noopener noreferrer">NUPL</a> &middot;
-	  <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl-lth" target="_blank" rel="noopener noreferrer">NUPL LTH</a> &middot;
-	  <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl-sth" target="_blank" rel="noopener noreferrer">NUPL STH</a>
+        <p id="bg-latest-nupl"></p>
+        <p>
+          <strong>NUPL (Net Unrealized Profit/Loss)</strong> measures the paper profit or loss of all Bitcoin holders as a share of the market cap: NUPL = (Market Cap - Realized Cap) / Market Cap. The chart also shows <strong>NUPL STH</strong> and <strong>NUPL LTH</strong>, the same ratio for short-term holders (coins younger than 155 days) and long-term holders, and a 7-day average.
         </p>
 
+        <h2 class="h5">NUPL at every Bitcoin cycle top and bottom</h2>
+        <p>
+          Each cycle top has come with a lower NUPL than the one before, and the euphoria zone above 0.75 has not been reached since 2017:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Price top</th><th>NUPL</th><th>Following low</th><th>NUPL</th></tr></thead>
+            <tbody>
+              <tr><td>December 2013</td><td>0.79</td><td>January 2015</td><td>-0.71</td></tr>
+              <tr><td>December 2017</td><td>0.77</td><td>December 2018</td><td>-0.43</td></tr>
+              <tr><td>November 2021</td><td>0.65</td><td>November 2022</td><td>-0.32</td></tr>
+              <tr><td>October 2025</td><td>0.56</td><td>December 2026 (so far)</td><td>-0.21</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          NUPL turned negative on 4 December 2026 for the first time since January 2023. In past cycles it stayed below zero, on and off, for between three and ten months, and the bottoms have been getting shallower, as the tops have. In April 2021 NUPL peaked at 0.71 before the November price top.
+        </p>
+
+        <h2 class="h5">Bitcoin NUPL FAQ</h2>
+        <p>
+          <strong>What is Bitcoin NUPL?</strong>
+          <br>Net Unrealized Profit/Loss is the paper profit or loss of all holders as a share of the market cap: (market cap - realized cap) / market cap. At 0.5, half of the market cap is unrealized profit.
+        </p>
+        <p>
+          <strong>What does a negative NUPL mean?</strong>
+          <br>The market cap is below the realized cap: on aggregate, holders are at a loss. It happened in 2011, 2015, late 2018 to early 2019, 2022 and from 4 December 2026, in the late part of bear markets, and for a few days in March 2020.
+        </p>
+        <p>
+          <strong>What are the NUPL zones?</strong>
+          <br>Below 0 capitulation, 0 to 0.25 hope or fear, 0.25 to 0.5 optimism or anxiety, 0.5 to 0.75 belief or denial, and above 0.75 euphoria or greed. The 2021 and 2025 tops did not reach the euphoria zone.
+        </p>
+        <p>
+          <strong>How is NUPL related to MVRV?</strong>
+          <br>They use the same inputs. NUPL = 1 - 1 / MVRV, so an MVRV of 2 is a NUPL of 0.5 and an MVRV below 1 is a negative NUPL.
+        </p>
+        <p>
+          Related charts: <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="supply_in_profit.html">Supply in Profit</a> &middot; <a href="sopr.html">SOPR</a> &middot; <a href="realized_price_g.html">Realized Price</a> &middot; <a href="sth_realized_price.html">STH Realized Price</a>
+        </p>
+        <p>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl" target="_blank" rel="noopener noreferrer">NUPL</a> &middot;
+          <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl-lth" target="_blank" rel="noopener noreferrer">NUPL LTH</a> &middot;
+          <a href="https://api.bgeometrics.com/scalar.html#tag/nupl/GET/v1/nupl-sth" target="_blank" rel="noopener noreferrer">NUPL STH</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Bitcoin NUPL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net Unrealized Profit/Loss is the paper profit or loss of all holders as a share of the market cap: (market cap - realized cap) / market cap. At 0.5, half of the market cap is unrealized profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a negative NUPL mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The market cap is below the realized cap: on aggregate, holders are at a loss. It happened in 2011, 2015, late 2018 to early 2019, 2022 and from 4 December 2026, in the late part of bear markets, and for a few days in March 2020."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the NUPL zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Below 0 capitulation, 0 to 0.25 hope or fear, 0.25 to 0.5 optimism or anxiety, 0.5 to 0.75 belief or denial, and above 0.75 euphoria or greed. The 2021 and 2025 tops did not reach the euphoria zone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is NUPL related to MVRV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They use the same inputs. NUPL = 1 - 1 / MVRV, so an MVRV of 2 is a NUPL of 0.5 and an MVRV below 1 is a negative NUPL."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["nupl_data", "sth_nupl", "lth_nupl"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-nupl').innerHTML = 'Latest public values (' + date + '): <strong>NUPL ' + v[0][1].toFixed(2) + '</strong> &middot; NUPL STH ' + v[1][1].toFixed(2) + ' &middot; NUPL LTH ' + v[2][1].toFixed(2);
+          })();
+        </script>
       </div>
 
     </section>

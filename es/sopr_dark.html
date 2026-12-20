@@ -2,12 +2,25 @@
 <html lang="es">
   <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/es/sopr.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="SOPR de Bitcoin, con STH-SOPR y LTH-SOPR | BGeometrics">
+  <meta property="og:description" content="SOPR de Bitcoin con STH-SOPR y LTH-SOPR, actualizado a diario: ¿se venden las monedas con beneficio o con pérdida? Con el SOPR en cada mercado alcista y bajista.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/es/sopr.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+<!-- seo:end -->
 
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
-    <title>SOPR de Bitcoin, con STH y LTH | BGeometrics</title>
-    <meta content="SOPR de Bitcoin con STH-SOPR y LTH-SOPR. Comprueba si las monedas se venden con beneficio o con pérdida y cómo leer el nivel 1." name="description" />
+    <title>SOPR de Bitcoin, con STH-SOPR y LTH-SOPR | BGeometrics</title>
+    <meta content="SOPR de Bitcoin con STH-SOPR y LTH-SOPR, actualizado a diario: ¿se venden las monedas con beneficio o con pérdida? Con el SOPR en cada mercado alcista y bajista." name="description" />
     <meta content="Bitcoin SOPR chart updated daily with STH-SOPR and LTH-SOPR. See whether coins are being sold at a profit or at a loss and how to read SOPR = 1." name="keywords" />
 
     <!-- Favicons -->
@@ -1321,63 +1334,120 @@
 
       </div>
     </section>
-  <br>
-  
+    <br>
     <section>
       <div class="container">
         <a href="graphics/sopr.html">
-          <h5>Bitcoin SOPR (Spent Output Profit Ratio)</h5>
+          <h1 class="h5">SOPR de Bitcoin (Spent Output Profit Ratio)</h1>
         </a>
-        <p> 
-	SOPR, STH-SOPR (Short Term Hodler SOPR) y LTH-SOPR (Long Term Hodler SOPR), representan las gananacias o pérdidas realizadas y ofrecen información valiosa sobre el comportamiento de los inversores y el sentimiento del mercado.
-
-	<br>Estos índices ofrecen una visión matizada de la dinámica de pérdidas y ganancias, arrojando luz sobre las motivaciones de los inversores tanto a corto como a largo plazo.
+        <p id="bg-latest-sopr"></p>
+        <p>
+          El <strong>SOPR (Spent Output Profit Ratio) de Bitcoin</strong> mide si las monedas movidas cada día on-chain se vendieron con beneficio o con pérdida. Cada salida gastada se valora al precio del día en que se gastó y al del día en que se creó: <strong>SOPR = valor al precio de gasto / valor al precio de creación</strong>. El gráfico muestra también el <strong>STH-SOPR</strong> (monedas con menos de 155 días) y el <strong>LTH-SOPR</strong> (más de 155 días).
         </p>
 
-        <div class="row">
-          <div class="col-lg-6">
-            <ul>
-              <li>
-                <strong>SOPR:</strong>
-                <p>
-                  SOPR sirve como indicador clave al revelar el BTC gastado en ganancias o pérdidas durante el último día.
-	          <br>La fórmula compara el precio de venta de Bitcoin con su costo de adquisición, determinando si la transacción genera una ganancia o una pérdida.
-	          <br>Los valores superiores a 1 indican que más inversores están vendiendo con beneficios.
-	          <br>Valores inferiores a 1 sugieren que más inversores están vendiendo con pérdidas.
-                </p>
-              </li>
-              <li>
-                <strong>STH-SOPR (SOPR Hodler a corto plazo):</strong>
-		<p> 
-		  STH-SOPR se centra específicamente en inversores a corto plazo, definidos como aquellos que han gastado o transferido bitcoins en los últimos 155 días.
-		  <br>Este índice mide las ganancias de BTC de los inversores a corto plazo y proporciona información sobre la dinámica de las ganancias dentro de este grupo de inversores específico.
-		  <br>Valores superiores a 1 significan que más inversores a corto plazo están vendiendo con beneficios.
-		  <br>Valores inferiores a 1 indican que más inversores a corto plazo están vendiendo con pérdidas.
-		</p>
-	      </li>
-	      <li>
-		<strong>LTH-SOPR (SOPR Hodler a largo plazo):</strong>
-		<p>LTH-SOPR, por otro lado, se dirige a inversores a largo plazo que han mantenido sus bitcoins durante más de 155 días.
-		<br>Al igual que STH-SOPR, LTH-SOPR indica las ganancias de BTC de los inversores a largo plazo.
-		<br>Un valor mayor que 1 implica que más inversores a largo plazo están vendiendo con ganancias.
-		<br>Un valor inferior a 1 sugiere que más inversores a largo plazo están vendiendo con pérdidas.
-	      </li>
-	    </ul>
-	  </div>
-	</div>
-	<p>
-    Los valores altos de SOPR en todos los ámbitos pueden indicar un sentimiento alcista general, lo que indica que una parte significativa del mercado está vendiendo con ganancias.
-	  <br>Las fluctuaciones en STH-SOPR y LTH-SOPR pueden proporcionar información sobre los respectivos comportamientos de obtención de beneficios de los inversores a corto y largo plazo.
-	  <br>Contrastar SOPR con STH-SOPR y LTH-SOPR permite una comprensión más detallada de la dinámica de ganancias dentro de grupos de inversores específicos.
-	</p>
-	<p>
-	  SOPR, STH-SOPR y LTH-SOPR ofrecen colectivamente una visión multifacética de la dinámica de pérdidas y ganancias en el mercado de Bitcoin.
-	  <br>Al analizar el comportamiento de los inversores en función de sus períodos de tenencia, estos índices brindan a los analistas y comerciantes información valiosa para navegar las complejidades del panorama de las criptomonedas.
-	  <br>A medida que Bitcoin continúa madurando, estas métricas sirven como herramientas valiosas para comprender el sentimiento del mercado y tomar decisiones de inversión informadas.
-	</p>
+        <h2 class="h5">El SOPR en mercados alcistas y bajistas</h2>
+        <p>
+          Porcentaje de días con la media de 7 días del SOPR por encima de 1, por año:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Años alcistas</th><th>SOPR por encima de 1</th><th>Años bajistas</th><th>SOPR por encima de 1</th></tr></thead>
+            <tbody>
+              <tr><td>2017</td><td>97% de los días</td><td>2015</td><td>25% de los días</td></tr>
+              <tr><td>2020</td><td>82%</td><td>2018</td><td>30%</td></tr>
+              <tr><td>2021</td><td>78%</td><td>2022</td><td>15%</td></tr>
+              <tr><td>2024</td><td>95%</td><td>2026</td><td>34%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          En 2026 el SOPR pasó la mayor parte del año justo por debajo de 1, con subidas cortas por encima entre abril y octubre. En diciembre de 2026 el SOPR de 7 días promedió 0,96, la media mensual más baja del año, porque se vendieron más monedas con pérdida.
+        </p>
+        <p>
+          <strong>Guía completa (en inglés):</strong> <a href="https://bgeometrics.com/blog/2026-10-bitcoin-sopr-explained/">Bitcoin SOPR Explained</a>, con el SOPR en cada mercado alcista y bajista desde 2012 y una prueba del SOPR = 1 como señal de compra.
+        </p>
 
-        <p>¿Se puede operar con el SOPR? <a href="https://bgeometrics.com/lab/">BG Lab</a> hace backtesting de reglas de trading on-chain de Bitcoin basadas en SOPR, MVRV y otras métricas, validadas con datos que nunca vieron.</p>
+        <h2 class="h5">Preguntas frecuentes sobre el SOPR</h2>
+        <p>
+          <strong>¿Qué significa un SOPR de Bitcoin por encima de 1?</strong>
+          <br>De media, las monedas gastadas ese día se vendieron más caras de lo que se compraron: el mercado está realizando beneficios.
+        </p>
+        <p>
+          <strong>¿Qué significa un SOPR por debajo de 1?</strong>
+          <br>De media, las monedas gastadas ese día se vendieron con pérdida. Las lecturas por debajo de 1 durante semanas son típicas de mercados bajistas y fases de capitulación.
+        </p>
+        <p>
+          <strong>¿Por qué es importante el SOPR = 1?</strong>
+          <br>En mercados alcistas los holders no quieren vender a precio de compra, así que el SOPR rebota en 1 y actúa como soporte. En mercados bajistas salen a precio de compra, así que el SOPR es rechazado en 1 y actúa como resistencia. Recuperar el 1 tras un periodo largo por debajo ha sido una señal temprana de cambio de tendencia.
+        </p>
+        <p>
+          <strong>¿Qué diferencia hay entre SOPR, STH-SOPR y LTH-SOPR?</strong>
+          <br>El SOPR incluye todas las salidas gastadas. El STH-SOPR solo las monedas con menos de 155 días, que reaccionan rápido al precio, y el LTH-SOPR solo las de más de 155 días, cuyo gasto suele marcar distribución cerca de los techos.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="sth_sopr.html">STH SOPR</a> &middot; <a href="lth_sopr.html">LTH SOPR</a> &middot; <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="nupl.html">NUPL</a> &middot; <a href="realized_profit_loss_ratio.html">Ratio de beneficio/pérdida realizada</a>
+        </p>
+        <p>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/sopr/GET/v1/sopr" target="_blank" rel="noopener noreferrer">SOPR</a> &middot;
+          <a href="https://api.bgeometrics.com/scalar.html#tag/sopr/GET/v1/lth-sopr" target="_blank" rel="noopener noreferrer">LTH SOPR</a> &middot;
+          <a href="https://api.bgeometrics.com/scalar.html#tag/sopr/GET/v1/sth-sopr" target="_blank" rel="noopener noreferrer">STH SOPR</a>
+        </p>
+        <p>
+          ¿Se puede operar con el SOPR? <a href="https://bgeometrics.com/lab/">BG Lab</a> prueba reglas de trading on-chain de Bitcoin basadas en SOPR, MVRV y otras métricas, validadas con datos que no vieron.
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué significa un SOPR de Bitcoin por encima de 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De media, las monedas gastadas ese día se vendieron más caras de lo que se compraron: el mercado está realizando beneficios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significa un SOPR por debajo de 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De media, las monedas gastadas ese día se vendieron con pérdida. Las lecturas por debajo de 1 durante semanas son típicas de mercados bajistas y fases de capitulación."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué es importante el SOPR = 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En mercados alcistas los holders no quieren vender a precio de compra, así que el SOPR rebota en 1 y actúa como soporte. En mercados bajistas salen a precio de compra, así que el SOPR es rechazado en 1 y actúa como resistencia. Recuperar el 1 tras un periodo largo por debajo ha sido una señal temprana de cambio de tendencia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre SOPR, STH-SOPR y LTH-SOPR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El SOPR incluye todas las salidas gastadas. El STH-SOPR solo las monedas con menos de 155 días, que reaccionan rápido al precio, y el LTH-SOPR solo las de más de 155 días, cuyo gasto suele marcar distribución cerca de los techos."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["sopr_data", "sth_sopr", "lth_sopr"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-sopr').innerHTML = 'Últimos valores públicos (' + date + '): <strong>SOPR ' + v[0][1].toFixed(3).replace('.', ',') + '</strong> &middot; STH-SOPR ' + v[1][1].toFixed(3).replace('.', ',') + ' &middot; LTH-SOPR ' + v[2][1].toFixed(3).replace('.', ',');
+          })();
+        </script>
       </div>
+
     </section>
 
   </main><!-- End #main -->

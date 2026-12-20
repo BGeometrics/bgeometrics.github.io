@@ -3,12 +3,25 @@
 
 <head>
   <link rel="canonical" href="https://charts.bgeometrics.com/sth_realized_price.html">
+  <!-- seo:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BGeometrics">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bitcoin Short-Term Holder Realized Price (STH Cost Basis) | BGeometrics">
+  <meta property="og:description" content="Bitcoin STH realized price: the cost basis of coins held under 155 days, updated daily, with 1-month and 3-month versions and the discount in every bear market since 2012.">
+  <meta property="og:url" content="https://charts.bgeometrics.com/sth_realized_price.html">
+  <meta property="og:image" content="https://charts.bgeometrics.com/assets/img/og/bgeometrics-charts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BGeometrics">
+<!-- seo:end -->
 
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>BTC STH Realized Price: Short-Term Holder Cost | BGeometrics</title>
-  <meta content="Bitcoin STH realized price: average cost basis of short-term holders, often watched as support or resistance for the BTC price." name="description">
+  <title>Bitcoin Short-Term Holder Realized Price (STH Cost Basis) | BGeometrics</title>
+  <meta content="Bitcoin STH realized price: the cost basis of coins held under 155 days, updated daily, with 1-month and 3-month versions and the discount in every bear market since 2012." name="description">
   <meta content="STH Realized Price" name="keywords">
 
   <!-- Favicons -->
@@ -1249,19 +1262,115 @@
     <section>
       <div class="container">
         <a href="graphics/sth_realized_price.html">
-          <h5>Bitcoin Short Term Hodler Realized Price</h5>
+          <h1 class="h5">Bitcoin Short-Term Holder Realized Price (STH Cost Basis)</h1>
         </a>
-        <p> 
-          STH Realized Price are investors in the world of Bitcoin who maintain their assets for a period of less than 155 days.
-	  <br><br>Unlike long-term 'Hodlers', who intend to hold their cryptocurrencies for extended periods, STHs seek to take advantage of short-term price fluctuations in the market, they are more price sensitive than LTHs.
-	  <br><br>The graph shows the market price of BTC and the price at which these investors acquired the bitcoins (Realized Price).
-	  <br><br>STH are known for their willingness to enter and exit the Bitcoin market in relatively short periods, based on rapid changes in price.
-	  <br><br>Historically, when the STH realized (acquisition) price crosses the market price from above to below, that is, it becomes worth less, it indicates a bullish period, the STH are in profits and causes FOMO and when the cross is from below to above It shows that they are entering a bearish period, they are in losses and there are many sales of BTC.
-	  <br><br>In short, the Short Term Hodler in Bitcoin is an active player in the market, taking advantage of short-term profit opportunities while managing the risks associated with cryptocurrency market volatility."
-	  <br><br>
-	  <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/realized-price/GET/v1/sth-realized-price" target="_blank" rel="noopener noreferrer">Full endpoint documentation &rarr;</a>
+        <p id="bg-latest-sth"></p>
+        <p>
+          The <strong>short-term holder (STH) realized price</strong> is the average price at which the bitcoin held for less than 155 days last moved: the <strong>cost basis</strong> of recent buyers. When the price is above it, the average recent buyer is in profit; when it is below, the average recent buyer is at a loss.
         </p>
 
+        <h2 class="h5">How to read the chart</h2>
+        <ul>
+          <li><strong>STH Realized Price</strong>: cost basis of coins younger than 155 days.</li>
+          <li><strong>STH 1m and STH 3m</strong>: the same calculation for coins that moved in the last 30 and 90 days, which react sooner.</li>
+          <li><strong>STH Momentum</strong>: the price minus the STH realized price. Above zero, recent buyers are in profit.</li>
+        </ul>
+
+        <h2 class="h5">Bitcoin and the STH realized price since 2012</h2>
+        <p>
+          Since 2012, Bitcoin has traded above the short-term holder realized price on 59% of days. Bull markets stay mostly above it and bear markets spend months below it. The deepest discounts in each bear market:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Period below the STH realized price</th><th>Lowest price vs STH realized price</th></tr></thead>
+            <tbody>
+              <tr><td>August 2014 to June 2015</td><td>-49%</td></tr>
+              <tr><td>March 2018 to March 2019</td><td>-38%</td></tr>
+              <tr><td>March 2020 (short)</td><td>-40%</td></tr>
+              <tr><td>April 2022 to January 2023</td><td>-41%</td></tr>
+              <tr><td>October 2025 to August 2026</td><td>-31%</td></tr>
+              <tr><td>Since November 2026 (so far)</td><td>-36%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Getting back above the line after a long period below it came at the start of the October 2015, March 2019, April 2020 and January 2023 rallies. In 2026 the price recovered it on 19 August and lost it again on 4 November. At the tops the premium over the STH realized price has been shrinking: 2.8 times in 2013, 2.4 in 2017, 1.8 in 2021 and 1.2 in 2025.
+        </p>
+
+        <h2 class="h5">Short-term holder realized price FAQ</h2>
+        <p>
+          <strong>What is the Bitcoin short-term holder realized price?</strong>
+          <br>It is the average price at which the coins held for less than 155 days last moved on-chain: the cost basis of recent buyers. It is also called the STH cost basis.
+        </p>
+        <p>
+          <strong>Why 155 days?</strong>
+          <br>Coins that have not moved for about 155 days become much less likely to be spent. The threshold separates short-term holders, who react to price, from long-term holders.
+        </p>
+        <p>
+          <strong>Is the STH realized price support or resistance?</strong>
+          <br>In bull markets the price has tended to bounce on it, because recent buyers defend their entry price. In bear markets it has acted as resistance, because recent buyers sell when they get back to break-even.
+        </p>
+        <p>
+          <strong>What is the difference with the realized price?</strong>
+          <br>The realized price averages the last-moved price of every bitcoin. The STH realized price only uses coins held for less than 155 days, so it follows the market price much more closely.
+        </p>
+        <p>
+          Related charts: <a href="lth_realized_price.html">LTH Realized Price</a> &middot; <a href="realized_price_g.html">Realized Price</a> &middot; <a href="sth_mvrv.html">STH MVRV</a> &middot; <a href="sth_sopr.html">STH SOPR</a> &middot; <a href="moving_average.html">Moving Averages</a>
+        </p>
+        <p>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/realized-price/GET/v1/sth-realized-price" target="_blank" rel="noopener noreferrer">STH Realized Price</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Bitcoin short-term holder realized price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the average price at which the coins held for less than 155 days last moved on-chain: the cost basis of recent buyers. It is also called the STH cost basis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why 155 days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Coins that have not moved for about 155 days become much less likely to be spent. The threshold separates short-term holders, who react to price, from long-term holders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the STH realized price support or resistance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In bull markets the price has tended to bounce on it, because recent buyers defend their entry price. In bear markets it has acted as resistance, because recent buyers sell when they get back to break-even."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference with the realized price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The realized price averages the last-moved price of every bitcoin. The STH realized price only uses coins held for less than 155 days, so it follows the market price much more closely."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["sth_realized_price", "sth_realized_price_btc_price"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-sth').innerHTML = 'Latest public value (' + date + '): <strong>STH realized price $' + Math.round(v[0][1]).toLocaleString('en-US') + '</strong>';
+          })();
+        </script>
       </div>
 
     </section>
