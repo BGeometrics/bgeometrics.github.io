@@ -23,6 +23,7 @@ pages-links|Bitcoin Resources and Tools|All BGeometrics tools on one page: chart
 pages-contact|Contact|Contact BGeometrics with questions about the Bitcoin charts, the API or your subscription.
 donation|Donate|Support BGeometrics and help keep the Bitcoin on-chain charts open to everyone.
 # --- Price ---
+moving_average|Bitcoin 50 Week Moving Average Chart: 200 Week & 200 Day SMA|Bitcoin 50 week moving average (50 WMA) chart with the 200 week, 200 day and 50 day SMA, updated daily, and what happened after each weekly close below the 50 WMA.
 bitcoin_price_usd_g|Bitcoin Price History Chart in USD|Bitcoin price history in US dollars on one chart. Follow how BTC has evolved over the years.
 btc_price|Bitcoin and Ethereum Price Chart|Compare the Bitcoin and Ethereum prices in US dollars on the same chart.
 ohlc|Bitcoin Daily Candlestick Chart (OHLC)|Bitcoin daily candlestick chart with open, high, low, close and volume, plus technical analysis tools.

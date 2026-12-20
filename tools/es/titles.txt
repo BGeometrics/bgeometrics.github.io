@@ -22,7 +22,7 @@ ohlc|Velas diarias de Bitcoin (OHLC)|Gráfico de velas diarias de Bitcoin con ap
 ohlc_7d|Velas semanales de Bitcoin (OHLC)|Gráfico de velas semanales de Bitcoin con apertura, máximo, mínimo, cierre y volumen para ver la tendencia de fondo.
 ohlc_4h|Velas de 4 horas de Bitcoin (OHLC)|Gráfico de velas de 4 horas de Bitcoin con volumen y medias móviles de 10 y 20 periodos.
 ohlc_1m|Precio de Bitcoin en vivo: velas de 10 minutos|Precio de Bitcoin en vivo con velas de 10 minutos del par BTCUSDT de Binance.
-moving_average|Medias móviles de Bitcoin: 50 semanas y 200 días|Medias móviles de Bitcoin en un gráfico: 50 semanas, 200 días, 200 semanas y las líneas del Pi Cycle. Compáralas con el precio.
+moving_average|Media móvil de 50 semanas de Bitcoin: 200 semanas y 200 días|Gráfico de la media móvil de 50 semanas de Bitcoin (50 WMA) con las de 200 semanas, 200 y 50 días, actualizado a diario, y qué pasó tras cada cierre semanal bajo la 50 WMA.
 capitalization|Capitalización de Bitcoin: de mercado y realizada|Capitalización de mercado de Bitcoin junto a la realizada, la de inversores y la térmica. Entiende qué mide cada una.
 bitcoin_price_usd_day_g|Precio de Bitcoin un día como hoy|Cuánto valía Bitcoin un día como hoy en cada año de su historia.
 bitcoin_monthly_history|Rentabilidad mensual de Bitcoin por año|Tabla con la rentabilidad de Bitcoin mes a mes y año a año, para detectar patrones estacionales.

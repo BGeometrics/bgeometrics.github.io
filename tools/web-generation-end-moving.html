@@ -2,25 +2,127 @@
     <section>
       <div class="container">
         <a href="graphics/moving_average.html">
-          <h5>Bitcoin Simple Moving Average Price</h5>
+          <h1 class="h5">Bitcoin 50 Week Moving Average, 200 Week and 200 Day SMA</h1>
         </a>
-        <p> 
-	  Moving averages are a tool to perform technical analysis of an asset like bitcoin. They allow BTC price data to be smoothed and help identify underlying trends and make pattern identification easier.
-	  <br><br>
-	  If the moving average is sloping upward, it indicates an uptrend.
-	  <br>
-          If it slopes downward, it indicates a bearish trend.
-	  <br><br>
-          Bitcoin is an asset that has historically followed the trend and the moving average (SMA) that has given the best performance since 2015 to date is the 40-day one.
-	  <br><br>
-	  Crosses between moving averages are used to identify bullish and bearish periods, a cross of a short-term moving average that crosses above a long-term moving average indicates the beginning of a bullish period and suggests a buying opportunity, therefore On the contrary, a crossing of a short-term moving average that crosses below a long-term moving average indicates a bearish period and suggests a selling opportunity.
-	  <br><br>
-          There are two crosses that are most followed by traders: the 50 and 200 SMA for medium-term trends and the 10 and 20 SMA for short-term trends.
-	  <br><br>
-          The Bitcoin 50 week moving average (50 WMA, equivalent to the 350-day SMA) is one of the most watched long-term trend lines: in bull markets BTC price tends to hold above it, and a weekly close below the 50 week moving average has historically marked the transition into bear markets. The 200 week moving average (200 WMA) has acted as the floor of every bitcoin cycle.
-	  <br><br>
-          In the bitcoin world there is an interesting crossing called the Pi cycle where the crossings of the 111 SMA and the 365x2 SMA are followed.
+        <p id="bg-latest-ma"></p>
+        <p>
+          This chart shows the <strong>Bitcoin price</strong> with its main simple moving averages (SMA): the <strong>50 week moving average</strong>
+          (50 WMA, the average of the last 350 daily closes), the <strong>200 week moving average</strong> (200 WMA), the 50, 200 and 365 day SMAs,
+          short-term averages (10, 20 and 40 days) and the two lines of the Pi Cycle indicator. All are calculated from daily closes and updated every day.
         </p>
+
+        <h2 class="h5">How to read the chart</h2>
+        <ul>
+          <li><strong>50 WMA</strong>: the long-term trend line most traders watch. In bull markets the price tends to stay above it; a weekly close below it has often marked the start of a bear market.</li>
+          <li><strong>200 WMA</strong>: a very slow average, about four years of prices. For most of Bitcoin's history it was the floor of each cycle.</li>
+          <li><strong>50 SMA and 200 SMA</strong> (days): when the 50 day crosses above the 200 day it is called a golden cross; when it crosses below, a death cross.</li>
+          <li><strong>111 SMA and 350 SMA x2</strong>: the Pi Cycle lines. The 111 day crossing above the doubled 350 day has coincided with past cycle tops.</li>
+          <li>Click a name in the legend to show or hide each average.</li>
+        </ul>
+
+        <h2 class="h5">What happened after Bitcoin lost the 50 week moving average</h2>
+        <p>
+          Since 2013, Bitcoin has closed above its 50 week moving average on 66% of days. Weekly closes below it, and what followed in the next 12 months:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Weekly close below the 50 WMA</th><th>Lowest price in the next 12 months</th></tr></thead>
+            <tbody>
+              <tr><td>August 2014</td><td>-65%</td></tr>
+              <tr><td>May 2018</td><td>-57%</td></tr>
+              <tr><td>December 2021 and January 2022</td><td>-67%</td></tr>
+              <tr><td>November 2025</td><td>-38%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The signal also failed: the drops below the 50 WMA in late 2019, March 2020 and July 2021 were followed by new all-time highs within about a year.
+          Reclaiming the line has been a better sign. Weekly closes back above it in October 2015, May 2019, May 2020 and March 2023 were followed by gains
+          of between 55% and more than 250% over the next year. In 2026 the price recovered the 50 WMA in September and lost it again in November.
+        </p>
+
+        <h2 class="h5">The 200 week moving average is no longer a floor</h2>
+        <p>
+          From 2016, when this series starts, until 2020 the price never closed a day below the 200 week moving average. It fell below it for a few days in March 2020, for most of the time between
+          June 2022 and March 2023, when the low was 34% under the line, and again from 14 November 2026. Treat the 200 WMA as a level where
+          past bear markets slowed down, not as a price that cannot be broken.
+        </p>
+
+        <h2 class="h5">Bitcoin moving averages FAQ</h2>
+        <p>
+          <strong>What is the Bitcoin 50 week moving average?</strong>
+          <br>It is the average closing price of the last 50 weeks, calculated here as the simple average of the last 350 daily closes. It is used to tell bull markets (price above) from bear markets (price below).
+        </p>
+        <p>
+          <strong>What is the difference between the 50 week and the 200 day moving average?</strong>
+          <br>The 200 day SMA covers about 29 weeks, so it reacts sooner than the 50 week average. The 50 week line gives fewer signals and is mostly used on the weekly chart.
+        </p>
+        <p>
+          <strong>Is the 200 week moving average the Bitcoin bottom?</strong>
+          <br>It held as the floor of the 2018 bear market, but the price fell below it in 2020, in 2022 to 2023 and in November 2026. It is a reference level, not a guarantee.
+        </p>
+        <p>
+          <strong>How often is the chart updated?</strong>
+          <br>Every day, with the daily close of Bitcoin. Each average is drawn from the first day for which there is enough price history.
+        </p>
+        <p>
+          Related charts: <a href="mayer_multiple.html">Mayer Multiple</a> &middot; <a href="pi_cycle.html">Pi Cycle Top</a> &middot;
+          <a href="realized_price_g.html">Realized Price</a> &middot; <a href="sth_realized_price.html">STH Realized Price</a> &middot;
+          <a href="dashboard_trend.html">Trend dashboard</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Bitcoin 50 week moving average?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the average closing price of the last 50 weeks, calculated here as the simple average of the last 350 daily closes. It is used to tell bull markets (price above) from bear markets (price below)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the 50 week and the 200 day moving average?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 200 day SMA covers about 29 weeks, so it reacts sooner than the 50 week average. The 50 week line gives fewer signals and is mostly used on the weekly chart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 200 week moving average the Bitcoin bottom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It held as the floor of the 2018 bear market, but the price fell below it in 2020, in 2022 to 2023 and in November 2026. It is a reference level, not a guarantee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is the chart updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every day, with the daily close of Bitcoin. Each average is drawn from the first day for which there is enough price history."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const [price, x2, w200, d200] = await Promise.all(['moving_average_price', '350dma_x2', '200wma', '200dma'].map(last));
+            const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+            const vs = v => ' (' + (price[1] >= v ? '+' : '') + ((price[1] / v - 1) * 100).toFixed(0) + '%)';
+            document.getElementById('bg-latest-ma').innerHTML =
+              'Latest values (' + new Date(price[0]).toISOString().slice(0, 10) + '): <strong>BTC ' + usd(price[1]) + '</strong> &middot; 50 WMA ' + usd(x2[1] / 2) + vs(x2[1] / 2) +
+              ' &middot; 200 WMA ' + usd(w200[1]) + vs(w200[1]) + ' &middot; 200 day SMA ' + usd(d200[1]) + vs(d200[1]);
+          })();
+        </script>
       </div>
 
     </section>
