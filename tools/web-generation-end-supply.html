@@ -1,30 +1,109 @@
-  <br>
-  
+    <br>
     <section>
       <div class="container">
         <a href="graphics/supply_in_profit.html">
-          <h5>Bitcoin Supply in Profit and Loss</h5>
+          <h1 class="h5">Bitcoin Supply in Profit and Loss (%)</h1>
         </a>
-        <p> 
-          It is a bitcoin metric that helps measure market sentiment and investor behavior.
-	  <br><br>
-          This metric measures the amount of BTC that is currently in profit or loss based on the price at which each bitcoin last moved.
-	  <br><br>
-          Bid in Profit represents the amount of bitcoin whose last moved price (also known as the "realized price") is lower than the current market price. If the current market price is higher than the price at which the bitcoin was last transacted, it is considered to be in profit.
-	  <br><br>
-          Bid in Loss is the amount of bitcoin whose last moved price is higher than the current market price. If the current market price is lower than the price at which the bitcoin was last transacted, it is considered to be in loss.
-	  <br><br>
-          The metric is an indicator of market sentiment. A high bid in profit can indicate that many holders are in profit, which could lead to selling pressure as investors look to take their profits. Conversely, a high supply at a loss could suggest a capitulation phase where many holders are underwater and might sell to cut losses.
-	  <br><br>
-          Investors and traders use this metric to assess potential market moves:
-	  <br>
-          - High supply at a profit: This could mean that there is potential selling pressure in the future, as investors may decide to take profits.
-	  <br>
-          - High supply at a loss: This could suggest a potential bottom or consolidation phase, where selling pressure has run dry.
-	  <br><br>
-	  <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/bitcoin-supply/GET/v1/supply-in-profit-pct" target="_blank" rel="noopener noreferrer">Full endpoint documentation &rarr;</a>
+        <p id="bg-latest-sip"></p>
+        <p>
+          This chart shows the <strong>percentage of the Bitcoin supply in profit</strong>: the coins whose price on the day they last moved is below the current price. The rest of the supply is <strong>in loss</strong>. It tells how many holders could sell today with a gain, which shapes selling pressure near tops and capitulation near bottoms.
         </p>
+
+        <h2 class="h5">Supply in profit at Bitcoin tops and bottoms</h2>
+        <p>
+          Every cycle top since 2013 came with about 99% of the supply in profit. The bottoms are where the cycles differ:
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Bear market low</th><th>Supply in profit</th></tr></thead>
+            <tbody>
+              <tr><td>January 2015</td><td>40% (36% in August 2015)</td></tr>
+              <tr><td>December 2018</td><td>40%</td></tr>
+              <tr><td>March 2020</td><td>42%</td></tr>
+              <tr><td>November 2022</td><td>45%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          In December 2026 the supply in profit fell below 40%, a level only seen near the 2015 and 2018 lows. Readings of 45% or less have come near the end of past bear markets, but the timing varied: in 2015 the supply in profit stayed below 50% on and off for nine months.
+        </p>
+
+        <h2 class="h5">Supply in profit FAQ</h2>
+        <p>
+          <strong>What is the Bitcoin supply in profit?</strong>
+          <br>It is the percentage of all bitcoin whose price on the day it last moved is lower than the current price. The rest, 100% minus that value, is the supply in loss.
+        </p>
+        <p>
+          <strong>What does a high supply in profit mean?</strong>
+          <br>Above 95% most holders are in profit, which happens in strong rallies and around cycle tops, when profit-taking grows. It can stay that high for months, so it is not a timing signal on its own.
+        </p>
+        <p>
+          <strong>What does a supply in profit below 50% mean?</strong>
+          <br>More than half of all bitcoin is worth less than when it last moved. Since 2014 it stayed below 50% for weeks only in 2014 to 2015, late 2018 to early 2019, November 2022 and late 2026, all late in bear markets, plus a few days in March 2020.
+        </p>
+        <p>
+          <strong>How is it calculated?</strong>
+          <br>Each unspent output (UTXO) is compared with the Bitcoin price on the day it was created. Outputs created below the current price count as in profit.
+        </p>
+        <p>
+          Related charts: <a href="nupl.html">NUPL</a> &middot; <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="realized_price_g.html">Realized Price</a> &middot; <a href="sth_realized_price.html">STH Realized Price</a> &middot; <a href="distribution_realized_price.html">URPD</a>
+        </p>
+        <p>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/bitcoin-supply/GET/v1/supply-in-profit-pct" target="_blank" rel="noopener noreferrer">Supply in Profit (%)</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Bitcoin supply in profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the percentage of all bitcoin whose price on the day it last moved is lower than the current price. The rest, 100% minus that value, is the supply in loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a high supply in profit mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Above 95% most holders are in profit, which happens in strong rallies and around cycle tops, when profit-taking grows. It can stay that high for months, so it is not a timing signal on its own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a supply in profit below 50% mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "More than half of all bitcoin is worth less than when it last moved. Since 2014 it stayed below 50% for weeks only in 2014 to 2015, late 2018 to early 2019, November 2022 and late 2026, all late in bear markets, plus a few days in March 2020."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is it calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each unspent output (UTXO) is compared with the Bitcoin price on the day it was created. Outputs created below the current price count as in profit."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["profit_loss"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            document.getElementById('bg-latest-sip').innerHTML = 'Latest public value (' + date + '): <strong>' + v[0][1].toFixed(1) + '% of the supply in profit</strong> &middot; ' + (100 - v[0][1]).toFixed(1) + '% in loss';
+          })();
+        </script>
       </div>
+
     </section>
 
   </main><!-- End #main -->

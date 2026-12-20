@@ -50,13 +50,15 @@ rsi|Bitcoin RSI Chart: 14 Days and 14 Weeks|Bitcoin RSI (relative strength index
 power_law|Bitcoin Power Law Chart|Bitcoin power law model with its support and resistance bands against the actual BTC price.
 choppiness|Bitcoin Choppiness Index Chart (14-Day)|Bitcoin Choppiness Index: see whether the market is trending or moving sideways.
 # --- On-chain valuation ---
+sopr|Bitcoin SOPR Chart: STH-SOPR and LTH-SOPR, Updated Daily|Bitcoin SOPR (Spent Output Profit Ratio) chart with STH-SOPR and LTH-SOPR: are coins sold at a profit or a loss? With SOPR in every bull and bear market.
+mvrv|MVRV Z-Score Chart for Bitcoin, Live and Updated Daily|Bitcoin MVRV Z-Score chart updated daily, with STH and LTH versions and the Z-Score at every cycle top and bottom since 2013. Negative again in December 2026.
 realized_price_g|Bitcoin Realized Price Chart, With Delta Price|Bitcoin realized price, delta price and True Market Mean against the market price. See the average cost basis of BTC holders.
 terminal_price|Bitcoin Terminal Price Chart|Bitcoin terminal price, calculated from coin days destroyed and used as a reference for cycle tops.
-sth_realized_price|BTC STH Realized Price: Short-Term Holder Cost|Bitcoin STH realized price: average cost basis of short-term holders, often watched as support or resistance for the BTC price.
+sth_realized_price|Bitcoin Short-Term Holder Realized Price (STH Cost Basis)|Bitcoin STH realized price: the cost basis of coins held under 155 days, updated daily, with 1-month and 3-month versions and the discount in every bear market since 2012.
 lth_realized_price|BTC LTH Realized Price: Long-Term Holder Cost|Bitcoin LTH realized price: average cost basis of long-term holders, a reference level at market bottoms.
 sth_mvrv|Bitcoin STH MVRV Chart: Short-Term Holders|Bitcoin STH MVRV: unrealized profit or loss of short-term holders compared with their cost basis.
 lth_mvrv|Bitcoin LTH MVRV Chart: Long-Term Holders|Bitcoin LTH MVRV: unrealized profit or loss of long-term holders compared with their cost basis.
-nupl|Bitcoin NUPL Chart: Net Unrealized Profit/Loss|Bitcoin NUPL: net unrealized profit or loss of the whole market. See which phase of the cycle Bitcoin is in.
+nupl|Bitcoin NUPL Chart: Net Unrealized Profit/Loss|Bitcoin NUPL chart with NUPL STH and LTH, updated daily: the market cycle zones and the NUPL at every top and bottom since 2013.
 aviv|Bitcoin AVIV Ratio Chart|Bitcoin AVIV ratio: active cap divided by investor cap. An alternative to MVRV focused on the coins that actually move.
 nvts_bg|Bitcoin NVT Signal Chart With Dynamic Range|Bitcoin NVT Signal with dynamic range bands: market cap compared with the dollar value moved on-chain.
 distribution_realized_price|Bitcoin Realized Price Distribution (URPD)|BTC URPD chart (UTXO realized price distribution): how many bitcoin last moved at each price. Find support and resistance zones.
@@ -70,7 +72,7 @@ nrpl|Bitcoin Net Realized Profit/Loss (NRPL) Chart|Bitcoin net realized profit/l
 realized_profit_loss_ratio|Bitcoin Realized Profit/Loss Ratio Chart|BTC realized profit/loss ratio: realized profits divided by realized losses. See whether selling at a gain or at a loss dominates.
 realized_profit_loss_lth_sth|Bitcoin Realized Profit and Loss by LTH and STH|Profit and loss realized each day by Bitcoin long-term holders (LTH) and short-term holders (STH).
 net_capital_flow|Bitcoin Net Capital Flow Chart|On-chain estimate of the dollars flowing into or out of Bitcoin: net realized profit plus new coin issuance.
-supply_in_profit|Bitcoin Supply in Profit and Loss Chart (%)|Percentage of the Bitcoin supply in profit and in loss, based on the price at which each coin last moved.
+supply_in_profit|Bitcoin Supply in Profit and Loss Chart (%)|Percentage of the Bitcoin supply in profit and in loss, updated daily, with the readings at every cycle top and bottom since 2013.
 supply_lth_sth|Bitcoin Supply Held by Long and Short-Term Holders|How much BTC long-term holders (LTH) and short-term holders (STH) own, and how their share of the supply changes.
 supply_retention|Bitcoin Supply Retention Rate Chart|How much of the Bitcoin supply has not moved after 1 month, 6 months, 1 year or 2 years.
 holder_conviction_index|Bitcoin Holder Conviction Index|A 0-100 index that sums up Bitcoin holder conviction: retention, spending pressure and long-term positioning.

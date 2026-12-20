@@ -45,9 +45,9 @@ choppiness|Choppiness Index de Bitcoin (14 días)|Choppiness Index de Bitcoin: i
 # --- Valoración on-chain ---
 realized_price_g|Precio realizado de Bitcoin y precio delta|Precio realizado de Bitcoin, precio delta y True Market Mean frente al precio de mercado. Conoce el coste medio de los inversores.
 terminal_price|Precio terminal de Bitcoin|Precio terminal de Bitcoin, calculado a partir de los días de moneda destruidos. Se usa como referencia de techos de ciclo.
-sth_realized_price|Precio realizado STH de Bitcoin|Precio realizado STH: coste medio de los inversores de Bitcoin a corto plazo, usado como soporte o resistencia del precio.
+sth_realized_price|Precio realizado STH de Bitcoin (coste base a corto plazo)|Precio realizado de los holders a corto plazo de Bitcoin: coste base de las monedas con menos de 155 días, actualizado a diario, y el descuento en cada mercado bajista desde 2012.
 lth_realized_price|Precio realizado LTH de Bitcoin|Precio realizado LTH: coste medio de los inversores de Bitcoin a largo plazo, una referencia en los suelos de mercado.
-mvrv|MVRV Z-Score de Bitcoin|MVRV Z-Score de Bitcoin: distancia entre el valor de mercado y el realizado, con las versiones STH y LTH. Detecta techos y suelos.
+mvrv|MVRV Z-Score de Bitcoin: gráfico en vivo|Gráfico del MVRV Z-Score de Bitcoin actualizado a diario, con las versiones STH y LTH y el Z-Score en cada techo y suelo desde 2013.
 mvrv_ratio|Ratio MVRV de Bitcoin|Ratio MVRV de Bitcoin con su media de 365 días: capitalización de mercado entre la realizada. Mide si los inversores ganan o pierden.
 sth_mvrv|STH MVRV de Bitcoin: inversores a corto plazo|STH MVRV de Bitcoin: beneficio o pérdida latente de los inversores a corto plazo respecto a su precio de compra.
 lth_mvrv|LTH MVRV de Bitcoin: inversores a largo plazo|LTH MVRV de Bitcoin: beneficio o pérdida latente de los inversores a largo plazo respecto a su precio de compra.
@@ -59,7 +59,7 @@ distribution_realized_price_30d|URPD de Bitcoin: BTC movidos en 30 días|Distrib
 distribution_realized_price_90d|URPD de Bitcoin: BTC movidos en 90 días|Distribución del precio realizado de Bitcoin (URPD) con los BTC movidos en los últimos 90 días.
 distribution_realized_price_30d_holders|URPD de Bitcoin por STH y LTH (1 a 30 días)|URPD de Bitcoin separada por inversores a corto y largo plazo, con los BTC movidos en los últimos 1, 7, 14 y 30 días.
 # --- Beneficio, pérdida y comportamiento ---
-sopr|SOPR de Bitcoin, con STH y LTH|SOPR de Bitcoin con STH-SOPR y LTH-SOPR. Comprueba si las monedas se venden con beneficio o con pérdida y cómo leer el nivel 1.
+sopr|SOPR de Bitcoin, con STH-SOPR y LTH-SOPR|SOPR de Bitcoin con STH-SOPR y LTH-SOPR, actualizado a diario: ¿se venden las monedas con beneficio o con pérdida? Con el SOPR en cada mercado alcista y bajista.
 sth_sopr|STH SOPR de Bitcoin: ventas a corto plazo|STH SOPR de Bitcoin: indica si los inversores a corto plazo están vendiendo con beneficio o con pérdida.
 lth_sopr|LTH SOPR de Bitcoin: ventas a largo plazo|LTH SOPR de Bitcoin: indica si los inversores a largo plazo están vendiendo con beneficio o con pérdida.
 nrpl|NRPL de Bitcoin: beneficio neto realizado|NRPL de Bitcoin: ganancia o pérdida neta realizada por los inversores cada día, en BTC y en dólares.
