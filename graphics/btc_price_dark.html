@@ -321,6 +321,7 @@
                 }, {
                     gridLineWidth: 0,
                     opposite: false,
+                    showEmpty: false,
                     labels: {
                         align: 'right',
                         style: { color: '#627EEA' }
@@ -449,6 +450,7 @@
             if (eth_prices.length > 0) {
                 chart.addSeries({
                     id: 'ETH price',
+                    visible: false,
                     name: 'ETH price',
                     color: '#627EEA',
                     lineWidth: 1.5,
