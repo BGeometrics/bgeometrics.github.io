@@ -49,6 +49,7 @@ cp -r $DIR_PROYECT/reports/* $DIR_ES/reports
 cp $DIR_PROYECT/assets/js/bg-chart-data.js      $DIR_ES/assets/js/
 cp $DIR_PROYECT/assets/js/chart-upgrade-band.js $DIR_ES/assets/js/
 cp $DIR_PROYECT/assets/js/bg-auth-badge.js      $DIR_ES/assets/js/
+cp $DIR_PROYECT/assets/js/bg-chart-actions.js   $DIR_ES/assets/js/
 
 # Sobreescribo los gráficos que ya están traducidos
 cp $DIR_PROYECT/tools/es/graphics/* $DIR_ES/graphics/
