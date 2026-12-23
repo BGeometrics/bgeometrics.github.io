@@ -1,0 +1,91 @@
+    <br>
+    <section>
+      <div class="container">
+        <nav class="hodl-ages d-flex flex-wrap align-items-center gap-2 mb-4" aria-label="Antigüedad">
+          <span>Monedas sin moverse más de:</span>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_10y.html">10 años</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_7y.html">7 años</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_5y.html">5 años</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_4y.html">4 años</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_3y.html">3 años</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_2y.html">2 años</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_1y.html">1 año</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_6m.html">6 meses</a>
+          <a class="btn btn-sm btn-primary" href="hodl_waves_3m.html" aria-current="page">3 meses</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_1m.html">1 mes</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_1w.html">1 semana</a>
+          <a class="btn btn-sm btn-outline-secondary" href="hodl_waves_1d.html">1 día</a>
+        </nav>
+        <a href="graphics/hodl_waves_3m.html">
+          <h5>Oferta de Bitcoin sin moverse más de 3 meses</h5>
+        </a>
+        <p>
+          Porcentaje de la oferta circulante de Bitcoin que no se ha movido en la cadena desde hace más de 3 meses, junto al precio de BTC. También se conoce como onda HODL 3M+.
+          <br><br>
+          El mínimo desde 2016 fue el 63,1% en octubre de 2017, en plena subida hacia el techo, y el máximo el 89,1% en octubre de 2023, con el mercado en calma.
+          <br><br>
+          Si la línea sube, las monedas se guardan y envejecen. Si baja, se están gastando monedas de esa edad, algo que ha ocurrido a menudo cuando el precio subía y vendían los inversores de largo plazo.
+          <br><br>
+          La gráfica cuenta movimientos, no ventas: cuando un exchange pasa monedas entre sus propias carteras, su antigüedad vuelve a cero. Ocurrió en noviembre de 2025 y en diciembre de 2026.
+          <br><br>
+          Todas las bandas de edad juntas están en <a href="hodl_waves_10.html">Ondas HODL de Bitcoin</a>, y en BTC en <a href="hodl_waves_supply.html">Ondas HODL en BTC</a>. Se actualiza a diario.
+          <br><br>
+          <b>API:</b>
+          <a href="https://api.bgeometrics.com/scalar.html#tag/hodl-waves/GET/v1/hodl-waves-supply" target="_blank" rel="noopener noreferrer">HODL Waves Supply</a>
+        </p>
+
+      </div>
+
+    </section>
+    <script>
+      if (/_dark\.html$/.test(location.pathname)) {
+        document.querySelectorAll('.hodl-ages a').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('.html', '_dark.html')));
+      }
+    </script>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <strong>Rendimientos pasados no garantizan resultados futuros.</strong></br>
+        <strong>No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
+      </div>
+      <div class="credits">
+        Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/subscription">Subscription &amp; Refund</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/changelog">What's new</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/system-status.html">Status</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+  
+  
+  
+  
+  
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bgeometrics.js"></script>
+
+</body>
+
+</html>

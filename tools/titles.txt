@@ -85,6 +85,18 @@ hodl_waves|Bitcoin HODL Waves Chart|Bitcoin HODL waves: the supply split by how 
 hodl_waves_10|Bitcoin HODL Waves Chart With 10+ Year Coins|Bitcoin HODL waves with more age bands, including the coins that have not moved in more than 10 years.
 hodl_waves_realized_cap|Bitcoin Realized Cap HODL Waves Chart|Bitcoin HODL waves weighted by realized cap: how much of the value sits in each coin age band.
 hodl_waves_supply|Bitcoin HODL Waves in BTC: Supply by Age|Amount of BTC in each age band, from coins moved recently to those idle for more than 10 years.
+hodl_waves_10y|Bitcoin 10Y+ HODL Wave: Supply Unmoved Over 10 Years|Percentage of the Bitcoin supply that has not moved for more than 10 years, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_7y|Bitcoin 7Y+ HODL Wave: Supply Unmoved Over 7 Years|Percentage of the Bitcoin supply that has not moved for more than 7 years, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_5y|Bitcoin 5Y+ HODL Wave: Supply Unmoved Over 5 Years|Percentage of the Bitcoin supply that has not moved for more than 5 years, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_4y|Bitcoin 4Y+ HODL Wave: Supply Unmoved Over 4 Years|Percentage of the Bitcoin supply that has not moved for more than 4 years, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_3y|Bitcoin 3Y+ HODL Wave: Supply Unmoved Over 3 Years|Percentage of the Bitcoin supply that has not moved for more than 3 years, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_2y|Bitcoin 2Y+ HODL Wave: Supply Unmoved Over 2 Years|Percentage of the Bitcoin supply that has not moved for more than 2 years, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_1y|Bitcoin 1Y+ HODL Wave: Supply Unmoved Over 1 Year|Percentage of the Bitcoin supply that has not moved for more than 1 year, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_6m|Bitcoin 6M+ HODL Wave: Supply Unmoved Over 6 Months|Percentage of the Bitcoin supply that has not moved for more than 6 months, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_3m|Bitcoin 3M+ HODL Wave: Supply Unmoved Over 3 Months|Percentage of the Bitcoin supply that has not moved for more than 3 months, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_1m|Bitcoin 1M+ HODL Wave: Supply Unmoved Over 1 Month|Percentage of the Bitcoin supply that has not moved for more than 1 month, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_1w|Bitcoin 1W+ HODL Wave: Supply Unmoved Over 1 Week|Percentage of the Bitcoin supply that has not moved for more than 1 week, with the BTC price. Free chart with data since 2011, updated daily.
+hodl_waves_1d|Bitcoin 1D+ HODL Wave: Supply Unmoved Over 1 Day|Percentage of the Bitcoin supply that has not moved for more than 1 day, with the BTC price. Free chart with data since 2011, updated daily.
 bitcoin_reacap_hodl_waves_g|Bitcoin Realized Cap HODL Waves in Percent|Percentage of the Bitcoin realized cap in each age band, from 1 day to several years.
 rhodl_1m|Bitcoin RHODL Ratio Chart (1 Month)|Bitcoin 1-month RHODL ratio: compares realized cap age bands to see where we are in the market cycle.
 # --- Own indexes ---

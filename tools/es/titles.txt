@@ -79,6 +79,18 @@ hodl_waves|Ondas HODL de Bitcoin|Ondas HODL de Bitcoin: reparto de la oferta seg
 hodl_waves_10|Ondas HODL de Bitcoin con tramo de más de 10 años|Ondas HODL de Bitcoin con más detalle por antigüedad, incluidas las monedas que llevan más de 10 años sin moverse.
 hodl_waves_realized_cap|Ondas HODL por capitalización realizada|Ondas HODL de Bitcoin ponderadas por capitalización realizada: qué parte del valor tiene cada tramo de antigüedad.
 hodl_waves_supply|Ondas HODL de Bitcoin en BTC|Cantidad de BTC en cada tramo de antigüedad, desde los que se han movido hace poco hasta los de más de 10 años.
+hodl_waves_10y|Onda HODL 10Y+: Bitcoin sin moverse más de 10 años|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 10 años, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_7y|Onda HODL 7Y+: Bitcoin sin moverse más de 7 años|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 7 años, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_5y|Onda HODL 5Y+: Bitcoin sin moverse más de 5 años|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 5 años, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_4y|Onda HODL 4Y+: Bitcoin sin moverse más de 4 años|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 4 años, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_3y|Onda HODL 3Y+: Bitcoin sin moverse más de 3 años|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 3 años, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_2y|Onda HODL 2Y+: Bitcoin sin moverse más de 2 años|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 2 años, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_1y|Onda HODL 1Y+: Bitcoin sin moverse más de 1 año|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 1 año, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_6m|Onda HODL 6M+: Bitcoin sin moverse más de 6 meses|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 6 meses, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_3m|Onda HODL 3M+: Bitcoin sin moverse más de 3 meses|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 3 meses, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_1m|Onda HODL 1M+: Bitcoin sin moverse más de 1 mes|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 1 mes, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_1w|Onda HODL 1W+: Bitcoin sin moverse más de 1 semana|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 1 semana, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
+hodl_waves_1d|Onda HODL 1D+: Bitcoin sin moverse más de 1 día|Porcentaje de la oferta de Bitcoin que no se ha movido desde hace más de 1 día, junto al precio de BTC. Gráfica gratuita con datos desde 2011, actualizada a diario.
 bitcoin_reacap_hodl_waves_g|Ondas HODL realizadas de Bitcoin en porcentaje|Porcentaje de la capitalización realizada de Bitcoin en cada tramo de antigüedad, desde 1 día hasta varios años.
 rhodl_1m|Ratio RHODL de Bitcoin a 1 mes|Ratio RHODL de Bitcoin a 1 mes: compara bandas de capitalización realizada por antigüedad para situar el ciclo.
 # --- Índices propios ---

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="robots" content="noindex, indexifembedded">
+    <title>Bitcoin 1D+ HODL Wave</title>
+</head>
+<body>
+    <link rel="stylesheet" type="text/css" href="../assets/css/stocktools/gui.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/annotations/popup.css">
+    <script src="../assets/stock/highstock.js"></script>
+    <script src="../assets/stock/indicators/indicators-all.js"></script>
+    <script src="../assets/stock/modules/drag-panes.js"></script>
+    <script src="../assets/modules/annotations-advanced.js"></script>
+    <script src="../assets/modules/price-indicator.js"></script>
+    <script src="../assets/modules/full-screen.js"></script>
+    <script src="../assets/modules/stock-tools.js"></script>
+    <script src="../assets/stock/modules/heikinashi.js"></script>
+    <script src="../assets/modules/accessibility.js"></script>
+
+    <div id="container-iframe" style="width:100%; height:600px; margin: 0 auto;"></div>
+
+    <script>
+        (async () => {
+            // Parte de la oferta sin moverse desde hace mas de 1D: suma o resta de las bandas de edad
+            // de hodl_waves_10, que van de 0 a 1 y suman 1 cada dia.
+            const ES = location.pathname.startsWith('/es/');
+            const FILES = 'https://charts.bgeometrics.com/files/';
+            const load = name => fetch(FILES + name).then(r => r.json());
+            const BASE = 1, PLUS = [], MINUS = ['0d_1d'];
+            const [data_price, ...bands] = await Promise.all(
+                [load('hodl_waves_10_btc_price.json'), ...PLUS.concat(MINUS).map(b => load('hw_age_' + b + '_10.json'))]);
+            const maps = bands.map(b => new Map(b));
+            const data_metric = bands[0].map(([ts]) => {
+                const values = maps.map(m => m.get(ts));
+                if (values.some(v => v == null)) return [ts, null];
+                const share = values.reduce((acc, v, i) => acc + (i < PLUS.length ? v : -v), BASE);
+                return [ts, Math.round(share * 1000) / 10];
+            });
+            const NAME = ES ? 'Más de 1 día sin moverse' : '1D+ HODL Wave';
+
+        var chart = Highcharts.stockChart('container-iframe', {
+            stockTools: {
+                gui: {
+                    buttons: ['linLogSwitch', 'separator', 'indicators', 'separator', 'simpleShapes', 'lines', 'crookedLines', 'measure', 'advanced', 'separator', 'verticalLabels', 'flags', 'separator', 'zoomChange', 'fullScreen', 'separator', 'currentPriceIndicator', 'toggleAnnotations'],
+                    definitions: {
+                        linLogSwitch: {
+                            className: 'highcharts-lin-log-switch',
+                            symbol: 'logarithmic.svg'
+                        }
+                    }
+                }
+            },
+            navigation: {
+                bindings: {
+                    linLogSwitch: {
+                        className: 'highcharts-lin-log-switch',
+                        init: function (button) {
+                            const chart = this.chart,
+                                isLogarithmic = chart.yAxis[1].logarithmic,
+                                axisTypeIcon = isLogarithmic ? 'logarithmic.svg' : 'linear.svg',
+                                iconURL = '../assets/9.2.2/gfx/stock-icons/' + axisTypeIcon;
+
+                            chart.yAxis[1].update({
+                                type: isLogarithmic ? 'linear' : 'logarithmic',
+                                minorTickInterval: isLogarithmic ? null : 'auto'
+                            });
+
+                            button.firstChild.style['background-image'] = `url(${iconURL})`;
+
+                            Highcharts.fireEvent(
+                                this,
+                                'deselectButton',
+                                { button: button }
+                            );
+                        }
+                    }
+                }
+            },
+            title: {
+                text: ES ? 'Bitcoin: oferta sin moverse más de 1 día' : 'Bitcoin: 1D+ HODL Wave',
+                align: 'left',
+            },
+
+            chart: {
+                renderTo: 'container-iframe',
+                events: {
+                    render: function() {
+                        if (this.bgLogo) {
+                            this.bgLogo.attr({
+                                x: this.plotLeft + this.plotWidth / 2 - this.bgLogo.attr('width') / 2,
+                                y: this.plotTop + this.plotHeight / 2 - this.bgLogo.attr('height') / 2
+                            });
+                        }
+                    },
+                    load: function() {
+                        var adresse_image = "https://charts.bgeometrics.com/assets/img/BGeometrics_logo.png";
+                        var height_image = 128;
+                        var width_image = 128;
+                        var position_x = this.plotLeft + (this.plotWidth * 0.5) - width_image / 2;
+                        var position_y = this.plotTop + (this.plotHeight * 0.5) - height_image / 2;
+                        this.bgLogo = this.renderer.image(adresse_image, position_x, position_y, width_image, height_image)
+                            .css({position: 'relative', "margin-left": "-90px", opacity: 0.1})
+                            .attr({zIndex: 1})
+                            .add();
+                    }
+                }
+            },
+
+            plotOptions:{
+                series:{
+                    showInLegend:true
+                }
+            },
+
+            yAxis: [{
+                title: {
+                    text: ES ? '% de la oferta' : '% of supply'
+                },
+                labels: {
+                    align: 'left',
+                    format: '{value}%'
+                },
+            }, {
+                title: {
+                    text: 'BTC price'
+                },
+                gridLineWidth: 0,
+                type: 'logarithmic',
+                opposite: false
+            }],
+
+            series: [{
+                id: 'BTC price',
+                name: 'BTC price',
+                color: 'black',
+                data: data_price,
+                tooltip: {
+                    valueDecimals: 2
+                },
+                yAxis: 1
+            }, {
+                id: 'hodl_wave',
+                name: NAME,
+                color: '#f7931a',
+                data: data_metric,
+                tooltip: {
+                    valueDecimals: 1,
+                    valueSuffix: ' %'
+                },
+                yAxis: 0
+            }],
+
+            legend:{
+                enabled:true,
+                floating: true,
+                y: 25,
+                verticalAlign: 'top',
+                align:'center'
+            },
+
+            rangeSelector: {
+                buttons: [
+                    {type: 'month', count: 1, text: '1m'},
+                    {type: 'month', count: 3, text: '3m'},
+                    {type: 'month', count: 6, text: '6m'},
+                    {type: 'ytd', text: 'YTD'},
+                    {type: 'year', count: 1, text: '1y'},
+                    {type: 'year', count: 4, text: '4y'},
+                    {type: 'all', text: 'All'}
+                ],
+                selected: 6
+            },
+
+            credits: {
+                text: 'Powered by BGeometrics.com',
+                href: 'https://charts.bgeometrics.com',
+                style: {
+                    font: '11px sans-serif, Verdana, "Trebuchet MS"'
+                },
+                position: {
+                    align: 'right',
+                    x: -70,
+                    y: -124
+                }
+            },
+            responsive: {
+                rules: [{
+                    condition: {
+                        maxWidth: 800
+                    },
+                    chartOptions: {
+                        rangeSelector: {
+                            inputEnabled: false
+                        },
+                        stockTools: {
+                            gui: {
+                                enabled: false
+                            }
+                        },
+                        navigator: {
+                            enabled: false
+                        },
+                        yAxis: [{
+                            title: { text: null }
+                        }, {
+                            title: { text: null }
+                        }],
+                    }
+                }]
+            }
+        });
+    })();
+    </script>
+
+</body>
+</html>
