@@ -83,6 +83,10 @@
             const data_change = await bgSeries('m2yoy-change', 'https://charts.bgeometrics.com/files/m2_yoy_change_in.json');
             const data_weeks7_change = await bgSeries('m2-weeks7-change', 'https://charts.bgeometrics.com/files/m2_weeks7_change_in.json');
 
+        Highcharts.setOptions({
+            lang: { stockTools: { gui: { linLogSwitch: 'Log switch' } } }
+        });
+
         var chart = Highcharts.stockChart('container-iframe', {
             stockTools: {
                 gui: {
@@ -183,6 +187,7 @@
             }],
 
             xAxis: {
+                minRange: 14 * 24 * 3600 * 1000,
                 min: bgIsSubscriber() ? Date.UTC(2013, 4, 20) : undefined
             },
 
@@ -247,6 +252,21 @@
                 y: 25,
                 align:'center'
             },
+            rangeSelector: {
+                // Weekly/recent series: keep every button active even if the data is slightly shorter than the range
+                allButtonsEnabled: true,
+                buttons: [
+                    {type: 'month', count: 1, text: '1m'},
+                    {type: 'month', count: 3, text: '3m'},
+                    {type: 'month', count: 6, text: '6m'},
+                    {type: 'ytd', text: 'YTD'},
+                    {type: 'year', count: 1, text: '1y'},
+                    {type: 'year', count: 2, text: '2y'},
+                    {type: 'year', count: 4, text: '4y'},
+                    {type: 'all', text: 'All'}
+                ]
+            },
+
             credits: {
                 text: 'Powered by BGeometrics.com',
                 href: 'https://charts.bgeometrics.com',
