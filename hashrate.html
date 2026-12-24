@@ -1331,23 +1331,111 @@
 
       </div>
     </section>
-  <br>
-  
+    <br>
     <section>
       <div class="container">
         <a href="graphics/hashrate.html">
-          <h5>Bitcoin Hash Rate</h5>
+          <h1 class="h5">Bitcoin Hash Rate Chart</h1>
         </a>
-        <p> 
-          The Hashrate or hash rate of Bitcoin is a metric related to the amount of computing that occurs throughout the network in the process of mining Bitcoin.
-	  <br><br>
-          The greater the hash (computing) power of the network, the greater its security and overall resistance to attacks.
-	  <br><br>
-          The exact hash power of Bitcoin is not known, it is estimated from the number of blocks being mined and the current difficulty of the block.
-	  <br><br>
-	  <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashrate" target="_blank" rel="noopener noreferrer">Full endpoint documentation &rarr;</a>
+        <p id="bg-latest"></p>
+        <p>
+          The <strong>Bitcoin hash rate</strong> is the computing power that miners put into the network. The higher it is, the more expensive it is to attack. The chart shows the daily value, its 30-day average and the BTC price. It is in TH/s: 1,000,000 TH/s are 1 EH/s, one quintillion hashes per second.
         </p>
+
+        <h2 class="h5">Why the 30-day average matters</h2>
+        <p>
+          The hash rate cannot be measured directly. It is estimated from the difficulty and the number of blocks found, and that number changes by chance from one day to the next. A daily jump of 10% or 20% is usually noise. The 30-day average shows the real trend.
+        </p>
+
+        <h2 class="h5">Hash rate milestones (30-day average)</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Level</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td>1 EH/s</td><td>February 2016</td></tr>
+              <tr><td>10 EH/s</td><td>November 2017</td></tr>
+              <tr><td>100 EH/s</td><td>January 2020</td></tr>
+              <tr><td>500 EH/s</td><td>December 2023</td></tr>
+              <tr><td>1,000 EH/s (1 ZH/s)</td><td>September 2025</td></tr>
+              <tr><td>1,114 EH/s, record</td><td>November 2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h5">The biggest drops</h2>
+        <ul>
+          <li><strong>2018, -28%:</strong> from October to December, when the price crash left many miners without a margin.</li>
+          <li><strong>2021, -43%:</strong> from April to July, after China banned mining. It is the largest since 2014.</li>
+          <li><strong>2026, -19%:</strong> from the November 2025 record to the July 2026 low, with the price falling.</li>
+        </ul>
+        <p>
+          When the price falls, the least efficient miners switch off machines. The difficulty adjusts every 2,016 blocks, about two weeks, and improves the margin of those who stay. These capitulation phases can be seen in <a href="hashribbons.html">Hash Ribbons</a>.
+        </p>
+
+        <h2 class="h5">Frequently asked questions</h2>
+        <p>
+          <strong>What happens if the hash rate falls?</strong>
+          <br>Blocks take a little longer until the next difficulty adjustment, which brings the pace back to about 10 minutes. The network keeps working.
+        </p>
+        <p>
+          <strong>Does the hash rate follow the price?</strong>
+          <br>It usually lags behind. A high price makes it profitable to install more machines, but building and connecting them takes months.
+        </p>
+        <p>
+          <strong>What is the difference between hash rate and hashprice?</strong>
+          <br>Hash rate measures the total power of the network. <a href="hashprice.html">Hashprice</a> measures how much a miner earns for each unit of power.
+        </p>
+        <p>
+          Related charts: <a href="hashribbons.html">Hash Ribbons</a> &middot; <a href="hashprice.html">Hashprice</a> &middot; <a href="mining_cost.html">Mining Cost</a> &middot; <a href="puell_multiple.html">Puell Multiple</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashrate" target="_blank" rel="noopener noreferrer">Hashrate</a> &middot; <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashribbons" target="_blank" rel="noopener noreferrer">Hash Ribbons</a> &middot; <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashprice" target="_blank" rel="noopener noreferrer">Hashprice</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if the hash rate falls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blocks take a little longer until the next difficulty adjustment, which brings the pace back to about 10 minutes. The network keeps working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the hash rate follow the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It usually lags behind. A high price makes it profitable to install more machines, but building and connecting them takes months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between hash rate and hashprice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hash rate measures the total power of the network. Hashprice measures how much a miner earns for each unit of power."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["hashrate_30sma", "hashrate"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Latest data (' + date + '): <strong>30-day average ' + n(v[0][1] / 1e6) + ' EH/s</strong> &middot; daily value ' + n(v[1][1] / 1e6) + ' EH/s';
+          })();
+        </script>
       </div>
+
     </section>
 
   </main><!-- End #main -->
@@ -1387,13 +1475,10 @@
   </div>
 
   <!-- Vendor JS Files -->
-  
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  
-  
-  
-  
-  
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
   
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bgeometrics.js"></script>

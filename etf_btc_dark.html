@@ -1327,22 +1327,112 @@
 
       </div>
     </section>
-  <br>
-
+    <br>
     <section>
       <div class="container">
-        <a href="graphics/etf.html">
-          <h5>ETF BTC Held</h5>
+        <a href="graphics/etf_btc.html">
+          <h1 class="h5">Bitcoin ETF Holdings and % of Supply</h1>
         </a>
-        <p> 
-	  The BTC held by the different ETFs, Blackrock (IBIT), The Grayscale Bitcoin Trust (GBTC), Fidelity (FBTC), Ark Invest /21Shares (ARKB), Bitwise (BITB), Franklin (EZBC), Investco/Galaxy (BTCO) , Vaneck (HODL), Valkyrie (BRR) and Wisdomtree (BTCW) and the percentage of bitcoin supply it represents.
-	  <br><br>
-          The black line represents the BTC supply accumulated by companies that have ETFs.
-	  <br>
-          The bars represent the amount of BTC each ETF holds.
-	</p>
+        <p id="bg-latest"></p>
+        <p>
+          How many bitcoins the <strong>US spot Bitcoin ETFs</strong> hold and what share of the circulating supply they represent. The bars show the BTC of each ETF and the line shows the percentage of supply. The data starts in January 2024, when these funds began trading.
+        </p>
 
+        <h2 class="h5">How many BTC each ETF holds</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>ETF</th><th>Issuer</th><th>BTC (Dec 18, 2026)</th></tr></thead>
+            <tbody>
+              <tr><td>IBIT</td><td>BlackRock</td><td>700,746</td></tr>
+              <tr><td>FBTC</td><td>Fidelity</td><td>168,796</td></tr>
+              <tr><td>GBTC</td><td>Grayscale</td><td>115,971</td></tr>
+              <tr><td>BITB</td><td>Bitwise</td><td>33,551</td></tr>
+              <tr><td>ARKB</td><td>ARK Invest / 21Shares</td><td>27,096</td></tr>
+              <tr><td>HODL</td><td>VanEck</td><td>14,026</td></tr>
+              <tr><td>BRRR</td><td>CoinShares (formerly Valkyrie)</td><td>5,811</td></tr>
+              <tr><td>EZBC</td><td>Franklin Templeton</td><td>5,399</td></tr>
+              <tr><td>BTCO</td><td>Invesco / Galaxy</td><td>4,950</td></tr>
+              <tr><td>BTCW</td><td>WisdomTree</td><td>1,737</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          IBIT holds about two thirds of the BTC in this table. The percentage line is slightly higher than the sum of the bars, because it uses the total balance of the ETFs and includes funds without their own bar, such as the Grayscale Mini Trust.
+        </p>
+
+        <h2 class="h5">How it has evolved</h2>
+        <ul>
+          <li><strong>January 2024:</strong> the ETFs held 3.3% of the supply, almost all of it in GBTC, which already existed as a trust and brought 605,891 BTC.</li>
+          <li><strong>June 2024:</strong> IBIT overtook GBTC, which was losing BTC because of its higher fee.</li>
+          <li><strong>October 2025:</strong> record of 6.8% of the supply, a few days after the price high.</li>
+          <li><strong>May 2026:</strong> IBIT record, with 822,737 BTC.</li>
+          <li><strong>December 2026:</strong> the total is down to 5.7%.</li>
+        </ul>
+
+        <h2 class="h5">Frequently asked questions</h2>
+        <p>
+          <strong>Which ETF holds the most Bitcoin?</strong>
+          <br>IBIT, from BlackRock, with about 700,000 BTC in December 2026, more than four times the holdings of FBTC, from Fidelity, in second place.
+        </p>
+        <p>
+          <strong>What does it mean when the balance of an ETF falls?</strong>
+          <br>Redemptions are larger than subscriptions: the fund delivers or sells BTC to pay back the investors who leave.
+        </p>
+        <p>
+          <strong>How is this different from ETF flows?</strong>
+          <br>This chart shows the accumulated balance. The money going in and out each day is in <a href="etf.html">Bitcoin ETF flows</a>.
+        </p>
+        <p>
+          Related charts: <a href="etf.html">ETF flows</a> &middot; <a href="exchange_reserve.html">Exchange Reserve</a> &middot; <a href="supply_lth_sth.html">LTH and STH supply</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/etf-btc/GET/v1/etf-balance-btc" target="_blank" rel="noopener noreferrer">ETF Balance BTC</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which ETF holds the most Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IBIT, from BlackRock, with about 700,000 BTC in December 2026, more than four times the holdings of FBTC, from Fidelity, in second place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it mean when the balance of an ETF falls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Redemptions are larger than subscriptions: the fund delivers or sells BTC to pay back the investors who leave."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from ETF flows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This chart shows the accumulated balance. The money going in and out each day is in Bitcoin ETF flows."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["etf_btc_porcentage", "ibit_btc_sum", "fbtc_btc_sum", "gbtc_btc_sum"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Latest data (' + date + '): <strong>' + n(v[0][1], 2) + '% of the supply</strong> &middot; IBIT ' + n(v[1][1]) + ' BTC &middot; FBTC ' + n(v[2][1]) + ' BTC &middot; GBTC ' + n(v[3][1]) + ' BTC';
+          })();
+        </script>
       </div>
+
     </section>
 
   </main><!-- End #main -->
