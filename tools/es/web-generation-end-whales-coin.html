@@ -1,0 +1,164 @@
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/distribution_coin_whale.html">
+          <h1 class="h5">BTC en manos de las ballenas (1.000 a 10.000 BTC)</h1>
+        </a>
+        <p id="bg-latest"></p>
+        <p>
+          Este gráfico muestra cuántos bitcoins suman todas las direcciones con un saldo de entre <strong>1.000 y 10.000 BTC</strong>, conocidas como ballenas, junto al precio de BTC. El panel inferior muestra la variación diaria en porcentaje: positiva cuando el grupo gana monedas y negativa cuando las pierde.
+        </p>
+
+        <h2 class="h5">Cómo ha evolucionado</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>1 de enero</th><th>BTC</th></tr></thead>
+            <tbody>
+              <tr><td>2012</td><td>1.869.000</td></tr>
+              <tr><td>2016</td><td>3.302.000</td></tr>
+              <tr><td>2018</td><td>3.331.000</td></tr>
+              <tr><td>2020</td><td>4.793.000</td></tr>
+              <tr><td>2021</td><td>5.479.000</td></tr>
+              <tr><td>2022</td><td>5.180.000</td></tr>
+              <tr><td>2024</td><td>4.683.000</td></tr>
+              <tr><td>2026</td><td>4.217.000</td></tr>
+              <tr><td>23 dic 2026</td><td>4.192.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Las ballenas tenían cerca del 21 % de la oferta en diciembre de 2026. Su saldo alcanzó un máximo de 5,57 millones de BTC en febrero de 2021, nueve meses antes del techo de precio de ese año, y desde entonces la tendencia es a la baja. En diciembre de 2026 cayó a 4,14 millones, el nivel más bajo desde finales de 2018.
+        </p>
+        <p>
+          El techo de precio de octubre de 2025 no cambió la tendencia: tenían 4,27 millones de BTC, casi un millón menos que en el techo de noviembre de 2021.
+        </p>
+
+        <h2 class="h5">Cómo se lee</h2>
+        <p>
+          Si la línea baja, salen monedas de este grupo, por ventas o porque se reparten en direcciones más pequeñas. Conviene compararlo con las <a href="distribution_coin_crab.html">direcciones de 1 a 10 BTC</a>: cuando las pequeñas ganan monedas y las ballenas las pierden, la oferta se está repartiendo.
+        </p>
+        <p>
+          Los saltos bruscos hay que tomarlos con cuidado. Entre finales de noviembre y principios de diciembre de 2018 el grupo ganó más de 600.000 BTC en tres días. Cambios tan grandes suelen deberse a que un exchange o un custodio reorganiza sus carteras, no a compras.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes</h2>
+        <p>
+          <strong>¿Qué es una ballena de Bitcoin?</strong>
+          <br>En este gráfico, una dirección con entre 1.000 y 10.000 BTC. Las mayores, con más de 10.000 BTC, se muestran aparte como humpbacks (ballenas jorobadas).
+        </p>
+        <p>
+          <strong>¿Todas las ballenas son inversores?</strong>
+          <br>No. Muchas direcciones grandes son de exchanges, custodios de ETF y empresas, que guardan monedas de muchas personas.
+        </p>
+        <p>
+          <strong>¿Las ballenas anticipan el precio?</strong>
+          <br>No de forma fiable. Su saldo tocó máximo antes del techo de 2021, pero ha seguido bajando en las subidas y caídas posteriores del precio. Es mejor usarlo como contexto junto a otras métricas.
+        </p>
+        <p>
+          <strong>¿Muestra cuántas ballenas hay?</strong>
+          <br>No, muestra los BTC que guardan. El número está en <a href="distribution_addr_whale.html">direcciones de ballenas</a>.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="distribution_coin_humpback.html">Más de 10.000 BTC</a> &middot; <a href="distribution_coin_shark.html">100 a 1.000 BTC</a> &middot; <a href="distribution_coin_fish.html">10 a 100 BTC</a> &middot; <a href="exchange_reserve.html">Reserva en exchanges</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/addresses-coins/GET/v1/coins-addr-10K-1K-BTC" target="_blank" rel="noopener noreferrer">Coins by Address</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es una ballena de Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En este gráfico, una dirección con entre 1.000 y 10.000 BTC. Las mayores, con más de 10.000 BTC, se muestran aparte como humpbacks (ballenas jorobadas)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Todas las ballenas son inversores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Muchas direcciones grandes son de exchanges, custodios de ETF y empresas, que guardan monedas de muchas personas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Las ballenas anticipan el precio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No de forma fiable. Su saldo tocó máximo antes del techo de 2021, pero ha seguido bajando en las subidas y caídas posteriores del precio. Es mejor usarlo como contexto junto a otras métricas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Muestra cuántas ballenas hay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, muestra los BTC que guardan. El número está en direcciones de ballenas."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["coin_10k_1k", "coin_10k_1k_pct"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Último dato (' + date + '): <strong>' + n(v[0][1]) + ' BTC</strong> &middot; variación diaria ' + n(v[1][1], 2) + ' %';
+          })();
+        </script>
+      </div>
+
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <strong>Rendimientos pasados no garantizan resultados futuros.</strong></br>
+        <strong>No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
+      </div>
+      <div class="credits">
+        Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/subscription">Subscription &amp; Refund</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/changelog">What's new</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/system-status.html">Status</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bgeometrics.js"></script>
+
+</body>
+
+</html>

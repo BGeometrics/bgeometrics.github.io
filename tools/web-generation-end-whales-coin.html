@@ -1,40 +1,120 @@
     <br>
     <section>
       <div class="container">
-        <a href="graphics/open_interest_futures.html">
-          <h5>Bitcoin Whales Holdings (1000 to 10000 BTC)</h5>
+        <a href="graphics/distribution_coin_whale.html">
+          <h1 class="h5">Bitcoin Whale Holdings (1,000 to 10,000 BTC)</h1>
         </a>
-        <p> 
-	  This chart shows the evolution of Bitcoin holdings in addresses that own between 1,000 and 10,000 BTC, commonly referred to as whales. The blue line represents the total amount of bitcoins held by these addresses over time. The black line shows the price of Bitcoin during the same period.
-	  <br><br>
-	  At the bottom, the purple bar chart displays the daily bitcoin flow (inflows or outflows) for these addresses, expressed as a percentage. Positive values indicate accumulation (buying), while negative values indicate distribution (selling).
-	  <br><br>
-	  Analyzing whale behavior is important because their movements often anticipate significant changes in Bitcoin’s price.
-        </p>
-
-        <div class="row">
-          <div class="col-lg-6">
-            <ul>
-              <li>
-                <strong>Speculation</strong>
-                <p>
-                  They try to profit from changes in the price of bitcoin. If they believe the price will rise, they can take a long position. If they think the price will go down, they would take a short position.
-                </p>
-              </li>
-              <li>
-                <strong>Hedging</strong>
-                  <p>
-                    Bitcoin miners and companies that rely on the price of bitcoin for their trading can use futures contracts to lock in a future price, protecting against price volatility.
-                  </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
+        <p id="bg-latest"></p>
         <p>
-	 BGeometrics Bitcoin API <a href='https://bitcoin-data.com/api/swagger-ui/index.html#/Open%20Interest%20Futures/getOpenInterestFutures' target='_blank'>Open Interest Futures</a>
+          This chart shows how many bitcoins are held by all the addresses with a balance of <strong>1,000 to 10,000 BTC</strong>, known as whales, next to the BTC price. The lower panel shows the daily change in percentage: positive when the group gains coins and negative when it loses them.
         </p>
 
+        <h2 class="h5">How it has evolved</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>January 1</th><th>BTC held</th></tr></thead>
+            <tbody>
+              <tr><td>2012</td><td>1,869,000</td></tr>
+              <tr><td>2016</td><td>3,302,000</td></tr>
+              <tr><td>2018</td><td>3,331,000</td></tr>
+              <tr><td>2020</td><td>4,793,000</td></tr>
+              <tr><td>2021</td><td>5,479,000</td></tr>
+              <tr><td>2022</td><td>5,180,000</td></tr>
+              <tr><td>2024</td><td>4,683,000</td></tr>
+              <tr><td>2026</td><td>4,217,000</td></tr>
+              <tr><td>Dec 23, 2026</td><td>4,192,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Whales held about 21% of the supply in December 2026. Their balance peaked at 5.57 million BTC in February 2021, nine months before the price top of that year, and has trended down since then. In December 2026 it fell to 4.14 million, the lowest since late 2018.
+        </p>
+        <p>
+          The October 2025 price top did not bring whales back: they held 4.27 million BTC, almost one million less than at the November 2021 top.
+        </p>
+
+        <h2 class="h5">How to read it</h2>
+        <p>
+          A falling line means coins are leaving this group, by sales or by splitting them into smaller addresses. Compare it with <a href="distribution_coin_crab.html">addresses with 1 to 10 BTC</a>: when small addresses gain coins while whales lose them, supply is spreading out.
+        </p>
+        <p>
+          Sudden jumps need care. Between late November and early December 2018 the group gained more than 600,000 BTC in three days. Changes that large usually come from an exchange or custodian reorganizing its wallets, not from purchases.
+        </p>
+
+        <h2 class="h5">Frequently asked questions</h2>
+        <p>
+          <strong>What is a Bitcoin whale?</strong>
+          <br>In this chart, an address with 1,000 to 10,000 BTC. Larger addresses, with more than 10,000 BTC, are shown apart as humpbacks.
+        </p>
+        <p>
+          <strong>Are all whales investors?</strong>
+          <br>No. Many large addresses belong to exchanges, ETF custodians and companies, which hold coins of many people.
+        </p>
+        <p>
+          <strong>Do whales anticipate the price?</strong>
+          <br>Not reliably. Their balance peaked before the 2021 top, but it has kept falling through later rises and falls of the price. It is better used as context together with other metrics.
+        </p>
+        <p>
+          <strong>Does it show how many whales there are?</strong>
+          <br>No, it shows the BTC they hold. The number of addresses is in <a href="distribution_addr_whale.html">whale addresses</a>.
+        </p>
+        <p>
+          Related charts: <a href="distribution_coin_humpback.html">Humpbacks (over 10,000 BTC)</a> &middot; <a href="distribution_coin_shark.html">Sharks (100 to 1,000 BTC)</a> &middot; <a href="distribution_coin_fish.html">Fish (10 to 100 BTC)</a> &middot; <a href="exchange_reserve.html">Exchange Reserve</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/addresses-coins/GET/v1/coins-addr-10K-1K-BTC" target="_blank" rel="noopener noreferrer">Coins by Address</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Bitcoin whale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this chart, an address with 1,000 to 10,000 BTC. Larger addresses, with more than 10,000 BTC, are shown apart as humpbacks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are all whales investors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Many large addresses belong to exchanges, ETF custodians and companies, which hold coins of many people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do whales anticipate the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not reliably. Their balance peaked before the 2021 top, but it has kept falling through later rises and falls of the price. It is better used as context together with other metrics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show how many whales there are?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, it shows the BTC they hold. The number of addresses is in whale addresses."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["coin_10k_1k", "coin_10k_1k_pct"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Latest data (' + date + '): <strong>' + n(v[0][1]) + ' BTC</strong> &middot; daily change ' + n(v[1][1], 2) + '%';
+          })();
+        </script>
       </div>
 
     </section>
@@ -75,7 +155,12 @@
     <div class="line"></div>
   </div>
 
+  <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bgeometrics.js"></script>
 
