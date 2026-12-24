@@ -1403,6 +1403,109 @@
 
       </div>
     </section>
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/distribution_coin_crab.html">
+          <h1 class="h5">BTC en direcciones de 1 a 10 BTC</h1>
+        </a>
+        <p id="bg-latest"></p>
+        <p>
+          Este gráfico muestra cuántos bitcoins suman todas las direcciones con un saldo de entre <strong>1 y 10 BTC</strong>, conocidas como <em>crabs</em> (cangrejos), junto al precio de BTC. El panel inferior muestra la variación diaria en porcentaje: positiva cuando el grupo gana monedas y negativa cuando las pierde.
+        </p>
+
+        <h2 class="h5">Cómo ha evolucionado</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>1 de enero</th><th>BTC</th></tr></thead>
+            <tbody>
+              <tr><td>2012</td><td>143.000</td></tr>
+              <tr><td>2016</td><td>996.000</td></tr>
+              <tr><td>2020</td><td>1.659.000</td></tr>
+              <tr><td>2022</td><td>1.704.000</td></tr>
+              <tr><td>2024</td><td>2.159.000</td></tr>
+              <tr><td>2026</td><td>2.045.000</td></tr>
+              <tr><td>23 dic 2026</td><td>2.057.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Este grupo tenía cerca del 10 % de la oferta en diciembre de 2026. Su saldo creció casi sin pausa desde 2012 hasta un récord de 2,16 millones de BTC a principios de 2024, justo antes de que empezaran a cotizar los ETF al contado de Estados Unidos, y desde entonces se mantiene cerca de los 2 millones.
+        </p>
+        <p>
+          El último gran aumento llegó con el mercado en caída: entre el techo de noviembre de 2021 y el mínimo de noviembre de 2022 sumó unos 306.000 BTC, un 18 % más, mientras el precio perdía tres cuartas partes.
+        </p>
+
+        <h2 class="h5">Cómo se lee</h2>
+        <p>
+          Si la línea sube, el grupo está acumulando. Conviene compararlo con los demás: si las direcciones pequeñas ganan monedas mientras las <a href="distribution_coin_whale.html">ballenas</a> las pierden, la oferta se está repartiendo. El saldo también cambia cuando una dirección cruza un límite. Si una dirección baja de 10,5 a 9,5 BTC, entra en este grupo y le suma 9,5 BTC de golpe.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes</h2>
+        <p>
+          <strong>¿Qué es un crab en Bitcoin?</strong>
+          <br>Una dirección con entre 1 y 10 BTC. Está por encima de los shrimps, con menos de 1 BTC, y por debajo de los fish, con entre 10 y 100 BTC.
+        </p>
+        <p>
+          <strong>¿Una dirección es una persona?</strong>
+          <br>No. Una persona puede usar muchas direcciones, y la de un exchange guarda monedas de muchos clientes. Los grupos describen tamaños de dirección, no personas.
+        </p>
+        <p>
+          <strong>¿Muestra cuántas direcciones hay?</strong>
+          <br>No, muestra los BTC que guardan. El número está en <a href="bitcoin_distribution_addr_g_crab.html">direcciones de 1 a 10 BTC</a>.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="distribution_coin_shrimp.html">Menos de 1 BTC</a> &middot; <a href="distribution_coin_fish.html">10 a 100 BTC</a> &middot; <a href="distribution_coin_shark.html">100 a 1.000 BTC</a> &middot; <a href="distribution_coin_whale.html">Ballenas (1.000 a 10.000 BTC)</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/addresses-coins/GET/v1/coins-addr-10-1-BTC" target="_blank" rel="noopener noreferrer">Coins by Address</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es un crab en Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una dirección con entre 1 y 10 BTC. Está por encima de los shrimps, con menos de 1 BTC, y por debajo de los fish, con entre 10 y 100 BTC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Una dirección es una persona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Una persona puede usar muchas direcciones, y la de un exchange guarda monedas de muchos clientes. Los grupos describen tamaños de dirección, no personas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Muestra cuántas direcciones hay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, muestra los BTC que guardan. El número está en direcciones de 1 a 10 BTC."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["coin_1_10", "coin_1_10_pct"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Último dato (' + date + '): <strong>' + n(v[0][1]) + ' BTC</strong> &middot; variación diaria ' + n(v[1][1], 2) + ' %';
+          })();
+        </script>
+      </div>
+
+    </section>
 
   </main><!-- End #main -->
 
@@ -1413,9 +1516,8 @@
         &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
       </div>
       <div class="credits">
-        <strong>Rendimientos pasado sno son garantía de resultados futuros.</strong></br>
-        <strong>
-          No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
+        <strong>Rendimientos pasados no garantizan resultados futuros.</strong></br>
+        <strong>No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
       </div>
       <div class="credits">
         Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
@@ -1437,13 +1539,10 @@
   </div>
 
   <!-- Vendor JS Files -->
-  
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  
-  
-  
-  
-  
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
   
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bgeometrics.js"></script>

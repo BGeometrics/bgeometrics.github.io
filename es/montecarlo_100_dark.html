@@ -1403,6 +1403,86 @@
 
       </div>
     </section>
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/montecarlo_100.html">
+          <h1 class="h5">Simulación Montecarlo de Bitcoin: próximos 100 días</h1>
+        </a>
+        <p>
+          Una <strong>simulación Montecarlo</strong> genera miles de recorridos aleatorios del precio para ver qué abanico de resultados es compatible con la volatilidad de Bitcoin. No predice el precio: muestra escenarios posibles. El gráfico parte del último precio de cierre y avanza 100 días.
+        </p>
+
+        <h2 class="h5">Cómo se calcula</h2>
+        <ul>
+          <li><strong>Modelo:</strong> movimiento browniano geométrico, el mismo supuesto que usa la fórmula de Black-Scholes para opciones.</li>
+          <li><strong>Volatilidad:</strong> la media histórica de la volatilidad de 30 días desde 2014, en torno al 60 % anual.</li>
+          <li><strong>Tendencia:</strong> una rentabilidad esperada pequeña, de alrededor del 4 % anual. Casi toda la dispersión viene de la volatilidad.</li>
+          <li><strong>Recorridos:</strong> se simulan 20.000 y se dibujan 20, para que el gráfico se pueda leer.</li>
+        </ul>
+
+        <h2 class="h5">Cómo se lee</h2>
+        <p>
+          Cada línea es un futuro posible y ninguna es más probable que otra por su color o posición. Lo útil es el conjunto: cuanto más se alejan los días, más se abre el abanico. La simulación se repite cada día con números aleatorios nuevos, así que las líneas cambian aunque el precio apenas se mueva.
+        </p>
+
+        <h2 class="h5">Qué no tiene en cuenta</h2>
+        <p>
+          El modelo supone una volatilidad constante y días independientes entre sí. En Bitcoin la volatilidad llega por rachas y las caídas bruscas son más frecuentes de lo que indica una distribución normal. Tampoco incluye datos on-chain, noticias ni ciclos de halving.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes</h2>
+        <p>
+          <strong>¿Es una predicción del precio de Bitcoin?</strong>
+          <br>No. Es un ejercicio estadístico que muestra recorridos posibles con la volatilidad histórica. No indica cuál va a ocurrir.
+        </p>
+        <p>
+          <strong>¿Por qué cambia el gráfico cada día?</strong>
+          <br>Porque se recalcula a diario desde el último precio y con nuevos números aleatorios.
+        </p>
+        <p>
+          <strong>¿Cómo sé si estas simulaciones aciertan?</strong>
+          <br>En la <a href="montecarlo_365.html">simulación de los últimos 365 días</a> puedes comparar los recorridos simulados con el precio real.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="montecarlo_365.html">Montecarlo últimos 365 días</a> &middot; <a href="power_law.html">Power Law</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Es una predicción del precio de Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Es un ejercicio estadístico que muestra recorridos posibles con la volatilidad histórica. No indica cuál va a ocurrir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué cambia el gráfico cada día?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque se recalcula a diario desde el último precio y con nuevos números aleatorios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo sé si estas simulaciones aciertan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En la simulación de los últimos 365 días puedes comparar los recorridos simulados con el precio real."
+      }
+    }
+  ]
+}
+        </script>
+      </div>
+
+    </section>
 
   </main><!-- End #main -->
 
@@ -1413,9 +1493,8 @@
         &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
       </div>
       <div class="credits">
-        <strong>Rendimientos pasado sno son garantía de resultados futuros.</strong></br>
-        <strong>
-          No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
+        <strong>Rendimientos pasados no garantizan resultados futuros.</strong></br>
+        <strong>No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
       </div>
       <div class="credits">
         Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
@@ -1437,13 +1516,10 @@
   </div>
 
   <!-- Vendor JS Files -->
-  
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  
-  
-  
-  
-  
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
   
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bgeometrics.js"></script>

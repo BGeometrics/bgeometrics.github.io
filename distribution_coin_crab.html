@@ -1331,6 +1331,109 @@
 
       </div>
     </section>
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/distribution_coin_crab.html">
+          <h1 class="h5">BTC Held by Crabs (1 to 10 BTC)</h1>
+        </a>
+        <p id="bg-latest"></p>
+        <p>
+          This chart shows how many bitcoins are held by all the addresses with a balance of <strong>1 to 10 BTC</strong>, known as crabs, next to the BTC price. The lower panel shows the daily change in percentage: positive when the group gains coins and negative when it loses them.
+        </p>
+
+        <h2 class="h5">How it has evolved</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>January 1</th><th>BTC held</th></tr></thead>
+            <tbody>
+              <tr><td>2012</td><td>143,000</td></tr>
+              <tr><td>2016</td><td>996,000</td></tr>
+              <tr><td>2020</td><td>1,659,000</td></tr>
+              <tr><td>2022</td><td>1,704,000</td></tr>
+              <tr><td>2024</td><td>2,159,000</td></tr>
+              <tr><td>2026</td><td>2,045,000</td></tr>
+              <tr><td>Dec 23, 2026</td><td>2,057,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Crabs held about 10% of the supply in December 2026. Their balance grew almost without pause from 2012 to a record of 2.16 million BTC at the start of 2024, just before the US spot ETFs launched, and has stayed close to 2 million since then.
+        </p>
+        <p>
+          The fastest recent growth came in a falling market: between the November 2021 top and the November 2022 low, crabs added about 306,000 BTC, 18% more, while the price fell by three quarters.
+        </p>
+
+        <h2 class="h5">How to read it</h2>
+        <p>
+          A rising line means this group is accumulating. Compare it with other groups: if small addresses gain coins while <a href="distribution_coin_whale.html">whales</a> lose them, supply is spreading out. The balance also changes when an address crosses a limit. An address that goes from 10.5 to 9.5 BTC enters this group and adds 9.5 BTC to it at once.
+        </p>
+
+        <h2 class="h5">Frequently asked questions</h2>
+        <p>
+          <strong>What is a Bitcoin crab?</strong>
+          <br>An address with 1 to 10 BTC. It is the step above shrimps, with less than 1 BTC, and below fish, with 10 to 100 BTC.
+        </p>
+        <p>
+          <strong>Is one address one person?</strong>
+          <br>No. One person can use many addresses, and an exchange address holds coins of many customers. The groups describe address sizes, not people.
+        </p>
+        <p>
+          <strong>Does it show how many addresses there are?</strong>
+          <br>No, it shows the BTC they hold. The number of addresses is in <a href="bitcoin_distribution_addr_g_crab.html">addresses with 1 to 10 BTC</a>.
+        </p>
+        <p>
+          Related charts: <a href="distribution_coin_shrimp.html">Shrimps (under 1 BTC)</a> &middot; <a href="distribution_coin_fish.html">Fish (10 to 100 BTC)</a> &middot; <a href="distribution_coin_shark.html">Sharks (100 to 1,000 BTC)</a> &middot; <a href="distribution_coin_whale.html">Whales (1,000 to 10,000 BTC)</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/addresses-coins/GET/v1/coins-addr-10-1-BTC" target="_blank" rel="noopener noreferrer">Coins by Address</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Bitcoin crab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An address with 1 to 10 BTC. It is the step above shrimps, with less than 1 BTC, and below fish, with 10 to 100 BTC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is one address one person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. One person can use many addresses, and an exchange address holds coins of many customers. The groups describe address sizes, not people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show how many addresses there are?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, it shows the BTC they hold. The number of addresses is in addresses with 1 to 10 BTC."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["coin_1_10", "coin_1_10_pct"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Latest data (' + date + '): <strong>' + n(v[0][1]) + ' BTC</strong> &middot; daily change ' + n(v[1][1], 2) + '%';
+          })();
+        </script>
+      </div>
+
+    </section>
 
   </main><!-- End #main -->
 
@@ -1346,6 +1449,11 @@
       </div>
       <div class="credits">
         Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://x.com/BGeometrics" target="_blank" title="X / Twitter"><i class="bi bi-twitter-x"></i> X</a> &nbsp;&middot;&nbsp;
+        <a href="https://t.me/bgeometrics_signals" target="_blank" title="Telegram"><i class="bi bi-telegram"></i> Telegram</a> &nbsp;&middot;&nbsp;
+        <a href="https://primal.net/p/npub1hvuxjwcnlpkjw8aqwsjul70rrv4wwk2slsma2xxtpwvcunyne3dskpt32h" target="_blank" title="Nostr"><i class="bi bi-broadcast"></i> Nostr</a>
       </div>
       <div class="credits">
         <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
@@ -1364,8 +1472,11 @@
   </div>
 
   <!-- Vendor JS Files -->
-  
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bgeometrics.js"></script>
 
