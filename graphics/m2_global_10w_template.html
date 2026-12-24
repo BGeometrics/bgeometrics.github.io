@@ -31,6 +31,10 @@
                 : await fetch('https://charts.bgeometrics.com/files/m2_weeks10.json').then(response => response.json());
             const data_price = await bgSeries('btc-price', 'https://charts.bgeometrics.com/files/glm2_btc_price.json');
 
+        Highcharts.setOptions({
+            lang: { stockTools: { gui: { linLogSwitch: 'Log switch' } } }
+        });
+
         var chart = Highcharts.stockChart('container-iframe', {
             stockTools: {
                 gui: {
@@ -173,8 +177,14 @@
                 align:'center',
             },
 
+            xAxis: {
+                minRange: 14 * 24 * 3600 * 1000
+            },
+
             rangeSelector: {
-                selected: 4,
+                // Weekly/recent series: keep every button active even if the data is slightly shorter than the range
+                allButtonsEnabled: true,
+                selected: 5,
                 buttons: [{
                     type: 'month',
                     count: 1,
@@ -187,6 +197,9 @@
                     type: 'month',
                     count: 6,
                     text: '6m'
+                }, {
+                    type: 'ytd',
+                    text: 'YTD'
                 }, {
                     type: 'year',
                     count: 1,

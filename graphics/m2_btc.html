@@ -46,6 +46,10 @@
             const data_usm2d = await bgSeries('m2-bank', 'https://charts.bgeometrics.com/files/usm2d.json', 'usm2d');
             const data_zam2d = await bgSeries('m2-bank', 'https://charts.bgeometrics.com/files/zam2d.json', 'zam2d');
 
+        Highcharts.setOptions({
+            lang: { stockTools: { gui: { linLogSwitch: 'Log switch' } } }
+        });
+
         var chart = Highcharts.stockChart('container', {
             stockTools: {
                 gui: {
@@ -317,8 +321,14 @@
                 y: 25
             },
 
+            xAxis: {
+                minRange: 14 * 24 * 3600 * 1000
+            },
+
             rangeSelector: {
-                selected: 4, 
+                // Weekly/recent series: keep every button active even if the data is slightly shorter than the range
+                allButtonsEnabled: true,
+                selected: 5,
                 buttons: [{
                     type: 'month',
                     count: 1,
@@ -331,6 +341,9 @@
                     type: 'month',
                     count: 6,
                     text: '6m'
+                }, {
+                    type: 'ytd',
+                    text: 'YTD'
                 }, {
                     type: 'year',
                     count: 1,
