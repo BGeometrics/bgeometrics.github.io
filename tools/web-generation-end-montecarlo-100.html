@@ -1,0 +1,129 @@
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/montecarlo_100.html">
+          <h1 class="h5">Bitcoin Monte Carlo Simulation: Next 100 Days</h1>
+        </a>
+        <p>
+          A <strong>Monte Carlo simulation</strong> generates thousands of random price paths to see which range of outcomes fits the volatility of Bitcoin. It does not predict the price: it shows possible scenarios. The chart starts at the last closing price and runs for 100 days.
+        </p>
+
+        <h2 class="h5">How it is calculated</h2>
+        <ul>
+          <li><strong>Model:</strong> geometric Brownian motion, the same assumption behind the Black-Scholes option formula.</li>
+          <li><strong>Volatility:</strong> the historical average of 30-day volatility since 2014, around 60% a year.</li>
+          <li><strong>Drift:</strong> a small expected return of about 4% a year. Almost all of the spread comes from volatility.</li>
+          <li><strong>Paths:</strong> 20,000 are simulated and 20 are drawn, to keep the chart readable.</li>
+        </ul>
+
+        <h2 class="h5">How to read it</h2>
+        <p>
+          Each line is one possible future, and none is more likely because of its color or position. The useful part is the whole set: the further ahead, the wider the range. The simulation runs again every day with new random numbers, so the lines change even if the price barely moves.
+        </p>
+
+        <h2 class="h5">What it leaves out</h2>
+        <p>
+          The model assumes constant volatility and independent days. In Bitcoin, volatility comes in clusters and sharp falls are more frequent than a normal distribution suggests. It does not include on-chain data, news or halving cycles either.
+        </p>
+
+        <h2 class="h5">Frequently asked questions</h2>
+        <p>
+          <strong>Is this a Bitcoin price prediction?</strong>
+          <br>No. It is a statistical exercise that shows possible paths given historical volatility. It does not say which one will happen.
+        </p>
+        <p>
+          <strong>Why does the chart change every day?</strong>
+          <br>Because it is recalculated daily from the last price and with new random numbers.
+        </p>
+        <p>
+          <strong>How can I check these simulations?</strong>
+          <br>The <a href="montecarlo_365.html">simulation of the last 365 days</a> compares simulated paths with the real price.
+        </p>
+        <p>
+          Related charts: <a href="montecarlo_365.html">Monte Carlo last 365 days</a> &middot; <a href="power_law.html">Power Law</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this a Bitcoin price prediction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a statistical exercise that shows possible paths given historical volatility. It does not say which one will happen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the chart change every day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because it is recalculated daily from the last price and with new random numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I check these simulations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The simulation of the last 365 days compares simulated paths with the real price."
+      }
+    }
+  ]
+}
+        </script>
+      </div>
+
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <strong>Past performance is no guarantee of future results.</strong></br>
+        <strong>It is not investment advice. Find out for yourself and act under your own criteria.</strong>
+      </div>
+      <div class="credits">
+        Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://x.com/BGeometrics" target="_blank" title="X / Twitter"><i class="bi bi-twitter-x"></i> X</a> &nbsp;&middot;&nbsp;
+        <a href="https://t.me/bgeometrics_signals" target="_blank" title="Telegram"><i class="bi bi-telegram"></i> Telegram</a> &nbsp;&middot;&nbsp;
+        <a href="https://primal.net/p/npub1hvuxjwcnlpkjw8aqwsjul70rrv4wwk2slsma2xxtpwvcunyne3dskpt32h" target="_blank" title="Nostr"><i class="bi bi-broadcast"></i> Nostr</a>
+      </div>
+      <div class="credits">
+        <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/subscription">Subscription &amp; Refund</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/changelog">What's new</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/system-status.html">Status</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bgeometrics.js"></script>
+
+</body>
+
+</html>

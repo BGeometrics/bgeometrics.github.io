@@ -31,3 +31,5 @@ index_es|noindex
 index_language|noindex
 workspace_formula|noindex
 workspace_zoom|noindex
+bg_alert_modal|noindex
+donation|noindex

@@ -62,8 +62,8 @@
 /tmp/web/distribution_coin_humpback.html,web-generation-end.html,Coins Humpback Addresses > 10 BTC,graphics/distribution_coin_humpback.html,Coins Humpback Addresses > 10K BTC,,address-nav
 /tmp/web/distribution_coin_whale.html,web-generation-end-whales-coin.html,Coins Whale Addresses 1K to 10 BTC,graphics/distribution_coin_whale.html,Coins Whale Addresses 1K to 10K BTC,,address-nav
 /tmp/web/distribution_coin_shark.html,web-generation-end.html,Address Coins Shark 100 to 1K BTC,graphics/distribution_coin_shark.html,Address Coins Shark 100 to 1K BTC,,address-nav
-/tmp/web/distribution_coin_fish.html,web-generation-end.html,Address Coins Fish 10 to 100 BTC,graphics/distribution_coin_fish.html,Address Coins Fish 10 to 100 BTC,,address-nav
-/tmp/web/distribution_coin_crab.html,web-generation-end.html,Address Coins Crab 1 to 10 BTC,graphics/distribution_coin_crab.html,Address Coins Crab 1 to 10 BTC,,address-nav
+/tmp/web/distribution_coin_fish.html,web-generation-end-distribution-coin-fish.html,Address Coins Fish 10 to 100 BTC,graphics/distribution_coin_fish.html,Address Coins Fish 10 to 100 BTC,,address-nav
+/tmp/web/distribution_coin_crab.html,web-generation-end-distribution-coin-crab.html,Address Coins Crab 1 to 10 BTC,graphics/distribution_coin_crab.html,Address Coins Crab 1 to 10 BTC,,address-nav
 /tmp/web/distribution_coin_shrimp.html,web-generation-end.html,Address Coins Shimp < 1 BTC,graphics/distribution_coin_shrimp.html,Address Coins Shimp < 1 BTC,,address-nav
 /tmp/web/bitcoin_distribution_addr_g_humpback.html,web-generation-end.html,Address Humpback > 10K BTC,reports/bitcoin_distribution_addr_g_humpback.html,Address Humpback > 10K BTC,,address-nav
 /tmp/web/distribution_addr_whale.html,web-generation-end.html,Address Whale 1K to 10 BTC,graphics/distribution_addr_whale.html,Address Whalek 1K to 10K BTC,,address-nav
@@ -72,7 +72,7 @@
 /tmp/web/bitcoin_distribution_addr_g_crab.html,web-generation-end.html,Address Crab 1 to 10 BTC,reports/bitcoin_distribution_addr_g_crab.html,Address Crab 1 to 10 BTC,,address-nav
 /tmp/web/bitcoin_distribution_addr_g_shimp.html,web-generation-end.html,Address Shimp < 1 BTC,reports/bitcoin_distribution_addr_g_shimp.html,Address Shimp < 1 BTC,,address-nav
 /tmp/web/stablecoin_supply.html,web-generation-end.html,Stablecoin supply,graphics/stablecoin_supply.html,Stablecoin supply,,charts-nav
-/tmp/web/fear_greed.html,web-generation-end.html,Fear and Greed index,graphics/fear_greed.html,Fear and Greed index,,charts-nav
+/tmp/web/fear_greed.html,web-generation-end-fear-greed.html,Fear and Greed index,graphics/fear_greed.html,Fear and Greed index,,charts-nav
 /tmp/web/bitcoin_fear_greed_img.html,web-generation-end.html,Fear and Greed index color,reports/bitcoin_fear_greed_img.html,Fear and Greed index color,,charts-nav
 /tmp/web/sp500_gold.html,web-generation-end-btc-sp500.html,BTC S&P 500 Gold Tesla MicroStrategy,graphics/sp500_gold.html,BTC S&P 500 Gold Tesla MicroStrategy,,macro-nav
 /tmp/web/btc_vs_markets.html,web-generation-end-btc-vs-markets.html,Bitcoin vs S&P 500 - Nasdaq 100 - MSCI World and Gold,graphics/btc_vs_markets.html,Bitcoin compared with the S&P 500 - Nasdaq 100 - MSCI World and gold as percentage change from the start of the selected range,,macro-nav
@@ -87,7 +87,7 @@
 /tmp/web/pi_cycle.html,web-generation-end-pi-cycle.html,Bitcoin Pi Cycle,graphics/pi_cycle.html,Bitcoin Pi Cycle,,components-nav
 /tmp/web/mayer_multiple.html,web-generation-end-mayer-multiple.html,Bitcoin Mayer Multiple,graphics/mayer_multiple.html,Bitcoin Mayer Multiple price divided by the 200 day simple moving average overbought oversold,,components-nav,740px
 /tmp/web/rsi.html,web-generation-end-rsi.html,Bitcoin RSI (Relative Strength Index),graphics/rsi.html,Bitcoin RSI relative strength index 14 days and 14 weeks overbought oversold,,components-nav,740px
-/tmp/web/montecarlo_100.html,web-generation-end.html,Bitcoin Simulation Montecarlo next 100 days,graphics/montecarlo_100.html,Simulation Montecarlo next 100 days,,charts-nav
+/tmp/web/montecarlo_100.html,web-generation-end-montecarlo-100.html,Bitcoin Simulation Montecarlo next 100 days,graphics/montecarlo_100.html,Simulation Montecarlo next 100 days,,charts-nav
 /tmp/web/montecarlo_365.html,web-generation-end.html,Bitcoin Simulation Montecarlo last 365 days,graphics/montecarlo_365.html,Simulation Montecarlo last 365 days,,charts-nav
 /tmp/web/m2.html,web-generation-end-m2.html,Bitcoin and M2 Money Stock,graphics/m2.html,Bitcoin and M2 Money Stock,,macro-nav
 /tmp/web/fedfunds.html,web-generation-end-fedfunds.html,Bitcoin and Fed Funds,graphics/fedfunds.html,Bitcoin and Fed Funds,,macro-nav

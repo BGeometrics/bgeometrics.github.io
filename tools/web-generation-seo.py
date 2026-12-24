@@ -80,6 +80,10 @@ def ensure_canonical(d, name, text, legacy):
         fixed = home_fix(m.group(1))
         if fixed != m.group(1):
             text = text[:m.start(1)] + fixed + text[m.end(1):]
+        # Generated pages already have a canonical: retired/utility ones still need their noindex
+        if legacy.get(re.sub(r'_dark$', '', name[:-len('.html')])) == 'noindex' and not NOINDEX.search(text):
+            m = CANON.search(text)
+            text = text[:m.end()] + '\n  <meta name="robots" content="noindex, follow">' + text[m.end():]
         return text
     stem = name[:-len('.html')]
     light = stem[:-len('_dark')] if stem.endswith('_dark') else stem

@@ -1,18 +1,108 @@
-  <br>
-  
+    <br>
     <section>
       <div class="container">
         <a href="graphics/hashrate.html">
-          <h5>Bitcoin Tasa de Hash</h5>
+          <h1 class="h5">Tasa de hash de Bitcoin</h1>
         </a>
-        <p> 
-          El Hashrate o tasa de hash de Bitcoin es una métrica relacionada con la cantidad de computo que hay en toda la red en el proceso de minar Bitcoin.
-	  <br><br>
-          Cuanto mayor sea el poder de hash (cómputo) de la red, mayor será su seguridad y su resistencia general a los ataques. 
-	  <br><br>
-          No se conoce el poder de hash exacto de Bitcoin, se estima a partir del número de bloques que se extraen y la dificultad actual del bloque.
+        <p id="bg-latest"></p>
+        <p>
+          La <strong>tasa de hash</strong> (hash rate) es la potencia de cálculo que los mineros dedican a la red de Bitcoin. Cuanto más alta es, más caro resulta atacar la red. El gráfico muestra el valor diario, su media de 30 días y el precio de BTC. Está en TH/s: 1.000.000 TH/s son 1 EH/s, un trillón de hashes por segundo.
         </p>
+
+        <h2 class="h5">Por qué conviene mirar la media de 30 días</h2>
+        <p>
+          La tasa de hash no se puede medir directamente. Se estima con la dificultad y con el número de bloques encontrados, y ese número varía por azar de un día a otro. Un salto diario del 10 o del 20 % suele ser ruido. La media de 30 días muestra la tendencia real.
+        </p>
+
+        <h2 class="h5">Hitos de la tasa de hash (media de 30 días)</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Nivel</th><th>Fecha</th></tr></thead>
+            <tbody>
+              <tr><td>1 EH/s</td><td>Febrero de 2016</td></tr>
+              <tr><td>10 EH/s</td><td>Noviembre de 2017</td></tr>
+              <tr><td>100 EH/s</td><td>Enero de 2020</td></tr>
+              <tr><td>500 EH/s</td><td>Diciembre de 2023</td></tr>
+              <tr><td>1.000 EH/s (1 ZH/s)</td><td>Septiembre de 2025</td></tr>
+              <tr><td>1.114 EH/s, récord</td><td>Noviembre de 2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h5">Las grandes caídas</h2>
+        <ul>
+          <li><strong>2018, -28 %:</strong> de octubre a diciembre, cuando el desplome del precio dejó a muchos mineros sin margen.</li>
+          <li><strong>2021, -43 %:</strong> de abril a julio, tras la prohibición de la minería en China. Es la mayor desde 2014.</li>
+          <li><strong>2026, -19 %:</strong> del récord de noviembre de 2025 al mínimo de julio de 2026, con el precio a la baja.</li>
+        </ul>
+        <p>
+          Cuando el precio cae, los mineros menos eficientes apagan equipos. La dificultad se ajusta cada 2.016 bloques, unas dos semanas, y mejora el margen de los que siguen. Esas fases de capitulación se ven en <a href="hashribbons.html">Hash Ribbons</a>.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes</h2>
+        <p>
+          <strong>¿Qué pasa si baja la tasa de hash?</strong>
+          <br>Los bloques tardan algo más hasta el siguiente ajuste de dificultad, que devuelve el ritmo a unos 10 minutos. La red sigue funcionando.
+        </p>
+        <p>
+          <strong>¿La tasa de hash sigue al precio?</strong>
+          <br>Suele ir por detrás. Un precio alto hace rentable instalar más equipos, pero fabricarlos y conectarlos lleva meses.
+        </p>
+        <p>
+          <strong>¿Qué diferencia hay entre hash rate y hashprice?</strong>
+          <br>El hash rate mide la potencia total de la red. El <a href="hashprice.html">hashprice</a> mide cuánto ingresa un minero por cada unidad de potencia.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="hashribbons.html">Hash Ribbons</a> &middot; <a href="hashprice.html">Hashprice</a> &middot; <a href="mining_cost.html">Coste de minado</a> &middot; <a href="puell_multiple.html">Múltiplo de Puell</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashrate" target="_blank" rel="noopener noreferrer">Hashrate</a> &middot; <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashribbons" target="_blank" rel="noopener noreferrer">Hash Ribbons</a> &middot; <a href="https://api.bgeometrics.com/scalar.html#tag/hashrate/GET/v1/hashprice" target="_blank" rel="noopener noreferrer">Hashprice</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa si baja la tasa de hash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los bloques tardan algo más hasta el siguiente ajuste de dificultad, que devuelve el ritmo a unos 10 minutos. La red sigue funcionando."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La tasa de hash sigue al precio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Suele ir por detrás. Un precio alto hace rentable instalar más equipos, pero fabricarlos y conectarlos lleva meses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre hash rate y hashprice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El hash rate mide la potencia total de la red. El hashprice mide cuánto ingresa un minero por cada unidad de potencia."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["hashrate_30sma", "hashrate"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Último dato (' + date + '): <strong>media de 30 días ' + n(v[0][1] / 1e6) + ' EH/s</strong> &middot; valor diario ' + n(v[1][1] / 1e6) + ' EH/s';
+          })();
+        </script>
       </div>
+
     </section>
 
   </main><!-- End #main -->
@@ -47,8 +137,11 @@
   </div>
 
   <!-- Vendor JS Files -->
-  
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bgeometrics.js"></script>
 

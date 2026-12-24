@@ -1,0 +1,152 @@
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/fear_greed.html">
+          <h1 class="h5">Índice de miedo y codicia de Bitcoin</h1>
+        </a>
+        <p id="bg-latest"></p>
+        <p>
+          El <strong>índice de miedo y codicia</strong> (Fear and Greed Index) resume el sentimiento del mercado de Bitcoin en un número de 0 a 100: 0 es miedo extremo y 100, codicia extrema. Lo publica cada día alternative.me y combina volatilidad, impulso y volumen del mercado, redes sociales, dominancia de Bitcoin y búsquedas en Google. El gráfico muestra su histórico desde febrero de 2018 junto al precio de BTC.
+        </p>
+
+        <h2 class="h5">Cómo se lee</h2>
+        <ul>
+          <li><strong>0 a 24, miedo extremo:</strong> el 22 % de los días desde 2018.</li>
+          <li><strong>25 a 49, miedo.</strong></li>
+          <li><strong>50 a 74, codicia.</strong> Los valores cercanos a 50 se consideran neutrales.</li>
+          <li><strong>75 a 100, codicia extrema:</strong> el 10 % de los días.</li>
+        </ul>
+
+        <h2 class="h5">El índice en los techos y suelos de Bitcoin</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Fecha</th><th>Índice</th><th>Precio de BTC</th></tr></thead>
+            <tbody>
+              <tr><td>5 feb 2018</td><td>11</td><td>6.850 $</td></tr>
+              <tr><td>15 dic 2018</td><td>11</td><td>3.185 $</td></tr>
+              <tr><td>12 mar 2020</td><td>14</td><td>4.959 $</td></tr>
+              <tr><td>9 nov 2021</td><td>84</td><td>67.096 $</td></tr>
+              <tr><td>18 jun 2022</td><td>6</td><td>19.014 $</td></tr>
+              <tr><td>21 nov 2022</td><td>21</td><td>15.778 $</td></tr>
+              <tr><td>6 oct 2025</td><td>71</td><td>124.824 $</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          El techo de octubre de 2025 llegó con el índice en 71, sin alcanzar la codicia extrema. El mínimo histórico es 5: se tocó en agosto de 2019, en febrero de 2026 y en cuatro días de diciembre de 2026. El máximo es 95, visto en junio de 2019 y entre diciembre de 2020 y febrero de 2021.
+        </p>
+
+        <h2 class="h5">¿Funciona comprar con miedo extremo?</h2>
+        <p>
+          No por sí solo. Desde 2018, 90 días después de una lectura de miedo extremo el precio había subido solo el 46 % de las veces, con una variación mediana del -3,8 %. Tras una lectura de codicia extrema había subido el 59 % de las veces, con una mediana del +9,8 %. El miedo extremo puede durar mucho: en 2022 se mantuvo más de diez semanas seguidas, de mayo a julio. Datos hasta diciembre de 2026.
+        </p>
+
+        <h2 class="h5">Preguntas frecuentes</h2>
+        <p>
+          <strong>¿Qué significa que el índice esté en miedo extremo?</strong>
+          <br>Que el valor está por debajo de 25: el mercado cae o es muy volátil y domina el pesimismo. Describe el momento actual, no predice el siguiente movimiento.
+        </p>
+        <p>
+          <strong>¿Cada cuánto se actualiza?</strong>
+          <br>Una vez al día. El gráfico añade el nuevo valor a diario.
+        </p>
+        <p>
+          <strong>¿Usa datos on-chain?</strong>
+          <br>No. Se basa en precio, volumen, redes sociales y búsquedas. Para medir el sentimiento con datos de la cadena se usa el <a href="nupl.html">NUPL</a>, que calcula el beneficio no realizado de los holders.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="nupl.html">NUPL</a> &middot; <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="google_trends.html">Google Trends</a> &middot; <a href="funding_rate.html">Funding Rate</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/fear--greed/GET/v1/fear-greed" target="_blank" rel="noopener noreferrer">Fear and Greed</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué significa que el índice esté en miedo extremo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Que el valor está por debajo de 25: el mercado cae o es muy volátil y domina el pesimismo. Describe el momento actual, no predice el siguiente movimiento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cada cuánto se actualiza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una vez al día. El gráfico añade el nuevo valor a diario."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Usa datos on-chain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Se basa en precio, volumen, redes sociales y búsquedas. Para medir el sentimiento con datos de la cadena se usa el NUPL, que calcula el beneficio no realizado de los holders."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["fear_greed"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Último valor (' + date + '): <strong>' + n(v[0][1]) + ' de 100</strong>';
+          })();
+        </script>
+      </div>
+
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <strong>Rendimientos pasados no garantizan resultados futuros.</strong></br>
+        <strong>No es un consejo de inversión. Descúbrelo por tí mismo y actúa bajo tu propio criterio.</strong>
+      </div>
+      <div class="credits">
+        Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/subscription">Subscription &amp; Refund</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/changelog">What's new</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/system-status.html">Status</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bgeometrics.js"></script>
+
+</body>
+
+</html>

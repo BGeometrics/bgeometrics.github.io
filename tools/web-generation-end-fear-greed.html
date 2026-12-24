@@ -1,0 +1,157 @@
+    <br>
+    <section>
+      <div class="container">
+        <a href="graphics/fear_greed.html">
+          <h1 class="h5">Bitcoin Fear and Greed Index</h1>
+        </a>
+        <p id="bg-latest"></p>
+        <p>
+          The <strong>Bitcoin Fear and Greed Index</strong> sums up market sentiment in one number from 0 to 100: 0 is extreme fear and 100 is extreme greed. It is published daily by alternative.me and combines volatility, market momentum and volume, social media, Bitcoin dominance and Google searches. The chart shows its history since February 2018 next to the BTC price.
+        </p>
+
+        <h2 class="h5">How to read it</h2>
+        <ul>
+          <li><strong>0 to 24, extreme fear:</strong> 22% of the days since 2018.</li>
+          <li><strong>25 to 49, fear.</strong></li>
+          <li><strong>50 to 74, greed.</strong> Values close to 50 are considered neutral.</li>
+          <li><strong>75 to 100, extreme greed:</strong> 10% of the days.</li>
+        </ul>
+
+        <h2 class="h5">The index at Bitcoin tops and bottoms</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>Date</th><th>Index</th><th>BTC price</th></tr></thead>
+            <tbody>
+              <tr><td>Feb 5, 2018</td><td>11</td><td>$6,850</td></tr>
+              <tr><td>Dec 15, 2018</td><td>11</td><td>$3,185</td></tr>
+              <tr><td>Mar 12, 2020</td><td>14</td><td>$4,959</td></tr>
+              <tr><td>Nov 9, 2021</td><td>84</td><td>$67,096</td></tr>
+              <tr><td>Jun 18, 2022</td><td>6</td><td>$19,014</td></tr>
+              <tr><td>Nov 21, 2022</td><td>21</td><td>$15,778</td></tr>
+              <tr><td>Oct 6, 2025</td><td>71</td><td>$124,824</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The October 2025 top came with the index at 71, short of extreme greed. The record low is 5: it was reached in August 2019, in February 2026 and on four days of December 2026. The record high is 95, seen in June 2019 and between December 2020 and February 2021.
+        </p>
+
+        <h2 class="h5">Does buying extreme fear work?</h2>
+        <p>
+          Not on its own. Since 2018, 90 days after an extreme fear reading the price was higher only 46% of the time, with a median change of -3.8%. After an extreme greed reading it was higher 59% of the time, with a median of +9.8%. Extreme fear can last a long time: in 2022 it held for more than ten weeks in a row, from May to July. Data up to December 2026.
+        </p>
+
+        <h2 class="h5">Frequently asked questions</h2>
+        <p>
+          <strong>What does extreme fear mean?</strong>
+          <br>The index is below 25: the market is falling or very volatile and pessimism dominates. It describes the present, it does not predict the next move.
+        </p>
+        <p>
+          <strong>How often is it updated?</strong>
+          <br>Once a day. The chart adds the new value daily.
+        </p>
+        <p>
+          <strong>Does it use on-chain data?</strong>
+          <br>No. It is based on price, volume, social media and searches. To measure sentiment with blockchain data, use <a href="nupl.html">NUPL</a>, the unrealized profit of holders.
+        </p>
+        <p>
+          Related charts: <a href="nupl.html">NUPL</a> &middot; <a href="mvrv.html">MVRV Z-Score</a> &middot; <a href="google_trends.html">Google Trends</a> &middot; <a href="funding_rate.html">Funding Rate</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/fear--greed/GET/v1/fear-greed" target="_blank" rel="noopener noreferrer">Fear and Greed</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does extreme fear mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The index is below 25: the market is falling or very volatile and pessimism dominates. It describes the present, it does not predict the next move."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is it updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once a day. The chart adds the new value daily."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it use on-chain data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is based on price, volume, social media and searches. To measure sentiment with blockchain data, use NUPL, the unrealized profit of holders."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["fear_greed"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Latest value (' + date + '): <strong>' + n(v[0][1]) + ' out of 100</strong>';
+          })();
+        </script>
+      </div>
+
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>BGeometrics</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <strong>Past performance is no guarantee of future results.</strong></br>
+        <strong>It is not investment advice. Find out for yourself and act under your own criteria.</strong>
+      </div>
+      <div class="credits">
+        Powered by <a href="https://bgeometrics.com/">BGeometrics</a>
+      </div>
+      <div class="credits">
+        <a href="https://x.com/BGeometrics" target="_blank" title="X / Twitter"><i class="bi bi-twitter-x"></i> X</a> &nbsp;&middot;&nbsp;
+        <a href="https://t.me/bgeometrics_signals" target="_blank" title="Telegram"><i class="bi bi-telegram"></i> Telegram</a> &nbsp;&middot;&nbsp;
+        <a href="https://primal.net/p/npub1hvuxjwcnlpkjw8aqwsjul70rrv4wwk2slsma2xxtpwvcunyne3dskpt32h" target="_blank" title="Nostr"><i class="bi bi-broadcast"></i> Nostr</a>
+      </div>
+      <div class="credits">
+        <a href="https://bgeometrics.com/terms">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="https://bgeometrics.com/subscription">Subscription &amp; Refund</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/changelog">What's new</a> &nbsp;&middot;&nbsp;
+        <a href="https://portal.bgeometrics.com/system-status.html">Status</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader">
+    <div class="line"></div>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bgeometrics.js"></script>
+
+</body>
+
+</html>

@@ -1,19 +1,109 @@
-  <br>
-
+    <br>
     <section>
       <div class="container">
-        <a href="graphics/etf.html">
-          <h5>ETF BTC retenido</h5>
+        <a href="graphics/etf_btc.html">
+          <h1 class="h5">BTC en manos de los ETF de Bitcoin</h1>
         </a>
-        <p> 
-          El BTC en poder de los diferentes ETF, Blackrock (IBIT), The Grayscale Bitcoin Trust (GBTC), Fidelity (FBTC), Ark Invest /21Shares (ARKB), Bitwise (BITB), Franklin (EZBC), Investco/Galaxy (BTCO) , Vaneck (HODL), Valkyrie (BRR) y Wisdomtree (BTCW) y el porcentaje del suministro de bitcoins que representa.
-	  <br><br>
-          La línea negra representa el suministro de BTC acumulado por las empresas que tienen ETF.
-	  <br>
-          Las barras representan la cantidad de BTC que posee cada ETF.
-	</p>
+        <p id="bg-latest"></p>
+        <p>
+          Cuántos bitcoins guardan los <strong>ETF al contado de Estados Unidos</strong> y qué porcentaje de la oferta en circulación representan. Las barras muestran los BTC de cada ETF y la línea, el porcentaje de la oferta. Los datos empiezan en enero de 2024, cuando estos fondos comenzaron a cotizar.
+        </p>
 
+        <h2 class="h5">Cuántos BTC tiene cada ETF</h2>
+        <div class="table-responsive">
+          <table class="table table-sm" style="max-width: 620px; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit;">
+            <thead><tr><th>ETF</th><th>Gestora</th><th>BTC (18 dic 2026)</th></tr></thead>
+            <tbody>
+              <tr><td>IBIT</td><td>BlackRock</td><td>700.746</td></tr>
+              <tr><td>FBTC</td><td>Fidelity</td><td>168.796</td></tr>
+              <tr><td>GBTC</td><td>Grayscale</td><td>115.971</td></tr>
+              <tr><td>BITB</td><td>Bitwise</td><td>33.551</td></tr>
+              <tr><td>ARKB</td><td>ARK Invest / 21Shares</td><td>27.096</td></tr>
+              <tr><td>HODL</td><td>VanEck</td><td>14.026</td></tr>
+              <tr><td>BRRR</td><td>CoinShares (antes Valkyrie)</td><td>5.811</td></tr>
+              <tr><td>EZBC</td><td>Franklin Templeton</td><td>5.399</td></tr>
+              <tr><td>BTCO</td><td>Invesco / Galaxy</td><td>4.950</td></tr>
+              <tr><td>BTCW</td><td>WisdomTree</td><td>1.737</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          IBIT reúne cerca de dos tercios de los BTC de esta tabla. El porcentaje de la línea es algo mayor que la suma de las barras, porque usa el saldo total de los ETF e incluye fondos sin barra propia, como el Grayscale Mini Trust.
+        </p>
+
+        <h2 class="h5">Cómo ha evolucionado</h2>
+        <ul>
+          <li><strong>Enero de 2024:</strong> los ETF tenían el 3,3 % de la oferta, casi todo en GBTC, que ya existía como fideicomiso y traía 605.891 BTC.</li>
+          <li><strong>Junio de 2024:</strong> IBIT superó a GBTC, que perdía BTC por su comisión más alta.</li>
+          <li><strong>Octubre de 2025:</strong> récord del 6,8 % de la oferta, a los pocos días del máximo de precio.</li>
+          <li><strong>Mayo de 2026:</strong> récord de IBIT, con 822.737 BTC.</li>
+          <li><strong>Diciembre de 2026:</strong> el conjunto baja al 5,7 %.</li>
+        </ul>
+
+        <h2 class="h5">Preguntas frecuentes</h2>
+        <p>
+          <strong>¿Qué ETF tiene más bitcoins?</strong>
+          <br>IBIT, de BlackRock, con unos 700.000 BTC en diciembre de 2026, más de cuatro veces los de FBTC, de Fidelity, que es el segundo.
+        </p>
+        <p>
+          <strong>¿Qué significa que baje el saldo de un ETF?</strong>
+          <br>Que hay más reembolsos que suscripciones: el fondo entrega o vende BTC para devolver el dinero a quienes salen.
+        </p>
+        <p>
+          <strong>¿En qué se diferencia de los flujos de los ETF?</strong>
+          <br>Este gráfico muestra el saldo acumulado. Las entradas y salidas de cada día están en <a href="etf.html">flujos de los ETF</a>.
+        </p>
+        <p>
+          Gráficos relacionados: <a href="etf.html">Flujos de los ETF</a> &middot; <a href="exchange_reserve.html">Reserva en exchanges</a> &middot; <a href="supply_lth_sth.html">Oferta LTH y STH</a>
+        </p>
+        <p>
+          <b>API:</b> <a href="https://api.bgeometrics.com/scalar.html#tag/etf-btc/GET/v1/etf-balance-btc" target="_blank" rel="noopener noreferrer">ETF Balance BTC</a>
+        </p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué ETF tiene más bitcoins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IBIT, de BlackRock, con unos 700.000 BTC en diciembre de 2026, más de cuatro veces los de FBTC, de Fidelity, que es el segundo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significa que baje el saldo de un ETF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Que hay más reembolsos que suscripciones: el fondo entrega o vende BTC para devolver el dinero a quienes salen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué se diferencia de los flujos de los ETF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Este gráfico muestra el saldo acumulado. Las entradas y salidas de cada día están en flujos de los ETF."
+      }
+    }
+  ]
+}
+        </script>
+
+        <script>
+          (async () => {
+            const last = async f => (await (await fetch('../files/' + f + '.json')).json()).filter(p => p[1] !== null).pop();
+            const v = await Promise.all(["etf_btc_porcentage", "ibit_btc_sum", "fbtc_btc_sum", "gbtc_btc_sum"].map(last));
+            const date = new Date(v[0][0]).toISOString().slice(0, 10);
+            const n = (x, d = 0) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+            document.getElementById('bg-latest').innerHTML = 'Último dato (' + date + '): <strong>' + n(v[0][1], 2) + ' % de la oferta</strong> &middot; IBIT ' + n(v[1][1]) + ' BTC &middot; FBTC ' + n(v[2][1]) + ' BTC &middot; GBTC ' + n(v[3][1]) + ' BTC';
+          })();
+        </script>
       </div>
+
     </section>
 
   </main><!-- End #main -->
