@@ -33,3 +33,4 @@ workspace_formula|noindex
 workspace_zoom|noindex
 bg_alert_modal|noindex
 donation|noindex
+status|noindex
