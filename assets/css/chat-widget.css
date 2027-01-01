@@ -215,6 +215,37 @@ html.dark #bgcw-panel {
   opacity: 1;
 }
 
+/* Suggestions */
+.bgcw-try { font-size: 12px; opacity: 0.7; }
+.bgcw-chip {
+  display: inline-block;
+  margin: 4px 4px 0 0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--bgcw-accent);
+  background: transparent;
+  color: var(--bgcw-text);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.bgcw-chip:hover { background: var(--bgcw-user-bg); }
+
+/* Feedback */
+.bgcw-feedback { margin-top: 6px; font-size: 12px; color: var(--bgcw-text-dim); }
+.bgcw-feedback button {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.bgcw-feedback button:hover { opacity: 1; }
+
+.bgcw-bubble code { font-size: 12px; color: inherit; word-break: break-all; }
+
 /* Bold */
 .bgcw-bubble strong { font-weight: 600; }
 
